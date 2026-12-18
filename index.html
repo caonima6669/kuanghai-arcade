@@ -581,6 +581,9 @@
     <a class="game" data-id="pfight" data-cat="格斗" data-sub="POCKET FIGHTER · 1997 CPS2 日版" tabindex="0">
       <div class="poster"><img src="assets/posters/pfight.jpg" alt="口袋战士" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">口袋战士</div></div>
     </a>
+    <a class="game" data-id="powerins" data-cat="格斗" data-sub="POWER INSTINCT · ATLUS 1993" tabindex="0">
+      <div class="poster"><img src="assets/posters/powerins.jpg" alt="豪血寺一族" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">豪血寺一族</div></div>
+    </a>
     <a class="game" data-id="varth" data-cat="射击" data-sub="VARTH · OPERATION THUNDERSTORM · 竖版" tabindex="0">
       <div class="poster"><img src="assets/posters/varth.jpg" alt="威虎战机" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">威虎战机</div></div>
     </a>
@@ -591,7 +594,7 @@
 
   <div class="foot">
     <div class="orn"><i></i></div>
-    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 15 款经典内置直开</div>
+    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 16 款经典内置直开</div>
   </div>
 </div>
 
@@ -791,6 +794,13 @@
     { t:'中脚', s:'Q', i:10, c:'e', pos:'1 / 2' },
     { t:'重脚', s:'W', i:11, c:'f', pos:'1 / 3' }
   ];
+  // 豪血寺一族（Atlus 街机四键）：弱拳 / 强拳 / 弱脚 / 强脚
+  var PI_BTNS = [
+    { t:'弱拳', s:'X', i:0, c:'a', pos:'2 / 1' },
+    { t:'强拳', s:'S', i:1, c:'b', pos:'2 / 2' },
+    { t:'弱脚', s:'Z', i:8, c:'c', pos:'1 / 1' },
+    { t:'强脚', s:'A', i:9, c:'d', pos:'1 / 2' }
+  ];
   // 口袋战士（CPS2 三键）：拳 / 脚 / 宝石（特殊）
   var PF_BTNS = [
     { t:'拳', s:'X', i:0, c:'a', pos:'2 / 1' },
@@ -896,6 +906,12 @@
       bytes:16426290, romName:'pfghtj.zip', rom: 'assets/roms/pfghtj.zip', bios:false,
       desc:'1997 年 CPS2 上的 Q 版大乱斗《口袋战士》日版原版：街霸与恶魔战士全员变成二头身小人，捡宝石升级攻击、道具乱飞、必杀技糊一屏，三键操作上手极快，打起来最欢乐的一作。A 拳、B 脚、C 宝石（长按连发）。',
       keys:'方向键移动 · X 拳 · Z 脚 · S 宝石 · V 投币 · Enter 开始', btns:PF_BTNS
+    },
+    powerins: {
+      id:'powerins', n:16, name:'豪血寺一族', en:'POWER INSTINCT · GOKETSUJI ICHIZOKU', year:'1993', maker:'ATLUS', sys:'Atlus 街机', cat:'格斗',
+      bytes:6936329, romName:'powerins.zip', rom:'assets/roms/powerins.zip', bios:false,
+      desc:'1993 年 ATLUS 街机格斗《豪血寺一族》（Power Instinct）：九名性格夸张的家族成员与挑战者一对一淘汰赛，四键拳脚攻防、搓招出必杀，二段跳与冲刺攻击是招牌动作。弱拳 / 强拳 / 弱脚 / 强脚。',
+      keys:'方向键移动 · X 弱拳 · S 强拳 · Z 弱脚 · A 强脚 · V 投币 · Enter 开始', btns:PI_BTNS
     },
     varth: {
       id:'varth', n:15, name:'威虎战机', en:'VARTH · OPERATION THUNDERSTORM', year:'1992', maker:'CAPCOM', sys:'CPS1.5 竖版', cat:'射击',
