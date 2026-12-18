@@ -1648,7 +1648,10 @@
     var held = { u:0, d:0, l:0, r:0 };
     var tid = null, pid = null, ax = 0, ay = 0;
     function ok(){
-      return document.body.classList.contains('vgame') && document.body.classList.contains('playing');
+      if (!document.body.classList.contains('vgame') || !document.body.classList.contains('playing')) return false;
+      // 只有内核真正开跑（点过「开始游戏」）才接管画面触摸；否则会在捕获阶段 preventDefault，
+      // 把开始按钮的 click 吞掉，导致手机端点「开始游戏」毫无反应。
+      return !!(window.EJS_emulator && window.EJS_emulator.started);
     }
     function send(k, on){
       on = on ? 1 : 0;
@@ -1670,6 +1673,8 @@
     // 触摸通道
     host.addEventListener('touchstart', function(e){
       if (!ok() || tid !== null) return;
+      var tg = e.target;
+      if (tg && tg.closest && tg.closest('.ejs_start_button')) return;   // 开始按钮上的触摸必须放行，不能 preventDefault
       var ts = e.changedTouches || [], t = ts[0];
       if (!t) return;
       if (e.cancelable) e.preventDefault();
