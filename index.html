@@ -572,6 +572,9 @@
     <a class="game" data-id="knights" data-cat="过关" data-sub="KNIGHTS OF THE ROUND · 1991 CAPCOM" tabindex="0">
       <div class="poster"><img src="assets/posters/knights.jpg" alt="圆桌骑士" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">圆桌骑士</div></div>
     </a>
+    <a class="game" data-id="sengoku" data-cat="过关" data-sub="SENGOKU DENSHOU · NEO GEO 1991" tabindex="0">
+      <div class="poster"><img src="assets/posters/sengoku.jpg" alt="战国传承" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">战国传承</div></div>
+    </a>
     <a class="game" data-id="doubledr" data-cat="格斗" data-sub="DOUBLE DRAGON · NEO GEO 1995" tabindex="0">
       <div class="poster"><img src="assets/posters/doubledr.jpg" alt="双截龙 格斗" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">双截龙 格斗</div></div>
     </a>
@@ -597,7 +600,7 @@
 
   <div class="foot">
     <div class="orn"><i></i></div>
-    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 17 款经典内置直开</div>
+    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 18 款经典内置直开</div>
   </div>
 </div>
 
@@ -781,6 +784,12 @@
     { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' },
     { t:'C', s:'必杀', i:1, c:'c', pos:'1 / 1' }
   ];
+  // 战国传承（NEO GEO）：A 攻击（按住可蓄力，不能连发脉冲）/ B 跳跃 / C 变身
+  var SENGOKU_BTNS = [
+    { t:'C', s:'变身', i:1, c:'c', pos:'1 / 1' },
+    { t:'A', s:'攻击', i:0, c:'a', pos:'2 / 1' },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' }
+  ];
   // 双截龙格斗（Neo Geo 1995）四键：A 轻拳 / B 轻脚 / C 重攻击 / D 必杀
   var DD_BTNS = [
     { t:'A', s:'拳', i:0, c:'a', pos:'2 / 1', turbo:true },
@@ -891,6 +900,12 @@
       bytes:2378985, romName:'knights.zip', rom:'assets/roms/knights.zip', bios:false,
       desc:'CAPCOM 1991 年清版动作《圆桌骑士》：兰斯洛特、珀西瓦尔、亚瑟王三骑士任选，拔剑斩敌、举盾格挡，攒经验升级武器与铠甲，一路讨伐暴君。A 攻击、B 跳跃。',
       keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始', btns:CPS_BTNS
+    },
+    sengoku: {
+      id:'sengoku', n:18, name:'战国传承', en:'SENGOKU DENSHOU', year:'1991', maker:'SNK', sys:'NEO GEO', cat:'过关',
+      bytes:3577606, romName:'sengoku.zip', rom:'assets/roms/sengoku.zip', bios:true,
+      desc:'SNK 1991 年 NEO GEO 清版动作《战国传承》：战国武将的亡灵杀到现代都市，两名剑士挥刀一路斩妖除魔，击杀敌人收集魂珠后按 C 可变身成忍者、武士、忍犬等形态作战。A 攻击（按住可蓄力）、B 跳跃、C 变身。',
+      keys:'方向键移动 · X 攻击(可蓄力) · Z 跳跃 · S 变身 · V 投币 · Enter 开始', btns:SENGOKU_BTNS
     },
     doubledr: {
       id:'doubledr', n:11, name:'双截龙 格斗', en:'DOUBLE DRAGON', year:'1995', maker:'TECHNOS / SNK', sys:'NEO GEO', cat:'格斗',
