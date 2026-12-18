@@ -724,7 +724,20 @@
   window.__showErr = showErr;
   window.addEventListener('error', function(ev){
     try {
-      if (ev && (ev.message || ev.error)) showErr((ev.message || String(ev.error)) + (ev.lineno ? ' @' + ev.lineno + ':' + (ev.colno || 0) : ''));
+      if (!ev) return;
+      var msg = ev.message || (ev.error ? String(ev.error) : '');
+      if (!msg) return;
+      var file = ev.filename || '';
+      // 只上报本页同源脚本的错误。浏览器注入脚本/插件等跨域脚本抛错会被浏览器脱敏成
+      // 无文件名、无行号的 "Script error."（或带着别家域名），并非页面自身 bug，直接忽略。
+      if (file){
+        var same = false;
+        try { same = new URL(file, location.href).origin === location.origin; } catch(e){}
+        if (!same) return;
+      } else if (msg === 'Script error.') {
+        return;
+      }
+      showErr(msg + (ev.lineno ? ' @' + ev.lineno + ':' + (ev.colno || 0) : ''));
     } catch(e){}
   });
 })();
