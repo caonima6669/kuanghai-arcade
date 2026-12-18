@@ -40,6 +40,9 @@ for mid, key in POSTERS.items():
     s = s.replace(old, 'assets/posters/%s.jpg' % key)
 assert 'https://aka.doubaocdn.com/l/fBdHpG7yKS' in s
 s = s.replace('https://aka.doubaocdn.com/l/fBdHpG7yKS', 'assets/posters/captcomm.jpg')
+# 第 15 款：威虎战机（varth）海报
+assert 'https://aka.doubaocdn.com/s/SLBOsc7GVn' in s
+s = s.replace('https://aka.doubaocdn.com/s/SLBOsc7GVn', 'assets/posters/varth.jpg')
 
 # 4) DATA / MEDIA / BIOS
 s = s.replace("var DATA = 'https://cdn.emulatorjs.org/latest/data/';", "var DATA = 'assets/ejs/';   // 本地内核（EmulatorJS fbneo 核心已随仓库分发）")
@@ -70,6 +73,7 @@ ROM_OLD = {
     'sf2.zip':      "rom:'https://aka.doubaocdn.com/s/aVzQjUQywZ'",
     'sfa.zip':      "rom:'https://aka.doubaocdn.com/s/MMuc2IlVFa'",
     'pfghtj.zip':   "rom:'https://aka.doubaocdn.com/s/F8xHdN5duM'",
+    'varth.zip':    "rom:'https://aka.doubaocdn.com/s/1WbZm7iyP9'",
 }
 for name, old in ROM_OLD.items():
     assert old in s, old

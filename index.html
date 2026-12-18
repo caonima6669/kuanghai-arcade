@@ -285,6 +285,9 @@
   .gbtn.e{background:radial-gradient(circle at 32% 24%,rgba(228,200,255,.28) 0%,rgba(155,91,240,.18) 46%,rgba(66,28,132,.22) 100%);}
   .gbtn.f{background:radial-gradient(circle at 32% 24%,rgba(255,210,190,.28) 0%,rgba(255,90,54,.18) 46%,rgba(130,28,8,.22) 100%);}
   .gbtn.s{background:radial-gradient(circle at 32% 24%,rgba(255,240,180,.30) 0%,rgba(255,154,31,.20) 46%,rgba(160,34,0,.24) 100%);}
+  /* 威虎战机：A「连发」开启时的点亮态（一亮起 = 正在自动连发） */
+  .gbtn.on{filter:brightness(1.32) saturate(1.25);box-shadow:0 0 0 2px rgba(255,226,120,.95),0 0 18px rgba(255,170,50,.9),inset 0 1px 0 rgba(255,255,255,.55) !important;}
+  .gbtn.on small{color:#fff6c8;}
 
   /* ===== 手机适配 ===== */
   @media (max-width:900px){
@@ -377,6 +380,9 @@
   @media (orientation:portrait){
     body.touch.playing .pad{display:none !important;}
     body.touch.playing .rotate{display:flex;}
+    /* 竖版射击（威虎战机）：本来就是竖着玩的，竖屏直接显示手柄开打，不弹「请横屏」提示 */
+    body.touch.playing.vgame .rotate{display:none !important;}
+    body.touch.playing.vgame .pad{display:flex !important;}
   }
   /* 平台注入的隐藏评论 iframe 在部分内核里会吃掉点击，禁掉它的指针事件 */
   #miaoda-html-comment{pointer-events:none !important;}
@@ -574,6 +580,9 @@
     <a class="game" data-id="pfight" data-cat="格斗" data-sub="POCKET FIGHTER · 1997 CPS2 日版" tabindex="0">
       <div class="poster"><img src="assets/posters/pfight.jpg" alt="口袋战士" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">口袋战士</div></div>
     </a>
+    <a class="game" data-id="varth" data-cat="射击" data-sub="VARTH · OPERATION THUNDERSTORM · 竖版" tabindex="0">
+      <div class="poster"><img src="assets/posters/varth.jpg" alt="威虎战机" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">威虎战机</div></div>
+    </a>
   </main>
   <button class="pgarrow left" id="pgL" type="button" aria-label="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5L7 12l8 7.5"/></svg></button>
   <button class="pgarrow right" id="pgR" type="button" aria-label="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5L17 12l-8 7.5"/></svg></button>
@@ -581,7 +590,7 @@
 
   <div class="foot">
     <div class="orn"><i></i></div>
-    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 14 款经典内置直开</div>
+    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 15 款经典内置直开</div>
   </div>
 </div>
 
@@ -787,6 +796,11 @@
     { t:'脚', s:'Z', i:8, c:'b', pos:'2 / 2' },
     { t:'宝石', s:'S', i:1, c:'c', pos:'1 / 2', turbo:true }
   ];
+  // 威虎战机（纵版射击）：A = 攻击（点一下开自动连发、再点一下取消），B = 大宝炸弹（Mega Crash）
+  var VARTH_BTNS = [
+    { t:'A', s:'连发', toggle:0, c:'a', pos:'1 / 1' },
+    { t:'B', s:'大宝', i:8, c:'b', pos:'1 / 2' }
+  ];
   var KOF_BTNS = [
     { t:'S', s:'必杀', superKey:true, c:'s', pos:'2 / 1' },
     { t:'E', s:'爆气', macro:[0,8,1], hold:150, c:'e', pos:'1 / 2' },
@@ -881,6 +895,12 @@
       bytes:16426290, romName:'pfghtj.zip', rom: 'assets/roms/pfghtj.zip', bios:false,
       desc:'1997 年 CPS2 上的 Q 版大乱斗《口袋战士》日版原版：街霸与恶魔战士全员变成二头身小人，捡宝石升级攻击、道具乱飞、必杀技糊一屏，三键操作上手极快，打起来最欢乐的一作。A 拳、B 脚、C 宝石（长按连发）。',
       keys:'方向键移动 · X 拳 · Z 脚 · S 宝石 · V 投币 · Enter 开始', btns:PF_BTNS
+    },
+    varth: {
+      id:'varth', n:15, name:'威虎战机', en:'VARTH · OPERATION THUNDERSTORM', year:'1992', maker:'CAPCOM', sys:'CPS1.5 竖版', cat:'射击',
+      bytes:1544618, romName:'varth.zip', rom: 'assets/roms/varth.zip', bios:false,
+      desc:'CAPCOM 1992 年街机纵版卷轴射击经典《威虎战机：雷暴行动》：驾驶战机在 30 关空中大战里对抗被 DUO 控制的超级电脑。竖屏竖着玩：A 键点一下自动连发（不用一直按住，再点一下取消），B 键大宝炸弹 Mega Crash 无限放。',
+      keys:'方向键移动 · X 攻击 · Z 大宝炸弹 · V 投币 · Enter 开始', btns:VARTH_BTNS
     }
   };
 
@@ -1241,6 +1261,7 @@
       el.innerHTML = '<b>' + b.t + '</b><small>' + b.s + '</small>';
       if (b.seq) bindSeqBtn(el, b);
       else if (b.superKey) bindSuperBtn(el, b);
+      else if (b.toggle !== undefined) bindToggleBtn(el, b);
       else bindHold(el, b.macro || [b.i], b.hold, b.turbo);
       wrap.appendChild(el);
     });
@@ -1295,6 +1316,59 @@
     });
     el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   }
+
+  // 「连发」开关键（威虎战机 A）：点一下 = 自动连发开（不用一直按住），再点一下 = 关。
+  // 开启后每 96ms 发一次短脉冲（按下 50ms 后松开），约每秒 10 发；按钮点亮表示正在连发。
+  function bindToggleBtn(el, b){
+    var idxs = b.macro || [b.toggle];
+    var on = false, timer = null;
+    var sm = el.querySelector('small');
+    function pulse(){
+      simSend(idxs, true);
+      setTimeout(function(){ if (on) simSend(idxs, false); }, 52);
+    }
+    function start(){
+      on = true;
+      el.classList.add('on');
+      if (sm) sm.textContent = '连发中';
+      pulse();
+      timer = setInterval(pulse, 96);
+    }
+    function stop(){
+      on = false;
+      if (timer){ clearInterval(timer); timer = null; }
+      el.classList.remove('on');
+      if (sm) sm.textContent = b.s || '连发';
+      simSend(idxs, false);
+    }
+    function flip(){
+      if (on) stop(); else start();
+      el.classList.add('down');
+      setTimeout(function(){ el.classList.remove('down'); }, 110);
+    }
+    window.__varthToggle = flip;   // 键盘 X 也走同一个开关（见下方 keydown 拦截）
+    el.addEventListener('touchstart', function(e){
+      if (e.cancelable) e.preventDefault();
+      e.stopPropagation();
+      flip();
+    }, { passive: false });
+    el.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'touch') return;
+      if (e.button && e.button !== 0) return;
+      e.preventDefault();
+      flip();
+    });
+    el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  }
+  // 威虎战机：键盘 X 与屏幕 A 键一致 —— 按一下开自动连发，再按一下停（吞掉原生的「按住才开火」）
+  window.addEventListener('keydown', function(e){
+    if (!cur || cur.id !== 'varth' || !document.body.classList.contains('playing')) return;
+    if (e.code !== 'KeyX' && e.key !== 'x' && e.key !== 'X') return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.repeat) return;
+    if (window.__varthToggle) window.__varthToggle();
+  }, true);
 
   // 十字方向键：点按走方向；按住拖动时在触点上浮出虚拟摇杆（触摸事件 + 鼠标指针双通道）
   (function(){
@@ -2214,8 +2288,15 @@
     var mid = $('stageMid'), wrap = $('gameWrap');
     var availW = Math.max(200, mid.clientWidth - 8);
     var availH = Math.max(140, mid.clientHeight - 8);
-    var gw = Math.min(availW, availH * 4 / 3);
-    var gh = gw * 3 / 4;
+    var gw, gh;
+    if (document.body.classList.contains('vgame')){
+      // 竖版射击（威虎战机）：画面是 3:4 竖幅，按竖屏尺寸铺满
+      gh = Math.min(availH, availW * 4 / 3);
+      gw = gh * 3 / 4;
+    } else {
+      gw = Math.min(availW, availH * 4 / 3);
+      gh = gw * 3 / 4;
+    }
     wrap.style.width = Math.round(gw) + 'px';
     wrap.style.height = Math.round(gh) + 'px';
     alignStick();
@@ -2303,6 +2384,7 @@
     document.body.classList.add('playing');
     if (document.body.classList) document.body.classList.toggle('kof97', g.id === 'kof97');
     if (document.body.classList) document.body.classList.toggle('kovg', g.id === 'kov');
+    if (document.body.classList) document.body.classList.toggle('vgame', g.id === 'varth');   // 竖版射击：竖屏显示
     if (window.__kofEnter) window.__kofEnter(g.id === 'kof97');
     if (window.__kovEnter) window.__kovEnter(g.id === 'kov');
     if (window.__orEnter) window.__orEnter(g.id === 'orlegend');
@@ -2520,6 +2602,31 @@
     return false;
   }
 
+  // ---------- 威虎战机：无限大宝炸弹（Mega Crash） ----------
+  // 定位：FBNeo 的 CPS1 CpsMem 里 CpsRamFF（68k 工作 RAM，CPU 0xFF0000 起 64KB）在 HEAPU8 的 104,890,368 起。
+  // 偏移 37194（CPU 0xFF914A）= 大宝库存：开局 3，放一发 -1（3→2→1→0），0 时按 B 无效。
+  // 实测（lab35~lab37）：放招瞬间库存 3→2，此时立刻写回 3，下一发照样能放（满屏黄闪正常），
+  //   只要库存不落到 0 就能一直放（3→2→3→2…）：8 连发全成功，且只写这一个字节的对照组也一样生效。
+  // 注意：不能让库存掉到 0 再补（lab26/27 实测：到 0 之后再写 3，游戏不认，按 B 没反应），
+  //   所以用 80ms 轮询，一看到 1/2 就立刻补回 3。
+  var __varthCheatTimer = null;
+  function startVarthCheat(){
+    if (__varthCheatTimer){ clearInterval(__varthCheatTimer); __varthCheatTimer = null; }
+    var BASE = 104890368, OFF_STOCK = 37194;
+    __varthCheatTimer = setInterval(function(){
+      if (!cur || cur.id !== 'varth' || !document.body.classList.contains('playing')){
+        clearInterval(__varthCheatTimer); __varthCheatTimer = null; return;
+      }
+      try {
+        var gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+        var H = gm && gm.Module && gm.Module.HEAPU8;
+        if (!H || H.length <= BASE + OFF_STOCK) return;
+        var v = H[BASE + OFF_STOCK];
+        if (v === 1 || v === 2) H[BASE + OFF_STOCK] = 3;   // 放招后立刻补满，不让它掉到 0
+      } catch(e){}
+    }, 80);
+  }
+
   function boot(g, romFile, biosFile){
     window.EJS_retroarchOpts = [{ name: 'audio_latency', value: 96, isString: false }];
     window.EJS_player = '#game';
@@ -2557,6 +2664,7 @@
           if (++ct < 240) setTimeout(cheatApply, 500);
         })();
       }
+      if (g.id === 'varth') startVarthCheat();   // 威虎战机：无限大宝炸弹（库存一掉就补满）
     };
     var s = document.createElement('script');
     s.src = DATA + 'loader.js';
