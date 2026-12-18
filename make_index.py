@@ -84,6 +84,16 @@ for name, old in ROM_OLD.items():
         new = "rom: 'assets/roms/%s'" % name
     s = s.replace(old, new)
 
+# 5b) 源里直接写本地路径、但单包超过 CF 25MiB 上限的 ROM：生成时替换成分片数组
+LOCAL_SPLIT = {
+    'lastblad.zip': 2,   # 26,513,398 字节，拆 2 片（20MiB + 余量）
+}
+for name, nparts in LOCAL_SPLIT.items():
+    old = "rom: 'assets/roms/%s'" % name
+    assert old in s, old
+    parts = ', '.join("'assets/roms/%s.part%d'" % (name, i) for i in range(1, nparts + 1))
+    s = s.replace(old, 'rom: [%s]' % parts)
+
 # 6) 提示文案
 s = s.replace("$('ldErr').textContent = '无法访问 cdn.emulatorjs.org，请检查网络后重试。';",
               "$('ldErr').textContent = '内核加载失败（assets/ejs/loader.js 没取到），请刷新重试。';")

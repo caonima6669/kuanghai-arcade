@@ -590,6 +590,9 @@
     <a class="game" data-id="powerins" data-cat="格斗" data-sub="POWER INSTINCT · ATLUS 1993" tabindex="0">
       <div class="poster"><img src="assets/posters/powerins.jpg" alt="豪血寺一族" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">豪血寺一族</div></div>
     </a>
+    <a class="game" data-id="lastblad" data-cat="格斗" data-sub="THE LAST BLADE · SNK 1997" tabindex="0">
+      <div class="poster"><img src="assets/posters/lastblad.jpg" alt="月华剑士" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">月华剑士</div></div>
+    </a>
     <a class="game" data-id="varth" data-cat="射击" data-sub="VARTH · OPERATION THUNDERSTORM · 竖版" tabindex="0">
       <div class="poster"><img src="assets/posters/varth.jpg" alt="威虎战机" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">威虎战机</div></div>
     </a>
@@ -600,7 +603,7 @@
 
   <div class="foot">
     <div class="orn"><i></i></div>
-    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 18 款经典内置直开</div>
+    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 19 款经典内置直开</div>
   </div>
 </div>
 
@@ -813,6 +816,13 @@
     { t:'弱脚', s:'Z', i:8, c:'c', pos:'1 / 1' },
     { t:'强脚', s:'A', i:9, c:'d', pos:'1 / 2' }
   ];
+  // 月华剑士（NEO GEO 四键）：A 弱斩 / B 强斩 / C 踢 / D 弹返
+  var LB_BTNS = [
+    { t:'弱斩', s:'X', i:0, c:'a', pos:'2 / 1' },
+    { t:'强斩', s:'Z', i:8, c:'b', pos:'2 / 2' },
+    { t:'踢', s:'S', i:1, c:'c', pos:'1 / 1' },
+    { t:'弹返', s:'A', i:9, c:'d', pos:'1 / 2' }
+  ];
   // 口袋战士（CPS2 三键）：拳 / 脚 / 宝石（特殊）
   var PF_BTNS = [
     { t:'拳', s:'X', i:0, c:'a', pos:'2 / 1' },
@@ -936,6 +946,12 @@
       bytes:6936329, romName:'powerins.zip', rom:'assets/roms/powerins.zip', bios:false,
       desc:'1993 年 ATLUS 街机格斗《豪血寺一族》（Power Instinct）：九名性格夸张的家族成员与挑战者一对一淘汰赛，四键拳脚攻防、搓招出必杀，二段跳与冲刺攻击是招牌动作。弱拳 / 强拳 / 弱脚 / 强脚。',
       keys:'方向键移动 · X 弱拳 · S 强拳 · Z 弱脚 · A 强脚 · V 投币 · Enter 开始', btns:PI_BTNS
+    },
+    lastblad: {
+      id:'lastblad', n:19, name:'月华剑士', en:'THE LAST BLADE · GEKKA NO KENSHI', year:'1997', maker:'SNK', sys:'NEO GEO', cat:'格斗',
+      bytes:26513398, romName:'lastblad.zip', rom: ['assets/roms/lastblad.zip.part1', 'assets/roms/lastblad.zip.part2'], bios:true,
+      desc:'SNK 1997 年幕末刀剑格斗《月华剑士》：枫、雪、守矢等十四名剑士围绕地狱门封印展开死斗，「力 / 技」两种剑质、弹返格挡与奥义超必杀。A 弱斩、B 强斩、C 踢、D 弹返。',
+      keys:'方向键移动 · X 弱斩 · Z 强斩 · S 踢 · A 弹返 · V 投币 · Enter 开始', btns:LB_BTNS
     },
     varth: {
       id:'varth', n:15, name:'威虎战机', en:'VARTH · OPERATION THUNDERSTORM', year:'1992', maker:'CAPCOM', sys:'CPS1.5 竖版', cat:'射击',
