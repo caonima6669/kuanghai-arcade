@@ -230,6 +230,7 @@
   /* 手柄区：任何长按/选中/系统菜单都不允许弹出来 */
   #pad,#pad *{-webkit-user-select:none !important;-moz-user-select:none !important;-ms-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important;-webkit-tap-highlight-color:rgba(0,0,0,0) !important;outline:none !important;}
   .pillbtn,.gbtn,.dkey,.dpad,.stick-knob{touch-action:none !important;}
+  body.vgame.playing #game, body.vgame.playing #game canvas{touch-action:none !important;}
   .stick-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;}
   body.touch .pad{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
     background:linear-gradient(180deg,#1c1032 0%,#0d0619 100%);border-top:2px solid rgba(255,194,71,.22);box-shadow:0 -8px 24px rgba(0,0,0,.5);user-select:none;-webkit-user-select:none;touch-action:none;}
@@ -1224,6 +1225,14 @@
     });
     cb.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   })();
+  // 威虎战机：玩家按过 START 才允许冻结 POD 选择倒计时（见 startVarthCheat）
+  (function(){
+    var sb = document.getElementById('startBtn');
+    if (!sb) return;
+    function arm(){ if (cur && cur.id === 'varth') window.__varthPodArm = true; }
+    sb.addEventListener('touchstart', arm, { capture:true, passive:true });
+    sb.addEventListener('pointerdown', arm, true);
+  })();
   document.querySelectorAll('.pillbtn').forEach(function(el){
     if (el.id === 'coinBtn') return;
     bindHold(el, [parseInt(el.getAttribute('data-idx'), 10)], el.id === 'startBtn' ? 620 : 95);
@@ -1546,6 +1555,81 @@
         }
       }
     };
+  })();
+
+  // ================= 威虎战机：画面上直接拖着飞机走 =================
+  // 竖版射击只有两键，玩家习惯「手指按在屏幕上拖」来躲弹幕：在 #game 画布区域触摸拖动，
+  // 相对拖动方向 → 上下左右四个方向输入（跟摇杆同一套 simulateInput 索引 4/5/6/7），
+  // 松手立刻松开全部方向。只对威虎战机（body.vgame）生效，其它游戏不受影响。
+  (function(){
+    var host = document.getElementById('game');
+    if (!host) return;
+    var DIR = { u:4, d:5, l:6, r:7 };
+    var DEAD = 14;          // 死区（px）：手指微抖不动
+    var FOLLOW = 46;        // 拖动超过这个距离锚点跟着走，飞机才能持续移动
+    var held = { u:0, d:0, l:0, r:0 };
+    var tid = null, pid = null, ax = 0, ay = 0;
+    function ok(){
+      return document.body.classList.contains('vgame') && document.body.classList.contains('playing');
+    }
+    function send(k, on){
+      on = on ? 1 : 0;
+      if (held[k] === on) return;
+      held[k] = on;
+      try { window.EJS_emulator.gameManager.simulateInput(0, DIR[k], on); } catch(e){}
+    }
+    function releaseAll(){ send('u',0); send('d',0); send('l',0); send('r',0); }
+    function apply(dx, dy){
+      send('l', dx < -DEAD); send('r', dx > DEAD);
+      send('u', dy < -DEAD); send('d', dy > DEAD);
+    }
+    function moveTo(x, y){
+      var dx = x - ax, dy = y - ay;
+      if (dx > FOLLOW){ ax = x - FOLLOW; } else if (dx < -FOLLOW){ ax = x + FOLLOW; }
+      if (dy > FOLLOW){ ay = y - FOLLOW; } else if (dy < -FOLLOW){ ay = y + FOLLOW; }
+      apply(x - ax, y - ay);
+    }
+    // 触摸通道
+    host.addEventListener('touchstart', function(e){
+      if (!ok() || tid !== null) return;
+      var ts = e.changedTouches || [], t = ts[0];
+      if (!t) return;
+      if (e.cancelable) e.preventDefault();
+      tid = t.identifier; ax = t.clientX; ay = t.clientY;
+      releaseAll();
+    }, { capture:true, passive:false });
+    host.addEventListener('touchmove', function(e){
+      if (tid === null) return;
+      var ts = e.changedTouches || [], t = null;
+      for (var i = 0; i < ts.length; i++){ if (ts[i].identifier === tid){ t = ts[i]; break; } }
+      if (!t) return;
+      if (e.cancelable) e.preventDefault();
+      moveTo(t.clientX, t.clientY);
+    }, { capture:true, passive:false });
+    function onTEnd(e){
+      if (tid === null) return;
+      var ts = e.changedTouches || [];
+      for (var i = 0; i < ts.length; i++){
+        if (ts[i].identifier === tid){ tid = null; releaseAll(); return; }
+      }
+    }
+    host.addEventListener('touchend', onTEnd, { capture:true });
+    host.addEventListener('touchcancel', onTEnd, { capture:true });
+    // 鼠标 / 触控笔（电脑上也能拖）
+    host.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'touch' || !ok() || pid !== null) return;
+      pid = e.pointerId; ax = e.clientX; ay = e.clientY;
+      releaseAll();
+    }, true);
+    host.addEventListener('pointermove', function(e){
+      if (pid === null || e.pointerId !== pid) return;
+      moveTo(e.clientX, e.clientY);
+    }, true);
+    function onPEnd(e){ if (pid !== null && e.pointerId === pid){ pid = null; releaseAll(); } }
+    host.addEventListener('pointerup', onPEnd, true);
+    host.addEventListener('pointercancel', onPEnd, true);
+    window.addEventListener('blur', releaseAll);
+    window.__varthDragRelease = releaseAll;
   })();
 
   // ================= 97拳皇 · 出招助手（简化出招 + 一键必杀） =================
@@ -2612,7 +2696,8 @@
   var __varthCheatTimer = null;
   function startVarthCheat(){
     if (__varthCheatTimer){ clearInterval(__varthCheatTimer); __varthCheatTimer = null; }
-    var BASE = 104890368, OFF_STOCK = 37194;
+    var BASE = 104890368, OFF_STOCK = 37194, OFF_PODTIME = 6279;
+    var started = false;   // 见过库存>0 就算已经进关卡，之后不再碰开局倒计时
     __varthCheatTimer = setInterval(function(){
       if (!cur || cur.id !== 'varth' || !document.body.classList.contains('playing')){
         clearInterval(__varthCheatTimer); __varthCheatTimer = null; return;
@@ -2622,6 +2707,13 @@
         var H = gm && gm.Module && gm.Module.HEAPU8;
         if (!H || H.length <= BASE + OFF_STOCK) return;
         var v = H[BASE + OFF_STOCK];
+        if (v > 0) started = true;
+        // 开局 POD SELECT（SMART / FIXED）有个 10 秒倒计时，到 0 就自动确认，来不及选。
+        // 偏移 6279（CPU 0xFF1887）= 倒计时秒数，进关卡前每 80ms 把它按回 9，玩家自己按 A / START 确认才过。
+        if (!started && window.__varthPodArm){
+          var pt = H[BASE + OFF_PODTIME];
+          if (pt >= 1 && pt <= 9) H[BASE + OFF_PODTIME] = 9;
+        }
         if (v === 1 || v === 2) H[BASE + OFF_STOCK] = 3;   // 放招后立刻补满，不让它掉到 0
       } catch(e){}
     }, 80);
