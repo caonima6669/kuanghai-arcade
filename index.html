@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>狂嗨游戏厅 · 街机大厅</title>
+<!-- 字体：已移除失效的外部字体链接，改用系统衬线字体（Songti SC / SimSun） -->
+<style>
+  :root{
+    --gold:#d9b979;--gold-hi:#f3e2bd;--gold-lo:#9a7b46;--amber:#ff8a1f;--red:#ff4d4d;--bg:#070707;--panel:#101010;
+    --cyan:#22e6ff;--pink:#ff3d9a;--violet:#8b5cf6;
+    --txt:#efe9dc;--dim:#8d8676;--line:rgba(217,185,121,.2);
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+    /* 设计基准 = 样图 1942×1214：宽高同时约束的等比缩放单位，整页永远一屏放得下 */
+    --u:min(0.05149vw, 0.08237vh);
+  }
+  @supports (height:100dvh){ :root{ --u:min(0.05149vw, 0.08237dvh); } }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;}
+  /* 全站禁止长按弹系统菜单（截屏/保存图片/复制文字那类弹窗）：不可选中、不可拖拽图片、触摸长按无 callout */
+  html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;touch-action:manipulation;}
+  img,canvas,svg,video{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;pointer-events:none;}
+  input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;}
+  html,body{margin:0;padding:0;min-height:100%;}
+  body{
+    position:relative;
+    background:linear-gradient(180deg, rgba(6,6,6,.22) 0%, rgba(8,8,8,.10) 45%, rgba(5,5,5,.22) 100%),
+      url("assets/bg.jpg") center center / cover no-repeat,
+      #060606;
+    background-attachment:fixed;
+    color:var(--txt);
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    min-height:100vh;min-height:100dvh;
+    overflow-x:hidden;
+  }
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 42%, rgba(0,0,0,0) 58%, rgba(0,0,0,.42) 100%);}
+  button{font-family:inherit;cursor:pointer;}
+  .hidden{display:none !important;}
+  .lock{overflow:hidden;}
+  #lobby{position:relative;z-index:1;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding:calc(var(--u) * 48) 0 0;}
+  /* 底排脚下的暖金地面反光：把地板提亮一点，卡片贴地阴影才立得住 */
+  #lobby::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--u) * 300);z-index:0;pointer-events:none;
+    background:
+      radial-gradient(58% 96% at 50% 100%, rgba(214,162,88,.34) 0%, rgba(140,98,48,.16) 46%, rgba(0,0,0,0) 78%),
+      linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(130,94,50,.10) 58%, rgba(170,120,64,.16) 100%);}
+
+  /* ===== 四角小文案（按样图坐标） ===== */
+  .corner{position:absolute;z-index:2;display:flex;flex-direction:column;gap:calc(var(--u) * 5);font-family:var(--serif);font-size:calc(var(--u) * 19);letter-spacing:.2em;line-height:1.55;color:#b3a180;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.8);}
+  .corner b{font-family:var(--serif);font-size:calc(var(--u) * 34);font-weight:700;color:#dcc08a;letter-spacing:.26em;line-height:1.25;}
+  .corner::after{content:"";width:calc(var(--u) * 100);height:1px;margin-top:calc(var(--u) * 10);background:linear-gradient(90deg,rgba(217,185,121,.95),rgba(217,185,121,0));}
+  .corner span{white-space:nowrap;}
+  .c-tl{left:calc(var(--u) * 64);top:calc(var(--u) * 56);}
+  .c-tr{right:calc(var(--u) * 64);top:calc(var(--u) * 56);align-items:flex-end;text-align:right;}
+  .c-tr::after{background:linear-gradient(270deg,rgba(217,185,121,.95),rgba(217,185,121,0));}
+  .c-bl{left:calc(var(--u) * 64);bottom:calc(var(--u) * 60);}
+  .c-br{right:calc(var(--u) * 64);bottom:calc(var(--u) * 60);align-items:flex-end;text-align:right;}
+  .c-br::after{background:linear-gradient(270deg,rgba(217,185,121,.95),rgba(217,185,121,0));}
+
+  /* ===== 顶部：菱形饰线 + 金色衬线大标题 ===== */
+  .marquee{position:relative;z-index:3;padding:0 20px;text-align:center;}
+  .marquee-in{max-width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;}
+  .titles{display:flex;flex-direction:column;align-items:center;max-width:100%;}
+  .orn{display:flex;align-items:center;justify-content:center;}
+  .orn::before,.orn::after{content:"";flex:1;height:1px;}
+  .orn::before{background:linear-gradient(90deg,rgba(217,185,121,0),rgba(217,185,121,.8));}
+  .orn::after{background:linear-gradient(270deg,rgba(217,185,121,0),rgba(217,185,121,.8));}
+  .orn i{flex:none;width:calc(var(--u) * 8);height:calc(var(--u) * 8);min-width:6px;min-height:6px;margin:0 calc(var(--u) * 13);display:block;transform:rotate(45deg);
+    background:linear-gradient(135deg,#fbf0d6 0%,#d9b979 55%,#a1783f 100%);box-shadow:0 0 10px rgba(217,185,121,.7);}
+  .orn.o1{width:calc(var(--u) * 360);margin-bottom:calc(var(--u) * 14);}
+  .orn.o2{width:calc(var(--u) * 620);margin-top:calc(var(--u) * 14);}
+  .h1row{display:flex;align-items:center;justify-content:center;gap:calc(var(--u) * 26);max-width:100%;}
+  .h1row .wing{flex:0 1 calc(var(--u) * 100);min-width:16px;height:1px;position:relative;}
+  .h1row .wing.l{background:linear-gradient(90deg,rgba(217,185,121,0),rgba(217,185,121,.78));}
+  .h1row .wing.r{background:linear-gradient(270deg,rgba(217,185,121,0),rgba(217,185,121,.78));}
+  .h1row .wing::after{content:"";position:absolute;top:-3px;width:calc(var(--u) * 9);height:calc(var(--u) * 9);transform:rotate(45deg);background:linear-gradient(135deg,#fbf0d6,#c49a5d);box-shadow:0 0 8px rgba(217,185,121,.7);}
+  .h1row .wing.l::after{right:-2px;}
+  .h1row .wing.r::after{left:-2px;}
+  .titles h1{margin:0;font-family:var(--serif);font-size:calc(var(--u) * 103);line-height:1.1;font-weight:900;letter-spacing:.135em;padding-left:.135em;white-space:nowrap;
+    background:linear-gradient(180deg,#fdf4dd 0%,#f1d6a6 34%,#cda166 68%,#a0763f 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 26px rgba(217,185,121,.28));}
+  .subline{display:flex;align-items:center;justify-content:center;gap:calc(var(--u) * 16);margin-top:calc(var(--u) * 12);}
+  .subline .rule{width:calc(var(--u) * 44);min-width:16px;height:1px;background:rgba(217,185,121,.65);}
+  .subline .sub{font-family:var(--serif);font-size:calc(var(--u) * 24);font-weight:600;letter-spacing:.34em;padding-left:.34em;color:#c9ad7b;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.85);}
+
+  /* ===== 分类栏 ===== */
+  .tabs{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:calc(var(--u) * 18);}
+  .tab{border:0;background:none;font-family:var(--serif);font-size:calc(var(--u) * 28);font-weight:600;letter-spacing:.24em;padding:calc(var(--u) * 5) calc(var(--u) * 20) calc(var(--u) * 10);color:#b6a382;position:relative;transition:color .2s;text-shadow:0 1px 4px rgba(0,0,0,.98),0 0 14px rgba(0,0,0,.85);}
+  .tab::after{content:"";position:absolute;left:50%;bottom:calc(var(--u) * 2);width:0;height:calc(var(--u) * 3);min-height:1.5px;transform:translateX(-50%);border-radius:2px;background:linear-gradient(90deg,rgba(243,226,189,0),#f6e7c2,rgba(243,226,189,0));transition:width .26s ease;}
+  .tab:hover{color:#e8d5a9;}
+  .tab.on{color:#f7ead0;}
+  .tab.on::after{width:58%;box-shadow:0 0 10px rgba(217,185,121,.95),0 2px 8px rgba(217,170,90,.6);}
+  .tdot{color:#7d6d53;font-size:calc(var(--u) * 19);line-height:1;user-select:none;pointer-events:none;padding:0 calc(var(--u) * 2) calc(var(--u) * 8);}
+  .search-btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:#d2b784;padding:calc(var(--u) * 5) calc(var(--u) * 10) calc(var(--u) * 9) calc(var(--u) * 14);margin-left:calc(var(--u) * 8);transition:color .2s,transform .2s;}
+  .search-btn:hover{color:#f6e7c2;transform:scale(1.08);}
+  .search-btn svg{width:calc(var(--u) * 31);height:calc(var(--u) * 31);min-width:16px;min-height:16px;display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.9));}
+  .search-inp{width:0;opacity:0;border:0;border-bottom:1px solid rgba(217,185,121,.6);background:rgba(0,0,0,.35);color:#f1e3c1;font-family:var(--serif);font-size:calc(var(--u) * 17);padding:3px 0;margin:0;letter-spacing:.08em;outline:none;transition:width .25s ease,opacity .2s,padding .25s ease,margin .25s ease;}
+  .search-inp.open{width:calc(var(--u) * 156);min-width:96px;opacity:1;padding:3px 9px;margin:0 0 calc(var(--u) * 10) calc(var(--u) * 8);}
+  .search-inp::placeholder{color:#8a7c63;}
+
+  /* ===== 游戏海报墙（居中 1277/1942 宽 · 四列 · 双金细框） ===== */
+  .grid{width:calc(var(--u) * 1277);max-width:none;margin:calc(var(--u) * 33) auto 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u) * 37) calc(var(--u) * 36);}
+  /* 大厅分页：一页 8 款，左右透明箭头翻页 */
+  .pwrap{position:relative;}
+  .game.pg-hide{display:none !important;}
+  .pgarrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:calc(var(--u) * 66);height:calc(var(--u) * 150);
+    border:0;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,0) 78%);color:#fff3d8;opacity:.5;cursor:pointer;padding:0;
+    display:flex;align-items:center;justify-content:center;border-radius:50%;
+    transition:opacity .18s ease,transform .18s ease; -webkit-tap-highlight-color:transparent;user-select:none;}
+  .pgarrow svg{width:calc(var(--u) * 46);height:calc(var(--u) * 46);display:block;filter:drop-shadow(0 0 calc(var(--u) * 10) rgba(0,0,0,.9));}
+  .pgarrow:hover{opacity:1;}
+  .pgarrow:active{opacity:1;transform:translateY(-50%) scale(.94);}
+  .pgarrow[disabled]{opacity:.22;cursor:default;}
+  .pgarrow.left{left:calc(50% - var(--u) * 700);}
+  .grid.pg-center{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u) * 37) calc(var(--u) * 36);}
+  .grid.pg-center .game{width:calc((100% - var(--u) * 108) / 4);}
+  .pgarrow.right{right:calc(50% - var(--u) * 700);}
+  .game{position:relative;display:block;text-decoration:none;color:inherit;outline:none;cursor:pointer;transition:transform .25s ease;}
+  .game.hide{display:none !important;}
+  .poster{position:relative;aspect-ratio:287/344;border-radius:calc(var(--u) * 10);overflow:hidden;background:#0f0d0b;
+    box-shadow:0 0 0 calc(var(--u) * 3) #0a0908, 0 0 0 calc(var(--u) * 4.5) rgba(216,184,124,.92), 0 0 0 calc(var(--u) * 6) rgba(0,0,0,.6), 0 calc(var(--u) * 22) calc(var(--u) * 40) rgba(0,0,0,.78), 0 0 calc(var(--u) * 34) rgba(200,160,90,.12), inset 0 0 0 1px rgba(250,232,196,.34);
+    transition:box-shadow .25s,transform .25s;}
+  .poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease;}
+  .poster::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:calc(var(--u) * 9);
+    box-shadow:inset 0 0 0 1px rgba(255,240,205,.16), inset 0 0 calc(var(--u) * 26) rgba(0,0,0,.36);}
+  .poster::after{content:"";position:absolute;top:-55%;left:-80%;width:50%;height:210%;z-index:2;pointer-events:none;
+    background:linear-gradient(90deg,rgba(255,235,190,0),rgba(255,235,190,.18),rgba(255,235,190,0));
+    transform:rotate(18deg);transition:left .7s ease;opacity:0;}
+  .game:hover .poster::after,.game.sel .poster::after{left:140%;opacity:1;}
+  .poster .foil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.28) 70%,rgba(0,0,0,.86) 100%);}
+  .poster .cat,.poster .yr,.poster .go{display:none;}
+  .poster .g-title{position:absolute;left:6%;right:6%;bottom:calc(var(--u) * 28);z-index:4;text-align:center;font-family:var(--serif);font-size:calc(var(--u) * 30);font-weight:700;letter-spacing:.16em;line-height:1.25;color:#f3e3c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 calc(var(--u) * 26) rgba(0,0,0,.85);pointer-events:none;}
+  .game:hover,.game.sel,.game:focus-visible{transform:translateY(calc(var(--u) * -6));}
+  .game:hover .poster,.game.sel .poster,.game:focus-visible .poster{
+    box-shadow:0 0 0 calc(var(--u) * 3) #0a0908, 0 0 0 calc(var(--u) * 4.5) #f3e2bd, 0 0 0 calc(var(--u) * 6) rgba(0,0,0,.6), 0 calc(var(--u) * 24) calc(var(--u) * 42) rgba(0,0,0,.8), 0 0 calc(var(--u) * 44) rgba(217,185,121,.42), inset 0 0 0 1px rgba(255,244,214,.5);}
+  .game:hover .poster img,.game.sel .poster img{transform:scale(1.05);}
+
+  /* 底排卡片站在地板上的接触阴影 + 地面微反光（贴地） */
+  .game::after{content:"";position:absolute;z-index:-1;left:-5%;right:-5%;bottom:calc(var(--u) * -62);height:calc(var(--u) * 90);pointer-events:none;opacity:0;transition:opacity .25s;
+    background:
+      radial-gradient(44% 28% at 50% 30%, rgba(0,0,0,1) 0%, rgba(0,0,0,.94) 50%, rgba(0,0,0,0) 100%),
+      radial-gradient(62% 56% at 50% 44%, rgba(0,0,0,.88) 0%, rgba(0,0,0,.5) 52%, rgba(0,0,0,0) 80%);
+    filter:blur(calc(var(--u) * 4));}
+  .game:nth-child(n+5)::after{opacity:1;}
+  .game::before{content:"";position:absolute;z-index:-1;left:7%;right:7%;top:calc(100% + var(--u) * 10);height:calc(var(--u) * 46);pointer-events:none;opacity:0;
+    background:linear-gradient(180deg, rgba(255,222,166,.22) 0%, rgba(170,126,72,.10) 42%, rgba(0,0,0,0) 100%);
+    filter:blur(calc(var(--u) * 2));}
+  .game:nth-child(n+5)::before{opacity:1;}
+
+  /* 底部：菱形饰线 */
+  .foot{position:relative;z-index:2;margin-top:auto;padding:calc(var(--u) * 40) 20px calc(var(--u) * 37);text-align:center;}
+  .foot .orn{width:calc(var(--u) * 565);margin:0 auto;}
+  .foot-tip{display:none;margin-top:calc(var(--u) * 14);font-size:calc(var(--u) * 13);letter-spacing:.22em;color:#75694f;text-shadow:0 1px 3px rgba(0,0,0,.9);}
+
+  /* ===== 详情弹窗（黑金） ===== */
+  .detail{position:fixed;inset:0;z-index:60;background:rgba(3,3,3,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;}
+  .d-box{position:relative;width:min(780px,100%);max-height:92vh;max-height:92dvh;overflow:auto;display:flex;gap:22px;padding:24px;border-radius:8px;
+    background:linear-gradient(180deg,#151413 0%,#0b0a0a 100%);border:1px solid rgba(217,185,121,.42);
+    box-shadow:0 0 0 5px rgba(217,185,121,.06), 0 28px 70px rgba(0,0,0,.8), 0 0 60px rgba(217,185,121,.10);}
+  .d-close{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(217,185,121,.35);background:rgba(255,255,255,.04);color:#e6d3a6;font-size:15px;z-index:2;}
+  .d-cover{flex:none;display:flex;justify-content:center;}
+  .d-cover img{width:230px;aspect-ratio:5/7;object-fit:cover;border-radius:4px;border:1px solid rgba(217,185,121,.45);box-shadow:0 0 0 5px #0c0b0b,0 14px 34px rgba(0,0,0,.7);display:block;}
+  .d-body{flex:1;min-width:0;padding-right:26px;}
+  .d-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{font-size:11px;padding:3px 10px;border-radius:2px;background:rgba(217,185,121,.08);border:1px solid rgba(217,185,121,.25);color:#dcc79a;white-space:nowrap;letter-spacing:.05em;}
+  .d-name{margin:12px 0 0;font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;font-size:28px;font-weight:700;letter-spacing:.1em;line-height:1.2;color:#f3e3bd;text-shadow:0 1px 0 rgba(0,0,0,.6);}
+  .d-en{font-size:11.5px;letter-spacing:.22em;color:#8d8268;text-transform:uppercase;margin-top:5px;}
+  .d-desc{margin:13px 0 0;font-size:13.5px;line-height:1.8;color:#cfc6b3;}
+  .d-info{margin-top:12px;font-size:12.5px;line-height:1.9;color:#b9ae98;background:rgba(255,255,255,.03);border:1px solid rgba(217,185,121,.16);border-radius:4px;padding:9px 12px;}
+  .d-info b{color:#e0c58c;font-weight:600;}
+  .play{margin-top:16px;width:100%;padding:14px;border:0;border-radius:4px;font-size:17px;font-weight:800;letter-spacing:.3em;text-indent:.3em;color:#1c1408;background:linear-gradient(180deg,#f6e7c1 0%,#dcbd7f 55%,#b98e4f 100%);box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .1s,filter .15s;}
+  .play:hover{filter:brightness(1.06);}
+  .play:active{transform:translateY(2px);}
+  @media (max-height:540px){
+    .detail{padding:8px;}
+    .d-box{gap:14px;padding:14px;border-radius:6px;}
+    .d-cover img{width:132px;border-radius:3px;}
+    .d-name{font-size:21px;margin-top:6px;}
+    .d-en{font-size:10px;letter-spacing:.1em;}
+    .d-desc{font-size:11.5px;line-height:1.6;margin-top:7px;}
+    .d-info{font-size:11px;line-height:1.6;margin-top:7px;padding:6px 9px;}
+    .d-chips{gap:4px;}
+    .chip{font-size:10px;padding:2px 7px;}
+    .play{margin-top:9px;padding:10px;font-size:15.5px;border-radius:3px;}
+    .d-close{right:7px;top:7px;width:28px;height:28px;font-size:13px;}
+    .d-loadhint{font-size:10px;}
+  }
+  .d-loadhint{margin-top:8px;font-size:11.5px;color:#8a806c;text-align:center;}
+
+  /* ===== 游戏舞台 ===== */
+  .stage{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:radial-gradient(900px 420px at 50% 0%,#1a0d30 0%,#05030b 70%);}
+  /* 玩游戏时舞台用纯色背景，省掉每帧的渐变重绘；旋转横屏时让整个舞台独立成合成层，减少重排重绘 */
+  body.playing .stage{background:#05030b;}
+  body.touch.playing.rotland #stage{will-change:transform;backface-visibility:hidden;}
+  .sbar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:rgba(10,5,22,.72);border-bottom:1px solid rgba(255,194,71,.18);}
+  .sbtn{flex:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#f0e6ff;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;white-space:nowrap;}
+  .sbtn:hover{border-color:rgba(255,194,71,.6);color:#ffe3a3;}
+  .sbtn:active{transform:translateY(1px);}
+  .stitle{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.2;}
+  .stitle span{font-size:15px;font-weight:900;color:#ffe9b0;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+  .stitle i{font-style:normal;font-size:10.5px;color:#a493c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+  .sright{flex:none;display:flex;gap:6px;}
+  #stageMid{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px;}
+  #gameWrap{position:relative;margin:auto;width:640px;height:480px;flex:none;}
+  #game{position:relative;width:100%;height:100%;background:#000;border-radius:10px;overflow:hidden;border:2px solid #32205a;box-shadow:0 0 0 1px rgba(255,190,90,.28),0 10px 34px rgba(0,0,0,.65),0 0 28px rgba(255,140,30,.14);}
+  #game .ejs_start_button{position:absolute !important;top:50% !important;bottom:auto !important;left:50% !important;transform:translate(-50%,-50%) !important;z-index:5;
+    width:auto !important;height:auto !important;min-width:190px !important;padding:15px 34px !important;border:0 !important;border-radius:14px !important;
+    font-family:inherit !important;font-size:19px !important;font-weight:900 !important;letter-spacing:.14em !important;color:#2a1400 !important;
+    background:linear-gradient(180deg,#ffe07a,#ff9b2e 70%,#ff7b1c) !important;box-shadow:0 8px 26px rgba(255,150,40,.5),inset 0 2px 0 rgba(255,255,255,.55) !important;}
+  /* 隐藏 EmulatorJS 自带手柄、菜单键和菜单面板：菜单功能已整体移除 */
+  .ejs_virtualGamepad_parent,.ejs_virtualGamepad_open,.ejs_menu_button,.ejs_menu,.ejs_menu_parent{display:none !important;}
+
+  /* 装载进度层 */
+  .loaderBox{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:10px;text-align:center;
+    background:radial-gradient(420px 260px at 50% 40%,#1e1038 0%,#07040e 78%);}
+  .ld-title{font-size:14px;color:#b9a9d6;letter-spacing:.06em;}
+  .ld-title b{color:#ffd98a;font-weight:800;font-size:16px;margin-left:4px;}
+  .ld-bar{width:min(300px,72%);height:12px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);overflow:hidden;}
+  .ld-bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ffd94a,#ff8a1f);box-shadow:0 0 14px rgba(255,150,40,.8);transition:width .15s linear;}
+  .ld-sub{font-size:12px;color:#9d8fba;font-variant-numeric:tabular-nums;}
+  .ld-err{margin-top:2px;max-width:88%;font-size:12.5px;line-height:1.7;color:#ff9a9a;}
+  .ld-retry{margin-top:4px;padding:9px 20px;border-radius:10px;border:1px solid rgba(255,194,71,.6);background:rgba(255,180,60,.14);color:#ffd98a;font-size:13px;font-weight:700;}
+
+  /* ===== 手机虚拟街机手柄 ===== */
+  /* 游戏中彻底关掉文字选中、长按复制菜单、蓝色高亮（安卓长按会把虚拟手柄顶掉） */
+  body.playing,body.playing *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;}
+  body.playing #stageMid,body.playing #gameWrap,body.playing #game,body.playing canvas{touch-action:none;}
+  .pad{display:none;}
+  /* 手柄区：任何长按/选中/系统菜单都不允许弹出来 */
+  #pad,#pad *{-webkit-user-select:none !important;-moz-user-select:none !important;-ms-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important;-webkit-tap-highlight-color:rgba(0,0,0,0) !important;outline:none !important;}
+  .pillbtn,.gbtn,.dkey,.dpad,.stick-knob{touch-action:none !important;}
+  .stick-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  body.touch .pad{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#1c1032 0%,#0d0619 100%);border-top:2px solid rgba(255,194,71,.22);box-shadow:0 -8px 24px rgba(0,0,0,.5);user-select:none;-webkit-user-select:none;touch-action:none;}
+  /* 圆形虚拟摇杆：底座 + 四个箭头指示 + 居中的摇杆帽（按下后原点跟着手指走，可点按也可拖动搓招） */
+  .dpad{position:relative;width:104px;height:104px;border-radius:50%;touch-action:none;
+    background:radial-gradient(circle at 50% 34%,#40296f 0%,#28184e 46%,#140b2b 80%,#0a0514 100%);
+    border:2px solid rgba(152,112,236,.58);
+    box-shadow:inset 0 7px 16px rgba(0,0,0,.72),inset 0 -3px 8px rgba(150,110,230,.22),0 6px 16px rgba(0,0,0,.55),0 0 0 4px rgba(255,255,255,.035);}
+  .dpad::before{content:"";position:absolute;inset:14%;border-radius:50%;border:1.5px dashed rgba(168,128,246,.30);}
+  .dpad::after{content:"";position:absolute;inset:-9px;border-radius:50%;}
+  .dkey{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none;
+    width:28%;height:28%;font-size:13px;line-height:1;font-weight:900;color:rgba(255,214,130,.78);
+    text-shadow:0 1px 2px rgba(0,0,0,.85);transition:color .06s,transform .06s,filter .06s;}
+  .dkey.u{left:36%;top:1%;} .dkey.d{left:36%;bottom:1%;} .dkey.l{left:1%;top:36%;} .dkey.r{right:1%;top:36%;}
+  .dkey.on{color:#ffe98a;transform:scale(1.32);filter:drop-shadow(0 0 7px rgba(255,180,60,.95));}
+  .stick-knob{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:0;border-radius:50%;pointer-events:none;will-change:transform;
+    transform:translate(-50%,-50%);opacity:1;
+    background:radial-gradient(circle at 36% 28%,#ffd9b0 0%,#ff7a52 32%,#c9341c 66%,#6a1006 100%);
+    border:2px solid rgba(255,224,180,.78);
+    box-shadow:0 4px 10px rgba(0,0,0,.62),inset 0 3px 5px rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.40);}
+  .dpad.live .stick-knob{box-shadow:0 6px 14px rgba(0,0,0,.66),0 0 16px rgba(255,130,60,.60),inset 0 3px 5px rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.40);}
+  .pad-right{display:flex;flex-direction:column;align-items:flex-end;gap:9px;}
+  .pills{display:flex;gap:8px;}
+  .pillbtn{border:1px solid rgba(255,255,255,.22);color:#2a1400;font-weight:900;font-size:13px;padding:6px 12px;border-radius:999px;line-height:1.15;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;align-items:center;gap:5px;box-shadow:0 3px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.5);}
+  .pillbtn i{font-style:normal;font-size:8.5px;letter-spacing:.08em;opacity:.7;font-weight:800;}
+  .pillbtn.coin{background:linear-gradient(180deg,#ffe07a,#ffb52e);}
+  .pillbtn.start{background:linear-gradient(180deg,#ff8b7a,#ff4b3e);color:#fff7ea;}
+  .pillbtn.coin,.pillbtn.start{background:rgba(10,8,16,.18);border:1px solid rgba(255,255,255,.55);color:rgba(255,255,255,.82);box-shadow:none;text-shadow:0 1px 2px rgba(0,0,0,.85);}
+  .pillbtn.coin i,.pillbtn.start i{opacity:.75;}
+  .pillbtn.coin.down,.pillbtn.start.down{filter:none !important;background:rgba(255,255,255,.2);}
+  .pillbtn.down,.gbtn.down{transform:translateY(3px) !important;filter:brightness(.82);box-shadow:0 1px 0 rgba(0,0,0,.4) !important;}
+  .btns{display:grid;gap:9px;}
+  .btns.two{grid-template-columns:repeat(2,76px);grid-template-rows:76px;}
+  .btns.three,.btns.four{grid-template-columns:repeat(2,62px);grid-template-rows:repeat(2,62px);}
+  .btns.five{grid-template-columns:repeat(3,62px);grid-template-rows:repeat(2,62px);}
+  /* 透明玻璃：几乎全透，只留一圈淡色描边 + 顶部细高光，尽量不挡游戏画面 */
+  .gbtn{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.42);touch-action:none;user-select:none;-webkit-user-select:none;
+    backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+    box-shadow:0 2px 8px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -4px 8px rgba(0,0,0,.12),inset 0 6px 12px rgba(255,255,255,.10);
+    transition:transform .05s,box-shadow .12s,filter .12s;}
+  .gbtn::after{content:"";position:absolute;left:14%;top:5%;width:72%;height:38%;border-radius:50%;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.06) 55%,rgba(255,255,255,0) 100%);
+    filter:blur(.6px);}
+  .gbtn b,.gbtn small{position:relative;z-index:1;}
+  .gbtn b{font-size:21px;font-weight:900;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.45);}
+  .gbtn small{font-size:9.5px;margin-top:2px;color:rgba(255,255,255,.95);font-weight:700;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.7);}
+  .gbtn.a{background:radial-gradient(circle at 32% 24%,rgba(255,170,160,.30) 0%,rgba(244,64,46,.20) 46%,rgba(120,14,8,.22) 100%);}
+  .gbtn.b{background:radial-gradient(circle at 32% 24%,rgba(255,240,170,.30) 0%,rgba(245,176,25,.18) 46%,rgba(132,86,6,.22) 100%);}
+  .gbtn.b b,.gbtn.b small{color:#fff8dc;}
+  .gbtn.c{background:radial-gradient(circle at 32% 24%,rgba(170,255,210,.28) 0%,rgba(34,180,99,.18) 46%,rgba(8,92,46,.22) 100%);}
+  .gbtn.d{background:radial-gradient(circle at 32% 24%,rgba(180,215,255,.28) 0%,rgba(47,127,232,.18) 46%,rgba(14,56,128,.22) 100%);}
+  .gbtn.e{background:radial-gradient(circle at 32% 24%,rgba(228,200,255,.28) 0%,rgba(155,91,240,.18) 46%,rgba(66,28,132,.22) 100%);}
+  .gbtn.f{background:radial-gradient(circle at 32% 24%,rgba(255,210,190,.28) 0%,rgba(255,90,54,.18) 46%,rgba(130,28,8,.22) 100%);}
+  .gbtn.s{background:radial-gradient(circle at 32% 24%,rgba(255,240,180,.30) 0%,rgba(255,154,31,.20) 46%,rgba(160,34,0,.24) 100%);}
+
+  /* ===== 手机适配 ===== */
+  @media (max-width:900px){
+    #lobby{height:auto;min-height:100vh;min-height:100dvh;overflow:visible;padding-top:0;}
+    #lobby::before{display:none;}
+    .game::after,.game::before{display:none;}
+    .corner{display:none;}
+    .marquee{padding-top:20px;}
+    .orn.o1{width:min(52vw,240px);margin-bottom:10px;}
+    .orn.o2{width:min(70vw,320px);margin-top:10px;}
+    .orn i{width:7px;height:7px;margin:0 10px;}
+    .h1row{gap:12px;}
+    .h1row .wing{min-width:16px;}
+    .titles h1{font-size:clamp(32px,7.2vw,58px);}
+    .subline{gap:9px;margin-top:7px;}
+    .subline .rule{width:22px;}
+    .subline .sub{font-size:clamp(10px,1.7vw,14px);}
+    .tabs{margin-top:8px;}
+    .tab{font-size:clamp(13px,2vw,16px);padding:5px 10px 10px;}
+    .tdot{font-size:12px;padding-bottom:4px;}
+    .search-btn{padding:4px 6px 7px 6px;}
+    .search-btn svg{width:17px;height:17px;}
+    .search-inp.open{width:110px;}
+    .grid{width:auto;max-width:760px;margin:18px auto 0;padding:0 18px;grid-template-columns:repeat(3,1fr);gap:22px 16px;}
+    .poster{border-radius:10px;box-shadow:0 0 0 3px #0a0908,0 0 0 4px rgba(214,181,120,.9),0 0 0 5px rgba(0,0,0,.5),0 14px 26px rgba(0,0,0,.72),inset 0 0 0 1px rgba(250,232,196,.3);}
+    .poster .g-title{font-size:15px;bottom:12px;}
+    .foot{padding:26px 16px 26px;}
+    .foot .orn{width:min(56vw,300px);}
+  }
+  @media (max-width:640px){
+    #lobby{padding:0;}
+    .marquee{padding:18px 12px 0;}
+    .orn.o1{width:150px;margin-bottom:9px;}
+    .orn.o2{width:210px;margin-top:9px;}
+    .orn i{width:6px;height:6px;margin:0 9px;}
+    .h1row{gap:10px;}
+    .h1row .wing{min-width:12px;}
+    .titles h1{font-size:clamp(28px,8.8vw,38px);letter-spacing:.12em;padding-left:.12em;}
+    .subline{gap:8px;margin-top:6px;}
+    .subline .rule{width:18px;}
+    .subline .sub{font-size:10px;letter-spacing:.24em;padding-left:.24em;}
+    .tabs{margin-top:8px;}
+    .tab{font-size:13.5px;letter-spacing:.14em;padding:5px 9px 10px;}
+    .tdot{font-size:11px;padding-bottom:5px;}
+    .search-btn{padding:4px 5px 7px 6px;}
+    .search-btn svg{width:16px;height:16px;}
+    .search-inp.open{width:92px;}
+    .grid{grid-template-columns:repeat(2,1fr);gap:20px 12px;padding:0 14px;margin-top:16px;}
+    .poster{border-radius:10px;box-shadow:0 0 0 3px #0a0908,0 0 0 4px rgba(214,181,120,.88),0 0 0 5px rgba(0,0,0,.5),0 14px 26px rgba(0,0,0,.7),inset 0 0 0 1px rgba(250,232,196,.3);}
+    .poster .g-title{font-size:14px;bottom:10px;letter-spacing:.08em;}
+    .foot{padding:22px 14px 30px;}
+    .foot .orn{width:min(58vw,220px);}
+    .foot-tip{font-size:9.5px;letter-spacing:.14em;line-height:1.8;}
+    .detail{padding:10px;}
+    .d-box{flex-direction:column;gap:12px;padding:16px;border-radius:6px;align-items:center;}
+    .d-close{right:10px;top:10px;}
+    .d-cover img{width:auto;height:30dvh;max-width:58vw;aspect-ratio:5/7;}
+    .d-body{width:100%;padding-right:0;text-align:left;}
+    .d-name{font-size:24px;margin-top:8px;}
+    .d-desc{font-size:13px;margin-top:8px;line-height:1.65;}
+    .d-info{margin-top:8px;font-size:12px;line-height:1.8;}
+    .play{margin-top:12px;padding:13px;font-size:17px;position:sticky;bottom:0;}
+    .sbar{padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top));gap:6px;}
+    .sbtn{padding:6px 9px;font-size:12px;border-radius:9px;}
+    .stitle span{font-size:13.5px;}
+    .stitle i{font-size:9.5px;}
+  }
+  /* 手机横屏高度很矮时：灯箱压缩，别占屏幕 */
+  @media (max-height:470px) and (orientation:landscape){
+    #lobby{min-height:100vh;}
+    .corner{display:none;}
+    .marquee{padding:8px 14px 0;}
+    .orn.o1{display:none;}
+    .orn.o2{margin-top:5px;width:min(46vw,300px);}
+    .orn i{width:6px;height:6px;}
+    .h1row{gap:10px;}
+    .titles h1{font-size:26px;letter-spacing:.12em;padding-left:.12em;}
+    .subline{margin-top:4px;}
+    .subline .sub{font-size:10px;letter-spacing:.3em;padding-left:.3em;}
+    .tabs{margin-top:5px;}
+    .tab{font-size:13px;padding:4px 11px 8px;}
+    .grid{width:auto;max-width:760px;margin:10px auto 0;padding:0 14px;gap:14px 12px;}
+    .poster .g-title{font-size:14px;bottom:10px;}
+    .foot{padding:14px 14px 18px;}
+    .foot-tip{display:none;}
+  }
+
+  /* 手机竖屏：不显示手柄，改弹「请横屏」提示（横版街机必须横屏） */
+  .rotate{display:none;}
+  @media (orientation:portrait){
+    body.touch.playing .pad{display:none !important;}
+    body.touch.playing .rotate{display:flex;}
+  }
+  /* 平台注入的隐藏评论 iframe 在部分内核里会吃掉点击，禁掉它的指针事件 */
+  #miaoda-html-comment{pointer-events:none !important;}
+  .rotate{position:fixed;inset:0;z-index:70;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center;
+    background:radial-gradient(700px 480px at 50% 36%,#241344 0%,#08040f 78%);}
+  .rot-phone{width:96px;height:150px;border-radius:16px;border:4px solid #ffc247;background:linear-gradient(180deg,#2b1a52,#140b2a);box-shadow:0 0 0 4px rgba(255,194,71,.15),0 0 34px rgba(255,150,40,.45);position:relative;animation:rot 2.4s ease-in-out infinite;}
+  .rot-phone::before{content:"";position:absolute;left:50%;top:50%;width:54px;height:34px;margin:-19px 0 0 -29px;border-radius:6px;border:2px solid rgba(255,220,150,.55);background:linear-gradient(135deg,#ff8a1f,#a1261a);}
+  .rot-phone::after{content:"";position:absolute;left:50%;bottom:7px;width:22px;height:4px;margin-left:-11px;border-radius:4px;background:rgba(255,255,255,.35);}
+  @keyframes rot{0%,12%{transform:rotate(0deg)}42%,70%{transform:rotate(-90deg)}100%{transform:rotate(0deg)}}
+  .rot-t{font-size:22px;font-weight:900;letter-spacing:.08em;color:#ffe9b0;text-shadow:0 2px 0 rgba(0,0,0,.6);}
+  .rot-s{font-size:13px;line-height:1.7;color:#b9a9d6;max-width:300px;}
+  .rot-btn{margin-top:6px;padding:12px 28px;border:0;border-radius:999px;font-size:16px;font-weight:900;letter-spacing:.1em;color:#2a1400;background:linear-gradient(180deg,#ffe07a,#ff9b2e);box-shadow:0 8px 24px rgba(255,150,40,.45),inset 0 2px 0 rgba(255,255,255,.5);}
+  .rot-tip{font-size:12px;color:#ffcf7a;min-height:18px;}
+
+
+  /* 竖屏下点按钮后：整个舞台 CSS 旋转 90°（不依赖系统方向锁定 / 全屏权限），尺寸与真横屏完全一致 */
+  @media (orientation:portrait){
+    body.touch.playing .rotate{display:flex;}
+    body.touch.playing.rotland .rotate{display:none !important;}
+    body.touch.playing.rotland .pad{display:block !important;}
+    body.touch.playing.rotland #stage{left:50%;top:50%;right:auto;bottom:auto;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);}
+    body.touch.rotland .sbar{position:absolute;top:4px;left:8px;right:8px;z-index:40;padding:0;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;}
+    body.touch.rotland .sbar .sbtn{pointer-events:auto;background:rgba(10,5,22,.6);border-color:rgba(255,255,255,.22);box-shadow:0 2px 8px rgba(0,0,0,.4);}
+    body.touch.rotland .sbar .stitle{pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.85);}
+    body.touch.rotland .sbar .stitle i{display:none;}
+    body.touch.rotland #stageMid{position:absolute;inset:0;padding:0;}
+    body.touch.rotland #gameWrap{border-radius:0;}
+    body.touch.rotland #game{border-radius:0;border:0;box-shadow:none;}
+    body.touch.rotland .pad{position:absolute;inset:0;z-index:35;display:block;background:none;border:0;box-shadow:none;padding:0;pointer-events:none;
+      --btn:clamp(56px,16.8vw,68px); --bgap:clamp(7px,2.5vw,11px); --stick:clamp(104px,29vw,120px);}
+    body.touch.rotland .stick-wrap{position:absolute;left:clamp(46px,13vw,76px);bottom:clamp(24px,8.6vw,50px);pointer-events:auto;}
+    body.touch.rotland .dpad{width:var(--stick);height:var(--stick);}
+    body.touch.rotland .dpad .stick-knob{width:calc(var(--stick) * .42);height:calc(var(--stick) * .42);}
+    body.touch.rotland .dkey{font-size:clamp(12px,3.4vw,16px);}
+    body.touch.rotland .pad-right{position:absolute;right:clamp(42px,13vw,64px);bottom:clamp(24px,8.6vw,50px);display:flex;flex-direction:column;align-items:flex-end;pointer-events:auto;}
+    body.touch.rotland .stick-wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(28px,10vw,46px);}
+    body.touch.rotland .pad-right{gap:clamp(28px,10vw,46px);}
+    body.touch.rotland .pillbtn{padding:10px 20px;font-size:15px;border-width:2px;gap:7px;box-shadow:0 4px 0 rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.5);}
+    body.touch.rotland .pillbtn i{font-size:9.5px;}
+    body.touch.rotland .btns{gap:var(--bgap);}
+    body.touch.rotland .btns.three,body.touch.rotland .btns.four{grid-template-columns:repeat(2,var(--btn));grid-template-rows:repeat(2,var(--btn));}
+    body.touch.rotland .btns.five{grid-template-columns:repeat(3,var(--btn));grid-template-rows:repeat(2,var(--btn));}
+    body.touch.rotland .btns.two{grid-template-columns:repeat(2,calc(var(--btn) + 8px));grid-template-rows:calc(var(--btn) + 8px);}
+    body.touch.rotland .gbtn{border-width:3px;}
+    body.touch.rotland .gbtn b{font-size:clamp(22px,6vw,26px);}
+    body.touch.rotland .gbtn small{font-size:clamp(9.5px,2.7vw,11.5px);margin-top:2px;}
+  }
+  @media (orientation:portrait) and (max-height:700px){
+    body.touch.rotland .pad{--btn:clamp(52px,15.6vw,60px);--bgap:8px;}
+    body.touch.rotland .pillbtn{padding:8px 14px;font-size:13px;gap:5px;}
+    body.touch.rotland .pillbtn i{font-size:8.5px;}
+    body.touch.rotland .pad-right{right:34px;}
+  }
+
+  /* 手机横屏：舞台铺满，虚拟手柄加大并向内收，投币/开始居中置于底部 */
+  @media (orientation:landscape) and (max-height:540px){
+    body.touch .sbar{position:absolute;top:4px;left:8px;right:8px;z-index:40;padding:0;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;}
+    body.touch .sbar .sbtn{pointer-events:auto;background:rgba(10,5,22,.6);border-color:rgba(255,255,255,.22);box-shadow:0 2px 8px rgba(0,0,0,.4);}
+    body.touch .sbar .stitle{pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.85);}
+    body.touch .sbar .stitle i{display:none;}
+    body.touch #stageMid{position:absolute;inset:0;padding:0;}
+    body.touch #gameWrap{border-radius:0;}
+    body.touch #game{border-radius:0;border:0;box-shadow:none;}
+    body.touch .pad{position:absolute;inset:0;z-index:35;display:block;background:none;border:0;box-shadow:none;padding:0;pointer-events:none;
+      --btn:clamp(56px,16.8vh,68px); --bgap:clamp(7px,2.5vh,11px); --stick:clamp(104px,29vh,120px);}
+    body.touch .stick-wrap{position:absolute;left:clamp(46px,13vh,76px);bottom:clamp(24px,8.6vh,50px);pointer-events:auto;}
+    body.touch .dpad{width:var(--stick);height:var(--stick);}
+    body.touch .dpad .stick-knob{width:calc(var(--stick) * .42);height:calc(var(--stick) * .42);}
+    body.touch .dkey{font-size:clamp(12px,3.4vh,16px);}
+    body.touch .pad-right{position:absolute;right:clamp(42px,13vh,64px);bottom:clamp(24px,8.6vh,50px);display:flex;flex-direction:column;align-items:flex-end;pointer-events:auto;}
+    body.touch .stick-wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(28px,10vh,46px);}
+    body.touch .pad-right{gap:clamp(28px,10vh,46px);}
+    body.touch .pillbtn{padding:10px 20px;font-size:15px;border-width:2px;gap:7px;box-shadow:0 4px 0 rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.5);}
+    body.touch .pillbtn i{font-size:9.5px;}
+    body.touch .btns{gap:var(--bgap);}
+    body.touch .btns.three,body.touch .btns.four{grid-template-columns:repeat(2,var(--btn));grid-template-rows:repeat(2,var(--btn));}
+    body.touch .btns.five{grid-template-columns:repeat(3,var(--btn));grid-template-rows:repeat(2,var(--btn));}
+    body.touch .btns.two{grid-template-columns:repeat(2,calc(var(--btn) + 8px));grid-template-rows:calc(var(--btn) + 8px);}
+    body.touch .gbtn{border-width:3px;}
+    body.touch .gbtn b{font-size:clamp(22px,6vh,26px);}
+    body.touch .gbtn small{font-size:clamp(9.5px,2.7vh,11.5px);margin-top:2px;}
+  }
+  @media (orientation:landscape) and (max-height:540px) and (max-width:700px){
+    body.touch .pad{--btn:clamp(52px,15.6vh,60px);--bgap:8px;}
+    body.touch .pillbtn{padding:8px 14px;font-size:13px;gap:5px;}
+    body.touch .pillbtn i{font-size:8.5px;}
+    body.touch .pad-right{right:34px;}
+  }
+
+  /* ===== 97拳皇 · 出招助手（S 必杀 / 简化出招） ===== */
+  .kofchips{display:none;gap:6px;align-items:center;flex:none;}
+  body.kof97 .kofchips{display:flex;}
+  body.kof97 .kofchips .kchip{opacity:0;pointer-events:auto;}   /* 右上角人物名隐藏（角落仍可点开选角色兜底） */
+  body.kovg .kofchips{display:flex;}
+  body.kovg .kofchips .kchip{opacity:.92;pointer-events:auto;}   /* 三国战纪：右上角直接可见的「选角色」按钮（兜底） */
+  body.kovg #kofCharBtn{display:none;}
+  body:not(.kovg) #kovCharBtn{display:none;}
+  .sbtn.kchip{font-size:12px;padding:5px 9px;border-radius:999px;}
+  .sbtn.kchip.warn{border-color:#ffc247;color:#ffe08a;animation:kchipPulse 1.2s ease-in-out infinite;}
+  @keyframes kchipPulse{0%,100%{box-shadow:0 0 0 rgba(255,180,60,0)}50%{box-shadow:0 0 12px rgba(255,180,60,.8)}}
+  .btns.six{grid-template-columns:repeat(4,62px);grid-template-rows:repeat(2,62px);}
+  .btns.six3{grid-template-columns:repeat(3,62px);grid-template-rows:repeat(2,62px);}
+  .kofpick{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(4,2,10,.74);padding:12px;}
+  .kp-box{width:min(94vw,600px);max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#1d1038,#120a24);border:1.5px solid rgba(255,194,71,.55);border-radius:16px;padding:10px 12px 12px;box-shadow:0 16px 50px rgba(0,0,0,.7);}
+  .kp-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .kp-h b{font-size:14px;color:#ffe6a8;letter-spacing:.04em;white-space:nowrap;}
+  .kp-h span{flex:1;font-size:11px;color:#a493c4;line-height:1.35;}
+  .kp-x{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:14px;}
+  .kp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;}
+  .kp-item{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#efe4ff;font-size:12px;font-weight:700;padding:7px 3px;border-radius:9px;line-height:1.15;text-align:center;}
+  .kp-item small{display:block;font-size:9px;color:#9d8dc0;font-weight:600;margin-top:1px;}
+  .kp-item.on{background:linear-gradient(180deg,#ffd76a,#ff9a2e);color:#2a1400;border-color:transparent;}
+  .kp-item.on small{color:#5a3200;}
+  .ktoast{position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:80;padding:8px 16px;border-radius:999px;background:rgba(20,10,40,.94);border:1px solid rgba(255,194,71,.6);color:#ffe6a8;font-size:13px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;}
+  .ktoast.show{opacity:1;}
+  @media (orientation:landscape) and (max-height:540px){
+    body.touch .btns.six{grid-template-columns:repeat(4,var(--btn));grid-template-rows:repeat(2,var(--btn));}
+    body.touch .btns.six3{grid-template-columns:repeat(3,var(--btn));grid-template-rows:repeat(2,var(--btn));}
+  }
+  @media (orientation:portrait){
+    body.touch.playing.rotland .btns.six{grid-template-columns:repeat(4,var(--btn));grid-template-rows:repeat(2,var(--btn));}
+    body.touch.playing.rotland .btns.six3{grid-template-columns:repeat(3,var(--btn));grid-template-rows:repeat(2,var(--btn));}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 大厅 ===== -->
+<div id="lobby">
+  <div class="corner c-tl"><b>游戏</b><span>不止于胜负</span><span>更是一种回忆</span></div>
+  <div class="corner c-tr"><b>经典</b><span>永不褪色</span><span>热爱常在</span></div>
+  <div class="corner c-bl"><b>重温</b><span>那些年的热血与时光</span></div>
+  <div class="corner c-br"><b>街机</b><span>是一代人的</span><span>共同记忆</span></div>
+
+  <header class="marquee">
+    <div class="marquee-in">
+      <div class="titles">
+        <div class="orn o1"><i></i></div>
+        <div class="h1row"><span class="wing l"></span><h1>狂嗨游戏厅</h1><span class="wing r"></span></div>
+        <div class="subline"><span class="rule"></span><span class="sub">ARCADE HALL · 经典收藏</span><span class="rule"></span></div>
+        <div class="orn o2"><i></i></div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button class="tab on" data-cat="all">全部</button><span class="tdot">·</span>
+        <button class="tab" data-cat="格斗">格斗</button><span class="tdot">·</span>
+        <button class="tab" data-cat="过关">过关</button><span class="tdot">·</span>
+        <button class="tab" data-cat="射击">射击</button>
+        <button class="search-btn" id="searchBtn" type="button" aria-label="搜索游戏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20.5 20.5" stroke-linecap="round"/></svg></button>
+        <input id="searchInp" class="search-inp" type="search" placeholder="搜索游戏…" autocomplete="off">
+      </nav>
+    </div>
+  </header>
+
+  <div class="pwrap">
+  <main class="grid" id="grid">
+    <a class="game" data-id="kof97" data-cat="格斗" data-sub="KOF '97 PLUS · 满气 / 隐藏人物全开" tabindex="0">
+      <div class="poster"><img src="assets/posters/kof97.jpg" alt="拳皇97" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">拳皇97</div></div>
+    </a>
+    <a class="game" data-id="mslug2" data-cat="射击" data-sub="METAL SLUG 2" tabindex="0">
+      <div class="poster"><img src="assets/posters/mslug2.jpg" alt="合金弹头2" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">合金弹头2</div></div>
+    </a>
+    <a class="game" data-id="mslugx" data-cat="射击" data-sub="METAL SLUG X" tabindex="0">
+      <div class="poster"><img src="assets/posters/mslugx.jpg" alt="合金弹头X" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">合金弹头X</div></div>
+    </a>
+    <a class="game" data-id="mslug3" data-cat="射击" data-sub="METAL SLUG 3" tabindex="0">
+      <div class="poster"><img src="assets/posters/mslug3.jpg" alt="合金弹头3" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">合金弹头3</div></div>
+    </a>
+    <a class="game" data-id="dino" data-cat="过关" data-sub="CADILLACS AND DINOSAURS" tabindex="0">
+      <div class="poster"><img src="assets/posters/dino.jpg" alt="恐龙快打" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">恐龙快打</div></div>
+    </a>
+    <a class="game" data-id="punisher" data-cat="过关" data-sub="THE PUNISHER" tabindex="0">
+      <div class="poster"><img src="assets/posters/punisher.jpg" alt="惩罚者" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">惩罚者</div></div>
+    </a>
+    <a class="game" data-id="kov" data-cat="过关" data-sub="SUPER HEROES · 风云再起 人全版" tabindex="0">
+      <div class="poster"><img src="assets/posters/kov.jpg" alt="三国战纪 风云再起" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">三国战纪 风云再起</div></div>
+    </a>
+    <a class="game" data-id="wof" data-cat="过关" data-sub="WARRIORS OF FATE · 草薙剑 / 半月剑气" tabindex="0">
+      <div class="poster"><img src="assets/posters/wof.jpg" alt="三国志2" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">三国志2</div></div>
+    </a>
+    <a class="game" data-id="orlegend" data-cat="过关" data-sub="ORIENTAL LEGEND SPECIAL PLUS · 群魔乱舞" tabindex="0">
+      <div class="poster"><img src="assets/posters/orlegend.jpg" alt="西游记释厄传" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">西游记释厄传</div></div>
+    </a>
+    <a class="game" data-id="captcomm" data-cat="过关" data-sub="CAPTAIN COMMANDO · 1991 CAPCOM" tabindex="0">
+      <div class="poster"><img src="assets/posters/captcomm.jpg" alt="名将" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">名将</div></div>
+    </a>
+    <a class="game" data-id="doubledr" data-cat="格斗" data-sub="DOUBLE DRAGON · NEO GEO 1995" tabindex="0">
+      <div class="poster"><img src="assets/posters/doubledr.jpg" alt="双截龙 格斗" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">双截龙 格斗</div></div>
+    </a>
+    <a class="game" data-id="sf2" data-cat="格斗" data-sub="STREET FIGHTER II · 1991 CAPCOM" tabindex="0">
+      <div class="poster"><img src="assets/posters/sf2.jpg" alt="街头霸王2" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">街头霸王2</div></div>
+    </a>
+    <a class="game" data-id="sfa" data-cat="格斗" data-sub="STREET FIGHTER ZERO · 1995 CPS2" tabindex="0">
+      <div class="poster"><img src="assets/posters/sfa.jpg" alt="少年街霸" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">少年街霸</div></div>
+    </a>
+    <a class="game" data-id="pfight" data-cat="格斗" data-sub="POCKET FIGHTER · 1997 CPS2 日版" tabindex="0">
+      <div class="poster"><img src="assets/posters/pfight.jpg" alt="口袋战士" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">口袋战士</div></div>
+    </a>
+  </main>
+  <button class="pgarrow left" id="pgL" type="button" aria-label="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5L7 12l8 7.5"/></svg></button>
+  <button class="pgarrow right" id="pgR" type="button" aria-label="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5L17 12l-8 7.5"/></svg></button>
+  </div>
+
+  <div class="foot">
+    <div class="orn"><i></i></div>
+    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 14 款经典内置直开</div>
+  </div>
+</div>
+
+<!-- ===== 游戏详情弹窗 ===== -->
+<div id="detail" class="detail hidden">
+  <div class="d-box">
+    <button class="d-close" id="dClose" type="button" aria-label="关闭">✕</button>
+    <div class="d-cover"><img id="dImg" src="" alt=""></div>
+    <div class="d-body">
+      <div class="d-chips" id="dChips"></div>
+      <h2 class="d-name" id="dName"></h2>
+      <div class="d-en" id="dEn"></div>
+      <p class="d-desc" id="dDesc"></p>
+      <div class="d-info">
+        <div><b id="dKeysLabel">键盘：</b><span id="dKeys"></span></div>
+        <div><b>手机：</b><span id="dMobile">点开始后把手机<b>横过来</b>横屏玩，左侧十字方向键（按住可拖动出招）+ 右侧 A/B/C/D 街机按键（含投币 / 开始）</span></div>
+      </div>
+      <button class="play" id="playBtn" type="button">▶ 开始游戏</button>
+      <div class="d-loadhint" id="dLoadHint"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 游戏舞台 ===== -->
+<div id="stage" class="stage hidden">
+  <div class="sbar">
+    <button id="backBtn" class="sbtn" type="button">‹ 大厅</button>
+    <div class="stitle"><span id="stName">游戏</span><i id="stMeta">准备中…</i></div>
+    <div class="kofchips" id="kofChips">
+      <button id="kofCharBtn" class="sbtn kchip" type="button">👤 选角色</button>
+      <button id="kovCharBtn" class="sbtn kchip" type="button">👤 选角色</button>
+    </div>
+  </div>
+  <div id="stageMid">
+    <div id="gameWrap">
+      <div id="game"></div>
+      <div id="loader" class="loaderBox hidden">
+        <div class="ld-title" id="ldTitle">正在装载</div>
+        <div class="ld-name" style="font-size:19px;font-weight:900;color:#ffd98a;letter-spacing:.04em;" id="ldName">ROM</div>
+        <div class="ld-bar"><i id="ldFill"></i></div>
+        <div class="ld-sub" id="ldSub">0%</div>
+        <div class="ld-err" id="ldErr"></div>
+        <button class="ld-retry hidden" id="retryBtn" type="button">↻ 重新加载</button>
+      </div>
+    </div>
+  </div>
+  <div id="pad" class="pad">
+    <div class="stick-wrap">
+      <button class="pillbtn coin" id="coinBtn" type="button" data-idx="2">投币<i>SELECT</i></button>
+      <div id="dpad" class="dpad">
+        <b class="dkey u">▲</b><b class="dkey l">◀</b><b class="dkey r">▶</b><b class="dkey d">▼</b>
+        <div id="stickKnob" class="stick-knob"></div>
+      </div>
+    </div>
+    <div class="pad-right">
+      <button class="pillbtn start" id="startBtn" type="button" data-idx="3">开始<i>START</i></button>
+      <div id="btns" class="btns"></div>
+    </div>
+  </div>
+  <!-- 手机竖屏时的横屏提示 -->
+  <div id="rotate" class="rotate">
+    <div class="rot-phone"></div>
+    <div class="rot-t">点按钮，画面转成横屏</div>
+    <div class="rot-s">这些都是横版街机游戏，竖着拿屏幕太小没法玩<br>点一下下面按钮，游戏画面自动转 90°，把手机横过来拿着玩就行</div>
+    <button id="rotGo" class="rot-btn" type="button">🔄 旋转画面，开始玩</button>
+    <div class="rot-tip">不用开手机的自动旋转，点了就转</div>
+  </div>
+</div>
+
+<!-- ===== 97拳皇：选角色（一键必杀用） ===== -->
+<div id="kofPick" class="kofpick hidden">
+  <div class="kp-box">
+    <div class="kp-h"><b>选角色</b><span>选你正在用的角色，「S 必杀」就会放他的专属超必杀（按游戏内选人顺序排列）</span><button class="kp-x" id="kpX" type="button">✕</button></div>
+    <div class="kp-grid" id="kpGrid"></div>
+  </div>
+</div>
+<!-- ===== 三国战纪：选角色（一键必杀用，兜底） ===== -->
+<div id="kovPick" class="kofpick hidden">
+  <div class="kp-box">
+    <div class="kp-h"><b>自动识别</b><span>一统中原 20 人（10 正 + 10 影）· 无限能量已开启（气恒满）；进战场自动认出你在用的武将（正/影都能认），「必杀」键放他的超必杀。认不出时才在这里手动点（兜底）</span><button class="kp-x" id="kovPickX" type="button">✕</button></div>
+    <div class="kp-grid" id="kovGrid"></div>
+  </div>
+</div>
+<div id="ktoast" class="ktoast"></div>
+
+<script>
+/* ===== 兼容补丁：老内核 / Via 等轻量浏览器兜底 + 报错可见 ===== */
+(function(){
+  if (!window.requestAnimationFrame){
+    window.requestAnimationFrame = function(cb){ return setTimeout(function(){ cb(Date.now()); }, 16); };
+    window.cancelAnimationFrame = function(id){ clearTimeout(id); };
+  }
+  if (window.NodeList && !NodeList.prototype.forEach) NodeList.prototype.forEach = Array.prototype.forEach;
+  if (window.Element && !Element.prototype.matches) Element.prototype.matches = Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+  if (window.Element && !Element.prototype.closest){
+    Element.prototype.closest = function(sel){ var el = this; while (el && el.nodeType === 1){ try { if (el.matches(sel)) return el; } catch(e){} el = el.parentElement || el.parentNode; } return null; };
+  }
+  if (!Array.prototype.includes) Array.prototype.includes = function(v){ return this.indexOf(v) >= 0; };
+  if (!Object.assign) Object.assign = function(t){ for (var i = 1; i < arguments.length; i++){ var o = arguments[i]; if (o) for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) t[k] = o[k]; } return t; };
+  if (!Number.isFinite) Number.isFinite = function(v){ return typeof v === 'number' && isFinite(v); };
+  if (!String.prototype.startsWith) String.prototype.startsWith = function(p, pos){ return this.substr(pos || 0, p.length) === p; };
+  if (!Element.prototype.remove) Element.prototype.remove = function(){ if (this.parentNode) this.parentNode.removeChild(this); };
+  function showErr(msg){
+    try {
+      var el = document.getElementById('compatErr');
+      if (!el){
+        el = document.createElement('div');
+        el.id = 'compatErr';
+        el.setAttribute('style', 'position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483646;padding:8px 12px;border-radius:10px;background:rgba(150,20,20,.92);color:#fff;font-size:12px;line-height:1.5;word-break:break-all;font-family:sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.5);');
+        document.body.appendChild(el);
+      }
+      el.textContent = '⚠ 页面出错：' + msg + '（可截图发给助手）';
+    } catch(e){}
+  }
+  window.__showErr = showErr;
+  window.addEventListener('error', function(ev){
+    try {
+      if (ev && (ev.message || ev.error)) showErr((ev.message || String(ev.error)) + (ev.lineno ? ' @' + ev.lineno + ':' + (ev.colno || 0) : ''));
+    } catch(e){}
+  });
+})();
+(function(){
+  var DATA = 'assets/ejs/';   // 本地内核（EmulatorJS fbneo 核心已随仓库分发）
+  var BIOS = { url: 'assets/bios/neogeo.zip', name: 'neogeo.zip', bytes: 953500 };
+  var BIOS_PGM = { url: 'assets/bios/pgm.zip', name: 'pgm.zip', bytes: 2190114 };
+
+  // 键位说明：FBNeo 默认（RetroPad）—— idx0=键盘X，idx8=键盘Z，idx1=键盘S，idx9=键盘A
+  var CPS_BTNS = [
+    { t:'A', s:'攻击', i:0, c:'a', pos:'1 / 1' },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'1 / 2' }
+  ];
+  // 惩罚者魔改：C 键 = 跳雷（自动完成「起跳 → 空中 A+B 扔雷」），手雷无限
+  var PUN_BTNS = [
+    { t:'C', s:'跳雷', seq:1, c:'c', pos:'1 / 2' },
+    { t:'A', s:'攻击', i:0, c:'a', pos:'2 / 1' },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' }
+  ];
+  // 恐龙快打魔改：A 长按连发（按住脉冲），B 跳跃，C 大招（原版 A+B 同时按的费血必杀，一键放）
+  var DINO_BTNS = [
+    { t:'C', s:'大招', macro:[0,8], hold:150, c:'c', pos:'1 / 2' },
+    { t:'A', s:'连发', i:0, c:'a', pos:'2 / 1', turbo:true },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' }
+  ];
+  var MSLUG_BTNS = [
+    { t:'A', s:'连发', i:0, c:'a', pos:'2 / 1', turbo:true },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' },
+    { t:'C', s:'大招', i:1, c:'c', pos:'1 / 2' }
+  ];
+  // 三国战纪：A 攻击 / B 跳跃 / C 选道具 / D 用道具 + 必杀（耗能量的超必杀，一键放，不扣血）
+  var KOV_BTNS = [
+    { t:'必杀', s:'耗气', superKey:'kov', c:'s', pos:'1 / 3' },
+    { t:'爆气', s:'ABC', macro:[0,8,1], hold:180, c:'e', pos:'2 / 3' },
+    { t:'C', s:'道具', i:1, c:'c', pos:'1 / 1' },
+    { t:'D', s:'使用', i:9, c:'d', pos:'1 / 2' },
+    { t:'A', s:'攻击', i:0, c:'a', pos:'2 / 1' },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' }
+  ];
+  // 合金弹头 2 / X / 3 魔改金手指：FBNeo 官方 cheat 文件（放到内核 FS 的 /fbneo/cheats/，内核会把它变成 core option）
+  // 进游戏后自动开启：无限子弹、无限手雷（含载具无限炮弹/能量、无扔雷硬直）—— 即「魔改无限子弹无限雷版」
+  var MSLUG_CHEAT_INI = {"mslug2": "cheat \"Infinite Time\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x1013B4, 0x3C\n\ncheat \"Select Starting Mission\"\ndefault 0\n0 \"Disabled\"\n1 \"Mission 2\", 0, 0x10C31F, 0x01\n2 \"Mission 3\", 0, 0x10C31F, 0x02\n3 \"Mission 4\", 0, 0x10C31F, 0x03\n4 \"Mission 5\", 0, 0x10C31F, 0x04\n5 \"Final Mission\", 0, 0x10C31F, 0x05\n\ncheat \" \"\n\ncheat \"Infinite Lives PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x101276, 0x63\n\ncheat \"Infinite Bombs PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C348, 0x63\n\ncheat \"Infinite Ammo PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C34D, 0xFF\n\ncheat \"Infinite Cannon PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10E8A1, 0x0A\n\ncheat \"Invincibility PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x101517, 0x77\n\ncheat \"Infinite Vehicle Cannon PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10E8A1, 0x0A\n\ncheat \"Infinite Vehicle Energy PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10E89B, 0x30\n\ncheat \"Select Body Type PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal\", 0, 0x101525, 0x00\n2 \"Fat Bloater\", 0, 0x101525, 0x02\n3 \"Mummy\", 0, 0x101525, 0x03\n\ncheat \"Select Weapon PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal Gun\", 0, 0x10C346, 0xFF, 0, 0x101525, 0x00\n2 \"Shotgun\", 0, 0x10C346, 0x00, 0, 0x101525, 0x01\n3 \"Rocket Launcher\", 0, 0x10C346, 0x01, 0, 0x101525, 0x01\n4 \"Flamethrower\", 0, 0x10C346, 0x02, 0, 0x101525, 0x01\n5 \"Machine Gun\", 0, 0x10C346, 0x03, 0, 0x101525, 0x01\n6 \"Laser\", 0, 0x10C346, 0x04, 0, 0x101525, 0x01\n\ncheat \" \"\n\ncheat \"Infinite Lives PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10131E, 0x63\n\ncheat \"Infinite Bombs PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C349, 0x63\n\ncheat \"Infinite Ammo PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C34F, 0xFF\n\ncheat \"Infinite Cannon PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10E8C5, 0x0A\n\ncheat \"Invincibility PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x1015BF, 0x77\n\ncheat \"Infinite Vehicle Cannon PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10E8C5, 0x0A\n\ncheat \"Infinite Vehicle Energy PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10E8BF, 0x30\n\ncheat \"Select Body Type PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal\", 0, 0x1015CD, 0x00\n2 \"Fat Bloater\", 0, 0x1015CD, 0x02\n3 \"Mummy\", 0, 0x1015CD, 0x03\n\ncheat \"Select Weapon PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal Gun\", 0, 0x10C347, 0xFF, 0, 0x1015CD, 0x00\n2 \"Shotgun\", 0, 0x10C347, 0x00, 0, 0x1015CD, 0x01\n3 \"Rocket Launcher\", 0, 0x10C347, 0x01, 0, 0x1015CD, 0x01\n4 \"Flamethrower\", 0, 0x10C347, 0x02, 0, 0x1015CD, 0x01\n5 \"Machine Gun\", 0, 0x10C347, 0x03, 0, 0x1015CD, 0x01\n6 \"Laser\", 0, 0x10C347, 0x04, 0, 0x1015CD, 0x01\n\ncheat \" \"\n\ncheat \"Select Cartridge/NeoGeo Type\"\ndefault 0\n0 \"Disabled\"\n1 \"Arcade (MVS)\", 0, 0x10FD82, 0x80\n2 \"Home (NEOGEO)\", 0, 0x10FD82, 0x00\n\ncheat \" \"\ncheat \">>> Cheats are added under <<<\"\n\ncheat \" \"\n\ncheat \"DIP= Invincibility\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10F000, 0x80\n\n", "mslugx": "cheat \"Infinite Time\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x1013DE, 0x5A\n\ncheat \"Select Starting Mission\"\ndefault 0\n0 \"Disabled\"\n1 \"Mission 2\", 0, 0x10C2FD, 0x01\n2 \"Mission 3\", 0, 0x10C2FD, 0x02\n3 \"Mission 4\", 0, 0x10C2FD, 0x03\n4 \"Mission 5\", 0, 0x10C2FD, 0x04\n5 \"Final Mission\", 0, 0x10C2FD, 0x05\n\ncheat \" \"\n\ncheat \"Infinite Lives PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x101288, 0x02\n\ncheat \"Invincibility PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x101523, 0x40, 0, 0x101549, 0x99\n\ncheat \"Get 50 Prisoners Now! PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C5FD, 0x32\n\ncheat \"Infinite Ammo PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C725, 0xFF\n\ncheat \"Infinite Bombs PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C720, 0x63\n\ncheat \"Infinite Vehicle Energy PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C621, 0x30\n\ncheat \"Infinite Vehicle Cannon PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C627, 0x63\n\ncheat \"Select Body Type PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal\", 0, 0x101557, 0x01\n2 \"Fat\", 0, 0x101557, 0x02\n\ncheat \"Select Shot Equipment PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal Gun\", 0, 0x10C71E, 0x00\n2 \"MS Cannon\", 0, 0x10C71E, 0x01\n3 \"Small Machine Gun\", 0, 0x10C71E, 0x05\n4 \"Big Machine Gun\", 0, 0x10C71E, 0x0A\n5 \"Fuzzy Enemy Chaser\", 0, 0x10C71E, 0x03\n6 \"Homing Enemy Chaser\", 0, 0x10C71E, 0x0C\n7 \"Shotgun\", 0, 0x10C71E, 0x02\n8 \"Long Range ShotGun\", 0, 0x10C71E, 0x07\n9 \"Small Flamethrower\", 0, 0x10C71E, 0x04\n10 \"Big Flamethrower\", 0, 0x10C71E, 0x09\n11 \"Small Laser Gun\", 0, 0x10C71E, 0x06\n12 \"Big Laser Gun\", 0, 0x10C71E, 0x0B\n13 \"Rocket Launcher\", 0, 0x10C71E, 0x08\n14 \"Iron Laser\", 0, 0x10C71E, 0x0D\n15 \"Drop Shot\", 0, 0x10C71E, 0x0E\n16 \"Super Grenade\", 0, 0x10C71E, 0x0F\n\ncheat \"Select Bomb Equipment PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal Bomb\", 0, 0x10C722, 0x01\n2 \"Fire Bomb\", 0, 0x10C722, 0x02\n3 \"Stone\", 0, 0x10C722, 0x03\n\ncheat \" \"\n\ncheat \"Infinite Lives PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x101338, 0x02\n\ncheat \"Invincibility PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x1015D3, 0x40, 0, 0x1015F9, 0x71\n\ncheat \"Get 50 Prisoners Now! PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C601, 0x32\n\ncheat \"Infinite Ammo PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C727, 0xFF\n\ncheat \"Infinite Bombs PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C721, 0x14\n\ncheat \"Infinite Vehicle Energy PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C645, 0x30\n\ncheat \"Infinite Vehicle Cannon PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10C64B, 0x19\n\ncheat \"Select Body Type PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal\", 0, 0x101558, 0x01\n2 \"Fat\", 0, 0x101558, 0x02\n\ncheat \"Select Shot Equipment PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal Gun\", 0, 0x10C71F, 0x00\n2 \"MS Cannon\", 0, 0x10C71F, 0x01\n3 \"Small Machine Gun\", 0, 0x10C71F, 0x05\n4 \"Big Machine Gun\", 0, 0x10C71F, 0x0A\n5 \"Fuzzy Enemy Chaser\", 0, 0x10C71F, 0x03\n6 \"Homing Enemy Chaser\", 0, 0x10C71F, 0x0C\n7 \"Shotgun\", 0, 0x10C71F, 0x02\n8 \"Long Range ShotGun\", 0, 0x10C71F, 0x07\n9 \"Small Flamethrower\", 0, 0x10C71F, 0x04\n10 \"Big Flamethrower\", 0, 0x10C71F, 0x09\n11 \"Small Laser Gun\", 0, 0x10C71F, 0x06\n12 \"Big Laser Gun\", 0, 0x10C71F, 0x0B\n13 \"Rocket Launcher\", 0, 0x10C71F, 0x08\n14 \"Iron Laser\", 0, 0x10C71F, 0x0D\n15 \"Drop Shot\", 0, 0x10C71F, 0x0E\n16 \"Super Grenade\", 0, 0x10C71F, 0x0F\n\ncheat \"Select Bomb Equipment PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal Bomb\", 0, 0x10C723, 0x01\n2 \"Fire Bomb\", 0, 0x10C723, 0x02\n3 \"Stone\", 0, 0x10C723, 0x03\n\ncheat \" \"\n\ncheat \"Select Cartridge/NeoGeo Type\"\ndefault 0\n0 \"Disabled\"\n1 \"Arcade (MVS)\", 0, 0x10FD82, 0x80\n2 \"Home (NEOGEO)\", 0, 0x10FD82, 0x00\n\ncheat \" \"\ncheat \">>> Cheats are added under <<<\"\n\ncheat \" \"\n\ncheat \"DIP= Invincibility\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10F000, 0x80\n\n", "mslug3": "cheat \"Infinite Time\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10ED78, 0x99\n\ncheat \"Select Starting Mission\"\ndefault 0\n0 \"Disabled\"\n1 \"Mission 2\", 0, 0x10ED7A, 0x01\n2 \"Mission 3\", 0, 0x10ED7A, 0x02\n3 \"Mission 4\", 0, 0x10ED7A, 0x03\n4 \"Final Mission\", 0, 0x10ED7A, 0x04\n\ncheat \"Select Blood Colour\"\ndefault 0\n0 \"Disabled\"\n1 \"Clear\", 0, 0x10FD92, 0x00\n2 \"Red\", 0, 0x10FD92, 0x01\n\ncheat \" \"\n\ncheat \"Infinite Lives PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x1002BB, 0x64\n\ncheat \"Invincibility PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x100581, 0x02\n\ncheat \"Infinite Ammo PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10EAFA, 0x03, 0, 0x10EAFB, 0xE7\n\ncheat \"Infinite Bombs PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10EAF5, 0x63\n\ncheat \"No bomb throwing delay PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10EAF0, 0x00\n\ncheat \"Always have 15 Prisoners PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10ED05, 0x0F\n\ncheat \"Get 15 Prisoners Now! PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10ED05, 0x0F\n\ncheat \"Select Shot Equipment PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal Gun\", 0, 0x10EAF2, 0xFF, 0, 0x10EAF3, 0x00\n2 \"MS Cannon\", 0, 0x10EAF2, 0x02, 0, 0x10EAF3, 0x01\n3 \"Shotgun\", 0, 0x10EAF2, 0x01, 0, 0x10EAF3, 0x02\n4 \"Rocket Launcher\", 0, 0x10EAF2, 0x02, 0, 0x10EAF3, 0x03\n5 \"Flame Shot\", 0, 0x10EAF2, 0x01, 0, 0x10EAF3, 0x04\n6 \"Heavy Machine Gun\", 0, 0x10EAF2, 0xFF, 0, 0x10EAF3, 0x05\n7 \"Laser Gun\", 0, 0x10EAF2, 0xFF, 0, 0x10EAF3, 0x06\n8 \"SUPER Shotgun\", 0, 0x10EAF2, 0x01, 0, 0x10EAF3, 0x07\n9 \"SUPER Rocket Launcher\", 0, 0x10EAF2, 0x02, 0, 0x10EAF3, 0x08\n10 \"SUPER Flame Shot\", 0, 0x10EAF2, 0x01, 0, 0x10EAF3, 0x09\n11 \"SUPER Heavy Machine Gun\", 0, 0x10EAF2, 0xFF, 0, 0x10EAF3, 0x0A\n12 \"SUPER Laser Gun\", 0, 0x10EAF2, 0xFF, 0, 0x10EAF3, 0x0B\n13 \"Enemy Chaser\", 0, 0x10EAF2, 0x03, 0, 0x10EAF3, 0x0C\n14 \"Iron Lizard\", 0, 0x10EAF2, 0x02, 0, 0x10EAF3, 0x0D\n15 \"Drop Shot\", 0, 0x10EAF2, 0x03, 0, 0x10EAF3, 0x0E\n16 \"SUPER Grenade\", 0, 0x10EAF2, 0x02, 0, 0x10EAF3, 0x0F\n17 \"FAT Enemy Chaser\", 0, 0x10EAF2, 0x03, 0, 0x10EAF3, 0x15\n18 \"Mobile Satellite (Buggy - see note)\", 0, 0x10EAF2, 0xFF, 0, 0x10EAF3, 0x10\n19 \"Thunder Cloud (Buggy - see note)\", 0, 0x10EAF2, 0xFF, 0, 0x10EAF3, 0x11\n\ncheat \"Select Bomb PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Mortar Grenade(Normal)\", 0, 0x10EAF4, 0x01\n2 \"Petrol Bomb\", 0, 0x10EAF4, 0x02\n3 \"Rock\", 0, 0x10EAF4, 0x03\n\ncheat \"Select Body Type PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Human\", 0, 0x10058F, 0x00\n2 \"Fatman (Can't Move!)\", 0, 0x10058F, 0x02\n3 \"Mummy\", 0, 0x10058F, 0x03\n4 \"Swimmer\", 0, 0x10058F, 0x05\n5 \"Snowman (Can't Move!)\", 0, 0x10058F, 0x06\n6 \"Zombie\", 0, 0x10058F, 0x07\n\ncheat \"Rapid Fire PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x100094, 0x00\n\ncheat \" \"\n\ncheat \"Infinite Lives PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10036B, 0x64\n\ncheat \"Invincibility PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x100631, 0x02\n\ncheat \"Infinite Ammo PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10EB08, 0x03, 0, 0x10EB09, 0xE7\n\ncheat \"Infinite Bombs PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10EB03, 0x63\n\ncheat \"No bomb throwing delay PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10EAFE, 0x00\n\ncheat \"Always have 15 Prisoners PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10ED0D, 0x0F\n\ncheat \"Get 15 Prisoners Now! PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10ED0D, 0x0F\n\ncheat \"Select Shot Equipment PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Normal Gun\", 0, 0x10EB00, 0xFF, 0, 0x10EB01, 0x00\n2 \"MS Cannon\", 0, 0x10EB00, 0x02, 0, 0x10EB01, 0x01\n3 \"Shotgun\", 0, 0x10EB00, 0x01, 0, 0x10EB01, 0x02\n4 \"Rocket Launcher\", 0, 0x10EB00, 0x02, 0, 0x10EB01, 0x03\n5 \"Flame Shot\", 0, 0x10EB00, 0x01, 0, 0x10EB01, 0x04\n6 \"Heavy Machine Gun\", 0, 0x10EB00, 0xFF, 0, 0x10EB01, 0x05\n7 \"Laser Gun\", 0, 0x10EB00, 0xFF, 0, 0x10EB01, 0x06\n8 \"SUPER Shotgun\", 0, 0x10EB00, 0x01, 0, 0x10EB01, 0x07\n9 \"SUPER Rocket Launcher\", 0, 0x10EB00, 0x02, 0, 0x10EB01, 0x08\n10 \"SUPER Flame Shot\", 0, 0x10EB00, 0x01, 0, 0x10EB01, 0x09\n11 \"SUPER Heavy Machine Gun\", 0, 0x10EB00, 0xFF, 0, 0x10EB01, 0x0A\n12 \"SUPER Laser Gun\", 0, 0x10EB00, 0xFF, 0, 0x10EB01, 0x0B\n13 \"Enemy Chaser\", 0, 0x10EB00, 0x03, 0, 0x10EB01, 0x0C\n14 \"Iron Lizard\", 0, 0x10EB00, 0x02, 0, 0x10EB01, 0x0D\n15 \"Drop Shot\", 0, 0x10EB00, 0x03, 0, 0x10EB01, 0x0E\n16 \"SUPER Grenade\", 0, 0x10EB00, 0x02, 0, 0x10EB01, 0x0F\n17 \"FAT Enemy Chaser\", 0, 0x10EB00, 0x03, 0, 0x10EB01, 0x15\n18 \"Mobile Satellite (Buggy - see note)\", 0, 0x10EB00, 0xFF, 0, 0x10EB01, 0x10\n19 \"Thunder Cloud (Buggy - see note)\", 0, 0x10EB00, 0xFF, 0, 0x10EB01, 0x11\n\ncheat \"Select Bomb PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Mortar Grenade(Normal)\", 0, 0x10EB02, 0x01\n2 \"Petrol Bomb\", 0, 0x10EB02, 0x02\n3 \"Rock\", 0, 0x10EB02, 0x03\n\ncheat \"Select Body Type PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Human\", 0, 0x10063F, 0x00\n2 \"Fatman (Can't Move!)\", 0, 0x10063F, 0x02\n3 \"Mummy\", 0, 0x10063F, 0x03\n4 \"Swimmer\", 0, 0x10063F, 0x05\n5 \"Snowman (Can't Move!)\", 0, 0x10063F, 0x06\n6 \"Zombie\", 0, 0x10063F, 0x07\n\ncheat \"Rapid Fire PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10009A, 0x00\n\ncheat \" \"\n\ncheat \"Select Cartridge/NeoGeo Type\"\ndefault 0\n0 \"Disabled\"\n1 \"Arcade (MVS)\", 0, 0x10FD82, 0x80\n2 \"Home (NEOGEO)\", 0, 0x10FD82, 0x00\n\ncheat \" \"\ncheat \">>> Cheats are added under <<<\"\n\ncheat \" \"\n\ncheat \"DIP= Invincibility\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10F000, 0x80\n\ncheat \"Infinite Time\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10ED79, 0x02\n\ncheat \" \"\n\ncheat \"Rapid Fire PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x100094, 0x00\n\ncheat \" \"\n\ncheat \"Rapid Fire PL2\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x10009A, 0x00\n\n", "kov": "cheat \"Infinite Energy PL1\"\ndefault 0\n0 \"Disabled\"\n1 \"Enabled\", 0, 0x81162F, 0x03, 0, 0x811552, 0x00, 0, 0x811553, 0x70, 0, 0x811E09, 0x40\n"};;
+  MSLUG_CHEAT_INI['punisher'] = 'cheat "Infinite Bombs PL1"\ndefault 0\n0 "Disabled"\n1 "Enabled", 0, 0xFF5BCA, 0x09\n';
+  var MSLUG_CHEAT_RE = /(Infinite Ammo PL1|Infinite Bombs PL1|Infinite Cannon PL1|Infinite Vehicle Cannon PL1|Infinite Vehicle Energy PL1|No bomb throwing delay PL1|Infinite Energy PL1)\s*$/;
+  // 各游戏开金手指前的最少帧数：NeoGeo 要等开机 POST 自检结束（1350 帧），CPS1 开机快（420 帧≈7 秒）
+  var MSLUG_CHEAT_MINFRAME = {kov: 1500, orlegend: 200, punisher: 480};
+  // 个别改版 ROM 的内核驱动名和页面里的 g.id 不同（风云再起内核驱动名是 kovsh），金手指文件名 / core option 名都要用驱动名
+  var MSLUG_CHEAT_DRV = { kov: 'kovytzy' };
+  function mslugCheatDrv(g){ return (MSLUG_CHEAT_DRV && MSLUG_CHEAT_DRV[g.id]) || g.id; }
+
+  // 西游释厄传（一代魔改）：A 攻击 / B 跳跃 / C 宝物 / D 使用宝物 + 连招（一键普攻连段）
+  var OR_BTNS = [
+    { t:'连招', s:'一键', superKey:'or', c:'s', pos:'1 / 3' },
+    { t:'集气', s:'按住', macro:[0,1,8], c:'e', pos:'2 / 3' },
+    { t:'C', s:'宝物', i:1, c:'c', pos:'1 / 1' },
+    { t:'D', s:'使用', i:9, c:'d', pos:'1 / 2' },
+    { t:'A', s:'连发', i:0, c:'a', pos:'2 / 1', turbo:true },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' }
+  ];
+  // 名将（CAPCOM CPS1）：A 攻击 / B 跳跃 / C 必杀技
+  var CAPT_BTNS = [
+    { t:'A', s:'攻击', i:0, c:'a', pos:'2 / 1', turbo:true },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' },
+    { t:'C', s:'必杀', i:1, c:'c', pos:'1 / 1' }
+  ];
+  // 双截龙格斗（Neo Geo 1995）四键：A 轻拳 / B 轻脚 / C 重攻击 / D 必杀
+  var DD_BTNS = [
+    { t:'A', s:'拳', i:0, c:'a', pos:'2 / 1', turbo:true },
+    { t:'B', s:'踢', i:8, c:'b', pos:'2 / 2' },
+    { t:'C', s:'跳', i:1, c:'c', pos:'1 / 1' },
+    { t:'D', s:'重击', i:9, c:'d', pos:'1 / 2' }
+  ];
+  // 街霸2 / 少年街霸（CAPCOM 六键）：轻中重拳 + 轻中重脚
+  var SF_BTNS = [
+    { t:'轻拳', s:'X', i:0, c:'a', pos:'2 / 1' },
+    { t:'中拳', s:'S', i:1, c:'b', pos:'2 / 2' },
+    { t:'重拳', s:'A', i:9, c:'c', pos:'2 / 3' },
+    { t:'轻脚', s:'Z', i:8, c:'d', pos:'1 / 1' },
+    { t:'中脚', s:'Q', i:10, c:'e', pos:'1 / 2' },
+    { t:'重脚', s:'W', i:11, c:'f', pos:'1 / 3' }
+  ];
+  // 口袋战士（CPS2 三键）：拳 / 脚 / 宝石（特殊）
+  var PF_BTNS = [
+    { t:'拳', s:'X', i:0, c:'a', pos:'2 / 1' },
+    { t:'脚', s:'Z', i:8, c:'b', pos:'2 / 2' },
+    { t:'宝石', s:'S', i:1, c:'c', pos:'1 / 2', turbo:true }
+  ];
+  var KOF_BTNS = [
+    { t:'S', s:'必杀', superKey:true, c:'s', pos:'2 / 1' },
+    { t:'E', s:'爆气', macro:[0,8,1], hold:150, c:'e', pos:'1 / 2' },
+    { t:'F', s:'闪身', macro:[0,8], hold:120, c:'f', pos:'2 / 2' },
+    { t:'A', s:'轻拳', i:0, c:'a', pos:'2 / 3' },
+    { t:'B', s:'轻脚', i:8, c:'b', pos:'2 / 4' },
+    { t:'C', s:'重拳', i:1, c:'c', pos:'1 / 3' },
+    { t:'D', s:'重脚', i:9, c:'d', pos:'1 / 4' }
+  ];
+
+  var GAMES = {
+    kov: {
+      id:'kov', n:8, name:'三国战纪 一统中原 · 人全版', en:'KNIGHTS OF VALOUR SUPER HEROES PLUS', year:'2004', maker:'IGS', sys:'PGM 改版', cat:'过关',
+      bytes: 22565346, romName:'kovytzy.zip', rom: 'assets/roms/kovytzy.zip', bios:'pgm',
+      desc:'IGS《三国战纪 一统中原》（ver.201 简体中文版，风云再起加强版）：选人画面 20 人全开——五虎上将关羽、张飞、赵云、马超、黄忠，外加诸葛亮、貂蝉、张辽、陆逊、大胖子许褚（手抡大铁锤），以及 10 个影形态（青龙关羽、魔法张飞、素衣赵云、烈火马超、白甲黄忠、神行孔明、狂刀张辽、赤凤貂蝉、剑痴陆逊、爆走许褚）。无限能量（3 个能量豆永远满）已开启；新增「必杀」键一键放耗能量的超必杀（不扣血），「爆气」键一键 A+B+C 爆气。A 攻击、B 跳跃、C 选道具、D 用道具。',
+      keys:'方向键移动 · X 攻击 · Z 跳跃 · S 选道具 · A 用道具 · 屏幕：必杀=耗气超必杀 爆气=ABC', btns:KOV_BTNS
+    },
+    orlegend: {
+      id:'orlegend', n:9, name:'西游记释厄传 · 一代（满气版）', en:'ORIENTAL LEGEND', year:'1997', maker:'IGS', sys:'PGM 原版', cat:'过关',
+      bytes: 19383087, romName:'orlegend.zip', rom: 'assets/roms/orlegend.zip', bios:'pgm',
+      desc:'IGS《西游记释厄传》街机原版：孙悟空、猪八戒、沙悟净、小龙女、龙马五人。A 攻击、B 跳跃、C 宝物、D 使用宝物；「连招」键 = 乾坤波动功。',
+      keys:'方向键移动 · X 攻击 · Z 跳跃 · S 宝物 · A 用宝物 · 屏幕：连招=乾坤波动功', btns:OR_BTNS
+    },
+    kof97: {
+      id:'kof97', n:1, name:'拳皇97 · 风云再起', en:"THE KING OF FIGHTERS '97 PLUS", year:'1997', maker:'SNK', sys:'NEO GEO 改版', cat:'格斗',
+      bytes:28977362, romName:'kof97pls.zip', rom: ['assets/roms/kof97pls.zip.part1', 'assets/roms/kof97pls.zip.part2'], bios:true,
+      desc:'街机经典改版「拳皇97 风云再起 Plus」：每回合开局直接满 3 格能量，出招命中还能回气，暴走八神、暴走莉安娜、觉醒七枷社 / 夏尔米 / 克里斯 5 名隐藏角色选人界面直接可选（选人画面最下面一排小格）。八神庵、草薙京、不知火舞、特瑞全员集结，ADVANCED / EXTRA 双模式。快捷键：E 一键爆气（A+B+C），F 一键闪身（A+B 翻滚回避），S 一键超必杀（进对局后自动识别你当前上场的人物、死人或换人后自动跟着换；每个角色有 2 个超必杀，按 S 随机出一个、不连出同一个；人物朝左（反边）时会自动按反方向出招；识别不到时可在右上角「👤 选角色」手选兜底）。出招也简化了：不用搓斜向，↓→ 松手即当 ↓↘→、↓← 即 ↓↙←、→↓ 即 →↓↘、↓→↓→ 即超必杀，单按 ↘ / ↙ 也算波动 / 反向波。',
+      keys:'方向键移动 · X 轻拳 · Z 轻脚 · S 重拳 · A 重脚 · V 投币 · Enter 开始 · 屏幕：S=必杀 E=爆气 F=闪身', btns:KOF_BTNS
+    },
+    mslug2: {
+      id:'mslug2', n:2, name:'合金弹头2 · 魔改无限弹', en:'METAL SLUG 2', year:'1998', maker:'SNK', sys:'NEO GEO 魔改', cat:'射击',
+      bytes:17473871, romName:'mslug2.zip', rom: 'assets/roms/mslug2.zip', bios:true,
+      desc:'1998 年续作「魔改无限子弹无限雷版」：子弹无限、手雷无限（扔雷无硬直），载具炮弹 / 能量也是无限，长按 A 自动连发。新增艾莉、克拉克、拉尔夫等角色，木乃伊、外星人与多变天候关卡，系列口碑最高的一代之一。',
+      keys:'方向键移动 · 长按 X 射击自动连发 · Z 跳跃 · S 大招扔雷(无限) · V 投币 · Enter 开始', btns:MSLUG_BTNS
+    },
+    mslugx: {
+      id:'mslugx', n:3, name:'合金弹头X · 魔改无限弹', en:'METAL SLUG X', year:'1999', maker:'SNK', sys:'NEO GEO 魔改', cat:'射击',
+      bytes:28493636, romName:'mslugx.zip', rom: ['assets/roms/mslugx.zip.part1', 'assets/roms/mslugx.zip.part2'], bios:true,
+      desc:'以 2 代为底本的重制强化版「魔改无限子弹无限雷版」：子弹无限、手雷无限，载具炮弹 / 能量无限，长按 A 自动连发；C 键一键扔雷。新增武器、敌人与载具，修正原版拖慢，街机厅里最常见到的一版。',
+      keys:'方向键移动 · 长按 X 射击自动连发 · Z 跳跃 · S 大招扔雷(无限) · V 投币 · Enter 开始', btns:MSLUG_BTNS
+    },
+    mslug3: {
+      id:'mslug3', n:4, name:'合金弹头3 · 魔改无限弹', en:'METAL SLUG 3', year:'2000', maker:'SNK', sys:'NEO GEO 魔改', cat:'射击',
+      bytes:80456826, romName:'mslug3.zip', rom: ['assets/roms/mslug3.zip.part1', 'assets/roms/mslug3.zip.part2', 'assets/roms/mslug3.zip.part3', 'assets/roms/mslug3.zip.part4'], bios:true,
+      desc:'2000 年系列集大成之作「魔改无限子弹无限雷版」：子弹无限、手雷无限且扔雷无硬直，长按 A 自动连发；C 键扔雷。分支路线、僵尸形态、外星母舰、潜入深海，内容量最大、人气最高的一作（ROM 约 77 MB，加载稍久）。',
+      keys:'方向键移动 · 长按 X 射击自动连发 · Z 跳跃 · S 大招扔雷(无限) · V 投币 · Enter 开始', btns:MSLUG_BTNS
+    },
+    dino: {
+      id:'dino', n:6, name:'恐龙快打 · 连发版', en:'CADILLACS AND DINOSAURS', year:'1993', maker:'CAPCOM', sys:'CPS1 魔改', cat:'过关',
+      bytes:4522786, romName:'dino.zip', rom: 'assets/roms/dino.zip', bios:false,
+      desc:'CAPCOM 1993 年清版动作经典：杰克、汉娜、穆斯塔法、麦西四人任选，在恐龙横行的末世一路打到博士老巢。本版为原版玩法（UZI、散弹枪、步枪等枪械按原版规则消耗弹药）；操控上做了优化：长按 A 自动连发攻击，C 键一键大招（原版 A+B 同时按的费血必杀）。',
+      keys:'方向键移动 · 长按 X 攻击自动连发 · Z 跳跃 · S 大招 · V 投币 · Enter 开始', btns:DINO_BTNS
+    },
+    punisher: {
+      id:'punisher', n:6, name:'惩罚者', en:'THE PUNISHER', year:'1993', maker:'CAPCOM', sys:'CPS1', cat:'过关',
+      bytes:4864807, romName:'punisher.zip', rom: 'assets/roms/punisher.zip', bios:false,
+      desc:'CAPCOM × 漫威 1993 年动作清版。惩罚者弗兰克·卡斯特与尼克·弗瑞搭档，一路打到金并的犯罪帝国。',
+      keys:'方向键移动 · X 攻击 · Z 跳跃 · C 跳雷 · V 投币 · Enter 开始', btns:PUN_BTNS
+    },
+    wof: {
+      id:'wof', n:5, name:'三国志2 · 三剑圣', en:'WARRIORS OF FATE · SAN JIAN SHENG', year:'1992', maker:'CAPCOM', sys:'CPS1 改版', cat:'过关',
+      bytes:2850622, romName:'wofsjs.zip', rom: 'assets/roms/wofsjs.zip', bios:false,
+      desc:'CAPCOM 1992 年清版经典《三国志II 赤壁之战》的街机厅著名改版「三剑圣」：宝箱木桶里的补给全换成圣剑、草薙剑等神兵，草薙剑出场 / 开箱即到手，一挥就是半月形剑气（月光波），一剑一管血；按开始键还能随时换将。关羽、张飞、赵云、黄忠、魏延五虎上将全员可选，博望坡一路砍到华容道。',
+      keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始 · 开始键=换将', btns:CPS_BTNS
+    },
+    captcomm: {
+      id:'captcomm', n:10, name:'名将', en:'CAPTAIN COMMANDO', year:'1991', maker:'CAPCOM', sys:'CPS1', cat:'过关',
+      bytes:2542114, romName:'captcomm.zip', rom: 'assets/roms/captcomm.zip', bios:false,
+      desc:'CAPCOM 1991 年街机清版经典《名将》：队长、婴儿头（Baby Head）、刀手麦克斯（Mack the Knife）、忍者银藏（Ginzu）四人任选，最多四人同屏。科幻都市一路打到反派 Scumocide 的老巢，还能抢夺敌人的机甲坐骑。A 攻击（长按连发）、B 跳跃、C 必杀技。',
+      keys:'方向键移动 · 长按 X 攻击自动连发 · Z 跳跃 · S 必杀技 · V 投币 · Enter 开始', btns:CAPT_BTNS
+    },
+    doubledr: {
+      id:'doubledr', n:11, name:'双截龙 格斗', en:'DOUBLE DRAGON', year:'1995', maker:'TECHNOS / SNK', sys:'NEO GEO', cat:'格斗',
+      bytes:9565125, romName:'doubledr.zip', rom: 'assets/roms/doubledr.zip', bios:true,
+      desc:'1995 年 NEO GEO 上的《双截龙》正统格斗版：比利·李、吉米·李兄弟，加上阿波波、玛莉安、成虎、陈景山等十名角色一对一硬碰硬，必杀技、超必杀、双人同屏全在。A 快速轻攻击（长按连发）、D 重攻击，B 踢、C 跳。',
+      keys:'方向键移动 · X 轻拳(长按连发) · Z 踢 · S 跳 · A 重击 · V 投币 · Enter 开始', btns:DD_BTNS
+    },
+    sf2: {
+      id:'sf2', n:12, name:'街头霸王2', en:'STREET FIGHTER II · THE WORLD WARRIOR', year:'1991', maker:'CAPCOM', sys:'CPS1', cat:'格斗',
+      bytes:3551819, romName:'sf2.zip', rom: 'assets/roms/sf2.zip', bios:false,
+      desc:'1991 年掀起全球格斗狂潮的原点之作：隆、肯、春丽、古烈、本田、桑吉尔夫、达尔锡、布兰卡八人可选，六键攻防、搓招出波动拳 / 升龙拳 / 旋风腿，打穿八人后挑战四天王。六个按键分别对应轻中重拳与轻中重脚。',
+      keys:'方向键移动 · X 轻拳 · S 中拳 · A 重拳 · Z 轻脚 · Q 中脚 · W 重脚 · V 投币 · Enter 开始', btns:SF_BTNS
+    },
+    sfa: {
+      id:'sfa', n:13, name:'少年街霸', en:'STREET FIGHTER ZERO · ALPHA', year:'1995', maker:'CAPCOM', sys:'CPS2', cat:'格斗',
+      bytes:7365585, romName:'sfa.zip', rom: 'assets/roms/sfa.zip', bios:false,
+      desc:'1995 年 CPS2 上的「街霸 ZERO（少年街霸）」一代：隆、肯、春丽、查理、凯、苏杜姆、阿登、伯迪、丹、沙盖特等十三人，全员年轻化造型，首次加入空中防御、超必杀槽与华丽的连段系统，还开创了街霸史上第一次二打一模式。',
+      keys:'方向键移动 · X 轻拳 · S 中拳 · A 重拳 · Z 轻脚 · Q 中脚 · W 重脚 · V 投币 · Enter 开始', btns:SF_BTNS
+    },
+    pfight: {
+      id:'pfight', n:14, name:'口袋战士', en:'POCKET FIGHTER · JAPAN 970904', year:'1997', maker:'CAPCOM', sys:'CPS2', cat:'格斗',
+      bytes:16426290, romName:'pfghtj.zip', rom: 'assets/roms/pfghtj.zip', bios:false,
+      desc:'1997 年 CPS2 上的 Q 版大乱斗《口袋战士》日版原版：街霸与恶魔战士全员变成二头身小人，捡宝石升级攻击、道具乱飞、必杀技糊一屏，三键操作上手极快，打起来最欢乐的一作。A 拳、B 脚、C 宝石（长按连发）。',
+      keys:'方向键移动 · X 拳 · Z 脚 · S 宝石 · V 投币 · Enter 开始', btns:PF_BTNS
+    }
+  };
+
+  function $(id){ return document.getElementById(id); }
+  // 竖屏点了「旋转画面」后 #stage 被 CSS 旋转了 90°：此时触摸的 client 坐标与元素内部坐标轴不同，需要换算
+  function isRotLand(){ return document.body.classList.contains('rotland'); }
+  function localPoint(el, cx, cy){
+    if (!isRotLand()){
+      var r = el.getBoundingClientRect();
+      return { x: cx - r.left, y: cy - r.top };
+    }
+    var r2 = el.getBoundingClientRect();
+    var ux = cx - (r2.left + r2.width / 2), uy = cy - (r2.top + r2.height / 2);
+    // rotate(90deg) 的逆变换：屏幕上的 (ux,uy) 对应元素内部偏移 (uy,-ux)
+    return { x: el.clientWidth / 2 + uy, y: el.clientHeight / 2 - ux };
+  }
+  function goRotLand(){
+    document.body.classList.add('rotland');
+    try { if (window.__stickReset) window.__stickReset(); } catch(e){}
+    setTimeout(fit, 30); setTimeout(fit, 300);
+  }
+  function fmtMB(n){ return (n / 1048576).toFixed(1) + ' MB'; }
+
+  // 触摸设备显示虚拟街机手柄
+  var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  if (isTouch) document.body.classList.add('touch');
+
+  // ================= 大厅 =================
+  var cur = null, selIdx = 0;
+  var grid = $('grid'), detail = $('detail'), stage = $('stage'), lobby = $('lobby');
+
+  function visibleCards(){
+    return Array.prototype.slice.call(grid.querySelectorAll('.game')).filter(function(el){
+      return !el.classList.contains('hide') && !el.classList.contains('pg-hide');
+    });
+  }
+  // ---- 大厅分页（只给电脑版）：一页 8 款，左右透明箭头翻页；手机端保持原来的一整条列表 ----
+  var PG_SIZE = 8, pgIdx = 0;
+  var pgL = $('pgL'), pgR = $('pgR'), pgDots = $('pgDots');
+  function pgEnabled(){
+    try {
+      if (document.body.classList.contains('touch')) return false;
+      return document.documentElement.clientWidth >= 900;
+    } catch(e){ return false; }
+  }
+  function pgAllCards(){
+    return Array.prototype.slice.call(grid.querySelectorAll('.game')).filter(function(el){ return !el.classList.contains('hide'); });
+  }
+  function pgCount(){ return Math.max(1, Math.ceil(pgAllCards().length / PG_SIZE)); }
+  function renderPage(){
+    var cards = pgAllCards();
+    if (!pgEnabled()){
+      cards.forEach(function(c){ c.classList.remove('pg-hide'); });
+      grid.classList.remove('pg-center');
+      if (pgL) pgL.style.display = 'none';
+      if (pgR) pgR.style.display = 'none';
+      if (pgDots) pgDots.style.display = 'none';
+      return;
+    }
+    var pages = Math.max(1, Math.ceil(cards.length / PG_SIZE));
+    if (pgIdx > pages - 1) pgIdx = pages - 1;
+    if (pgIdx < 0) pgIdx = 0;
+    var from = pgIdx * PG_SIZE, to = from + PG_SIZE;
+    cards.forEach(function(c, i){ c.classList.toggle('pg-hide', i < from || i >= to); });
+    var nShow = Math.max(0, Math.min(PG_SIZE, cards.length - from));
+    grid.classList.toggle('pg-center', nShow > 0 && nShow < 4);
+    if (pgL){ pgL.style.display = pages > 1 ? '' : 'none'; pgL.disabled = pgIdx <= 0; }
+    if (pgR){ pgR.style.display = pages > 1 ? '' : 'none'; pgR.disabled = pgIdx >= pages - 1; }
+    if (pgDots){
+      var h = '';
+      for (var i = 0; i < pages; i++) h += '<i' + (i === pgIdx ? ' class="on"' : '') + '></i>';
+      pgDots.innerHTML = h;
+      pgDots.style.display = pages > 1 ? '' : 'none';
+    }
+  }
+  function gotoPage(n){
+    if (!pgEnabled()) return;
+    var pages = pgCount();
+    if (n < 0 || n > pages - 1) return;
+    pgIdx = n;
+    renderPage();
+    setSel(0);
+  }
+  if (pgL) pgL.addEventListener('click', function(){ gotoPage(pgIdx - 1); });
+  if (pgR) pgR.addEventListener('click', function(){ gotoPage(pgIdx + 1); });
+  window.addEventListener('resize', function(){ renderPage(); });
+  window.__lobbyPage = gotoPage;
+  function setSel(i){
+    var cards = visibleCards();
+    grid.querySelectorAll('.game.sel').forEach(function(c){ c.classList.remove('sel'); });
+    if (!cards.length) return;
+    selIdx = (i + cards.length) % cards.length;
+    cards[selIdx].classList.add('sel');
+    try { cards[selIdx].scrollIntoView({ block:'nearest' }); } catch(e){}
+  }
+  grid.querySelectorAll('.game').forEach(function(card){
+    card.addEventListener('click', function(){ openDetail(card.getAttribute('data-id')); });
+  });
+  // 兜底委托：万一上面的直接绑定没有生效（极老内核 / 其它脚本干扰），点卡片和“开始游戏”也能用
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (detail.classList.contains('hidden') && stage.classList.contains('hidden')){
+      var card = t.closest('.game');
+      if (card && card.getAttribute('data-id')){ openDetail(card.getAttribute('data-id')); return; }
+    }
+    if (t.closest('#playBtn')){
+      if (cur && detail && !detail.classList.contains('hidden') && !document.body.classList.contains('playing')) play(cur);
+      return;
+    }
+    if (t.closest('#rotGo')){ goRotLand(); return; }
+  });
+  function applyFilter(){
+    var on = $('tabs').querySelector('.tab.on');
+    var cat = on ? on.getAttribute('data-cat') : 'all';
+    var q = ($('searchInp') && $('searchInp').value || '').trim().toLowerCase();
+    grid.querySelectorAll('.game').forEach(function(c){
+      var okCat = cat === 'all' || c.getAttribute('data-cat') === cat;
+      var txt = ((c.textContent || '') + ' ' + (c.getAttribute('data-sub') || '')).toLowerCase();
+      var okQ = !q || txt.indexOf(q) >= 0;
+      c.classList.toggle('hide', !(okCat && okQ));
+    });
+    pgIdx = 0; renderPage();
+    setSel(0);
+  }
+  $('tabs').querySelectorAll('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      $('tabs').querySelectorAll('.tab').forEach(function(t){ t.classList.remove('on'); });
+      tab.classList.add('on');
+      applyFilter();
+    });
+  });
+  (function(){
+    var sb = $('searchBtn'), si = $('searchInp');
+    if (!sb || !si) return;
+    sb.addEventListener('click', function(){
+      var open = si.classList.toggle('open');
+      if (open) setTimeout(function(){ si.focus(); }, 60);
+      else { si.value = ''; applyFilter(); }
+    });
+    si.addEventListener('input', applyFilter);
+  })();
+  renderPage();
+  setSel(0);
+
+  document.addEventListener('keydown', function(ev){
+    var k = ev.key;
+    if (!detail.classList.contains('hidden')){
+      if (k === 'Escape'){ closeDetail(); }
+      else if (k === 'Enter'){ ev.preventDefault(); if (cur) play(cur); }
+      return;
+    }
+    if (!stage.classList.contains('hidden')) return;
+    var cards = visibleCards();
+    if (!cards.length) return;
+    var cols = 4;
+    try { cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length || 4; } catch(e){}
+    if (k === 'ArrowRight'){ ev.preventDefault(); if (selIdx + 1 >= cards.length && pgIdx < pgCount() - 1) gotoPage(pgIdx + 1); else setSel(selIdx + 1); }
+    else if (k === 'ArrowLeft'){ ev.preventDefault(); if (selIdx - 1 < 0 && pgIdx > 0) gotoPage(pgIdx - 1); else setSel(selIdx - 1); }
+    else if (k === 'ArrowDown'){ ev.preventDefault(); setSel(selIdx + cols); }
+    else if (k === 'ArrowUp'){ ev.preventDefault(); setSel(selIdx - cols); }
+    else if (k === 'Enter' || k === ' '){ ev.preventDefault(); cards[selIdx].click(); }
+  });
+
+  // ================= 详情弹窗 =================
+  function openDetail(id){
+    var g = GAMES[id];
+    if (!g) return;
+    cur = g;
+    var poster = grid.querySelector('.game[data-id="' + id + '"] img');
+    var dImg = $('dImg');
+    dImg.src = poster ? poster.src : '';
+    dImg.alt = g.name;
+    $('dChips').innerHTML =
+      '<span class="chip">🏷 ' + g.cat + '</span>' +
+      '<span class="chip">📅 ' + g.year + '</span>' +
+      '<span class="chip">🏢 ' + g.maker + ' · ' + g.sys + '</span>' +
+      '<span class="chip">💾 ' + fmtMB(g.bytes) + '</span>' +
+      (g.bios ? '<span class="chip">🧩 需 ' + (g.bios === 'pgm' ? 'pgm.zip' : 'neogeo.zip') + ' BIOS</span>' : '<span class="chip">✅ 无需 BIOS</span>');
+    $('dName').textContent = g.name;
+    $('dEn').textContent = g.en;
+    $('dDesc').textContent = g.desc;
+    $('dKeys').textContent = g.keys;
+    var kl = $('dKeysLabel'); if (kl) kl.textContent = '键盘：';
+    $('dLoadHint').textContent = '内置 ROM 已上传豆包云存储 · 点击后自动下载并启动';
+    var dm = document.getElementById('dMobile');
+    if (dm) dm.innerHTML = g.mobile ? ('点开始后把手机<b>横过来</b>横屏玩，' + g.mobile) : '点开始后把手机<b>横过来</b>横屏玩，左侧十字方向键（按住可拖动出招）+ 右侧 A/B/C/D 街机按键（含投币 / 开始）';
+    detail.classList.remove('hidden');
+    document.body.classList.add('lock');
+    try { $('playBtn').focus(); } catch(e){}
+  }
+  function closeDetail(){
+    detail.classList.add('hidden');
+    document.body.classList.remove('lock');
+    if (!cur) return;
+    var id = cur.id; cur = null;
+    var card = grid.querySelector('.game[data-id="' + id + '"]');
+    if (card) try { card.focus({ preventScroll:true }); } catch(e){}
+  }
+  $('dClose').addEventListener('click', closeDetail);
+  detail.addEventListener('click', function(e){ if (e.target === detail) closeDetail(); });
+  $('playBtn').addEventListener('click', function(){ if (cur && detail && !detail.classList.contains('hidden')) play(cur); });
+
+  // ================= 虚拟手柄输入 =================
+  function simSend(idxs, down){
+    var e = window.EJS_emulator;
+    if (!e || !e.started || !e.gameManager || !e.gameManager.simulateInput) return;
+    for (var k = 0; k < idxs.length; k++){
+      try { e.gameManager.simulateInput(0, idxs[k], down ? 1 : 0); } catch(err){}
+    }
+  }
+  function bindHold(el, idxs, minHold, turbo){
+    var active = false, downAt = 0, upTimer = null, tid = null, pid = null, swallowed = false, turboTimer = null;
+    var MIN = minHold || 95;
+    function startTurbo(){
+      if (turboTimer) return;
+      // 长按连发：按住期间 50ms 松 / 50ms 按 自动脉冲，约每秒 10 发（比手点快得多）
+      turboTimer = setInterval(function(){
+        if (!active) return;
+        simSend(idxs, false);
+        setTimeout(function(){ if (active) simSend(idxs, true); }, 48);
+      }, 110);
+    }
+    function stopTurbo(){ if (turboTimer){ clearInterval(turboTimer); turboTimer = null; } }
+    function press(){
+      if (active) return;
+      active = true;
+      clearTimeout(upTimer);
+      downAt = Date.now();
+      el.classList.add('down');
+      // 97拳皇：单键攻击先过「出招助手」——手势匹配到简化指令就注入完整指令，原始按键不再单独发出
+      if (idxs.length === 1 && window.__kofTryAssist && window.__kofTryAssist(idxs[0])){ swallowed = true; return; }
+      swallowed = false;
+      simSend(idxs, true);
+      if (turbo) startTurbo();
+    }
+    function release(){
+      if (!active) return;
+      active = false;
+      stopTurbo();
+      el.classList.remove('down');
+      if (swallowed){ swallowed = false; return; }
+      // 快速轻点也保证按住 ≥95ms，避免慢设备上内核还没采样到就已松开
+      var wait = Math.max(0, MIN - (Date.now() - downAt));
+      if (wait > 0){ upTimer = setTimeout(function(){ simSend(idxs, false); }, wait); }
+      else simSend(idxs, false);
+    }
+    // 触摸：直接用 touch 事件跟踪（Via 等安卓浏览器最稳），按 identifier 配对抬手
+    el.addEventListener('touchstart', function(e){
+      if (e.cancelable) e.preventDefault();
+      if (tid !== null) return;
+      var ts = e.changedTouches || [], t = null;
+      for (var i = 0; i < ts.length; i++){
+        var tg = ts[i].target;
+        if (tg === el || (el.contains && tg && el.contains(tg))){ t = ts[i]; break; }
+      }
+      if (!t) t = ts[0];
+      if (!t) return;
+      tid = t.identifier;
+      press();
+    }, { passive: false });
+    function onTEnd(e){
+      if (tid === null) return;
+      var ts = e.changedTouches || [];
+      for (var i = 0; i < ts.length; i++){
+        if (ts[i].identifier === tid){ tid = null; release(); return; }
+      }
+    }
+    window.addEventListener('touchend', onTEnd, true);
+    window.addEventListener('touchcancel', onTEnd, true);
+    el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    // 鼠标 / 触控笔
+    el.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'touch') return;
+      if (e.button && e.button !== 0) return;
+      if (pid !== null) return;
+      e.preventDefault();
+      pid = e.pointerId;
+      try { el.setPointerCapture(e.pointerId); } catch(err){}
+      press();
+    });
+    function onPEnd(e){
+      if (pid === null || e.pointerId !== pid) return;
+      pid = null;
+      release();
+    }
+    el.addEventListener('pointerup', onPEnd);
+    el.addEventListener('pointercancel', onPEnd);
+    el.addEventListener('lostpointercapture', onPEnd);
+  }
+  // 三国战纪机台默认「3 币 = 1 信用」：点一次投币自动连投 3 币，一下就能开局（其它游戏仍是 1 币=1 次）
+  (function(){
+    var cb = document.getElementById('coinBtn');
+    if (!cb) return;
+    var busy = false;
+    function burst(){
+      if (busy) return;
+      busy = true;
+      cb.classList.add('down');
+      var n = 0, times = (cur && cur.id === 'kov') ? 3 : 1;
+      (function step(){
+        simSend([2], true);
+        setTimeout(function(){
+          simSend([2], false);
+          n++;
+          if (n < times) setTimeout(step, 80);
+          else { busy = false; cb.classList.remove('down'); }
+        }, 90);
+      })();
+    }
+    cb.addEventListener('touchstart', function(e){
+      if (e.cancelable) e.preventDefault();
+      e.stopPropagation();
+      burst();
+    }, { passive: false });
+    cb.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'touch') return;
+      if (e.button && e.button !== 0) return;
+      e.preventDefault();
+      burst();
+    });
+    cb.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  })();
+  document.querySelectorAll('.pillbtn').forEach(function(el){
+    if (el.id === 'coinBtn') return;
+    bindHold(el, [parseInt(el.getAttribute('data-idx'), 10)], el.id === 'startBtn' ? 620 : 95);
+  });
+
+  // 手柄区：触摸一律吞掉默认行为，防止长按选中 / 系统上下文菜单 / 放大镜等任何弹窗
+  (function(){
+    var padEl = $('pad');
+    if (!padEl) return;
+    function swallow(e){
+      if (!document.body.classList.contains('playing')) return;
+      if (e.cancelable) e.preventDefault();
+    }
+    padEl.addEventListener('touchstart', swallow, { capture: true, passive: false });
+    padEl.addEventListener('touchmove', swallow, { capture: true, passive: false });
+    padEl.addEventListener('touchend', swallow, { capture: true, passive: false });
+    padEl.addEventListener('contextmenu', function(e){ e.preventDefault(); e.stopPropagation(); }, true);
+    padEl.addEventListener('mousedown', function(e){ if (e.cancelable) e.preventDefault(); }, true);
+    padEl.addEventListener('selectstart', function(e){ e.preventDefault(); }, true);
+    padEl.addEventListener('dragstart', function(e){ e.preventDefault(); }, true);
+    document.addEventListener('dblclick', function(e){ if (document.body.classList.contains('playing')) e.preventDefault(); }, true);
+  })();
+
+  function buildPad(g){
+    var wrap = $('btns');
+    wrap.innerHTML = '';
+    if (!g.btns || !g.btns.length){ wrap.className = 'btns'; return; }
+    var cls = (g.id === 'kov' || g.id === 'orlegend') ? 'five' : (g.btns.length >= 7 ? 'six' : (g.btns.length === 6 ? 'six3' : (g.btns.length === 5 ? 'five' : (g.btns.length === 2 ? 'two' : (g.btns.length === 3 ? 'three' : 'four')))));
+    wrap.className = 'btns ' + cls;
+    g.btns.forEach(function(b){
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'gbtn ' + b.c;
+      el.style.gridArea = b.pos;
+      el.innerHTML = '<b>' + b.t + '</b><small>' + b.s + '</small>';
+      if (b.seq) bindSeqBtn(el, b);
+      else if (b.superKey) bindSuperBtn(el, b);
+      else bindHold(el, b.macro || [b.i], b.hold, b.turbo);
+      wrap.appendChild(el);
+    });
+  }
+
+  // 「S 必杀」键：按下 = 放当前所选角色的专属超必杀（正边/反边自动镜像指令）
+  function bindSuperBtn(el, b){
+    function fire(){
+      el.classList.add('down');
+      setTimeout(function(){ el.classList.remove('down'); }, 130);
+      if (b && b.superKey === 'kov'){ if (window.__kovSuper) window.__kovSuper(); }
+      else if (b && b.superKey === 'or'){ if (window.__orCombo) window.__orCombo(); }
+      else if (window.__kofSuper) window.__kofSuper();
+    }
+    el.addEventListener('touchstart', function(e){
+      if (e.cancelable) e.preventDefault();
+      e.stopPropagation();
+      fire();
+    }, { passive: false });
+    el.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'touch') return;
+      if (e.button && e.button !== 0) return;
+      e.preventDefault();
+      fire();
+    });
+    el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  }
+
+  // 「跳雷」键：自动依次执行 起跳(短按B) → 空中 A+B 同帧按下（惩罚者空中扔手雷）
+  function bindSeqBtn(el, b){
+    var busy = false;
+    function fire(){
+      if (busy) return;
+      busy = true;
+      el.classList.add('down');
+      simSend([8], true);
+      setTimeout(function(){ simSend([8], false); }, 70);
+      setTimeout(function(){ simSend([0, 8], true); }, 180);
+      setTimeout(function(){ simSend([0, 8], false); }, 340);
+      setTimeout(function(){ el.classList.remove('down'); busy = false; }, 430);
+    }
+    el.addEventListener('touchstart', function(e){
+      if (e.cancelable) e.preventDefault();
+      e.stopPropagation();
+      fire();
+    }, { passive: false });
+    el.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'touch') return;
+      if (e.button && e.button !== 0) return;
+      e.preventDefault();
+      fire();
+    });
+    el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  }
+
+  // 十字方向键：点按走方向；按住拖动时在触点上浮出虚拟摇杆（触摸事件 + 鼠标指针双通道）
+  (function(){
+    var pad = $('dpad'), knob = $('stickKnob');
+    if (!pad) return;
+    var keys = { u: pad.querySelector('.dkey.u'), d: pad.querySelector('.dkey.d'), l: pad.querySelector('.dkey.l'), r: pad.querySelector('.dkey.r') };
+    var rect = null, ox = 0, oy = 0, maxR = 44, kth = 18, hit0 = { u:0, d:0, l:0, r:0 };
+    var active = false, tid = null, mid = null;
+    var dirs = { u:0, d:0, l:0, r:0 }, downAt = { u:0, d:0, l:0, r:0 }, upTimers = {};
+    var IDX = { u:4, d:5, l:6, r:7 };
+    var muted = false, want = { u:0, d:0, l:0, r:0 }, lastCode = 5;
+    // 八向数字键盘码：1=↙ 2=↓ 3=↘ 4=← 6=→ 7=↖ 8=↑ 9=↗ 5=回中
+    function dirCode(nu, nd, nl, nr){
+      var v = nu ? 8 : (nd ? 2 : 0), h = nl ? 4 : (nr ? 6 : 0);
+      if (v && h) return v === 8 ? (h === 4 ? 7 : 9) : (h === 4 ? 1 : 3);
+      return v || h || 5;
+    }
+    function apply(nu, nd, nl, nr){
+      nu = nu ? 1 : 0; nd = nd ? 1 : 0; nl = nl ? 1 : 0; nr = nr ? 1 : 0;
+      want = { u:nu, d:nd, l:nl, r:nr };
+      if (muted) return;   // 出招助手正在注入指令：先按兵不动，注入完再按 want 恢复
+      var vals = { u:nu, d:nd, l:nl, r:nr };
+      ['u','d','l','r'].forEach(function(k){
+        var v = vals[k];
+        if (v === dirs[k]) return;
+        if (v === 1){
+          clearTimeout(upTimers[k]);
+          dirs[k] = 1;
+          downAt[k] = Date.now();
+          simSend([IDX[k]], true);
+        } else {
+          dirs[k] = 0;
+          var wait = Math.max(0, 65 - (Date.now() - downAt[k]));
+          if (wait > 0){
+            upTimers[k] = setTimeout(function(){ simSend([IDX[k]], false); }, wait);
+          } else simSend([IDX[k]], false);
+        }
+        if (keys[k]) keys[k].classList[v === 1 ? 'add' : 'remove']('on');
+      });
+      var code = dirCode(nu, nd, nl, nr);
+      if (code !== lastCode){
+        lastCode = code;
+        try { if (window.__kofDir) window.__kofDir(code); } catch(e){}
+      }
+    }
+    function reset(){
+      pad.classList.remove('live');
+      pad.classList.remove('drag');
+      knob.style.left = '50%';
+      knob.style.top = '50%';
+      knob.style.transform = 'translate(-50%,-50%)';
+      apply(0, 0, 0, 0);
+    }
+    // 按下点在上/下/左/右哪个方向（按 8 个 45° 扇区判定，斜向也能直接按出来，方便搓招）
+    function hitKey(x, y){
+      var w = rect.width || 104, h = rect.height || 104;
+      var dx = x - w / 2, dy = y - h / 2;
+      var d = Math.sqrt(dx * dx + dy * dy), R = w / 2;
+      if (d < R * 0.30) return { u:0, d:0, l:0, r:0 };   // 按在摇杆帽中心：先不出方向，拖动后再出
+      var oct = Math.round(Math.atan2(dy, dx) / (Math.PI / 4));
+      oct = ((oct % 8) + 8) % 8;   // 0=右 1=右下 2=下 3=左下 4=左 5=左上 6=上 7=右上
+      return {
+        r: (oct === 0 || oct === 1 || oct === 7) ? 1 : 0,
+        d: (oct === 1 || oct === 2 || oct === 3) ? 1 : 0,
+        l: (oct === 3 || oct === 4 || oct === 5) ? 1 : 0,
+        u: (oct === 5 || oct === 6 || oct === 7) ? 1 : 0
+      };
+    }
+    function start(x, y){
+      var p = localPoint(pad, x, y);
+      rect = { left: 0, top: 0, width: pad.clientWidth || 104, height: pad.clientHeight || 104 };
+      ox = p.x; oy = p.y;
+      maxR = rect.width * 0.42;
+      kth = Math.max(8, rect.width * 0.13);
+      hit0 = hitKey(p.x, p.y);
+      active = true;
+      pad.classList.add('live');
+      knob.style.left = p.x + 'px';
+      knob.style.top = p.y + 'px';
+      knob.style.transform = 'translate(-50%,-50%)';
+      apply(hit0.u, hit0.d, hit0.l, hit0.r);
+    }
+    function moveTo(x, y){
+      if (!active) return;
+      var p = localPoint(pad, x, y);
+      var dx = p.x - ox, dy = p.y - oy;
+      var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      var cl = Math.min(dist, maxR);
+      knob.style.transform = 'translate(-50%,-50%) translate(' + (dx / dist * cl).toFixed(1) + 'px,' + (dy / dist * cl).toFixed(1) + 'px)';
+      if (dist > 9){
+        pad.classList.add('drag');
+        apply(dy < -kth ? 1 : 0, dy > kth ? 1 : 0, dx < -kth ? 1 : 0, dx > kth ? 1 : 0);
+      } else {
+        pad.classList.remove('drag');
+        apply(hit0.u, hit0.d, hit0.l, hit0.r);
+      }
+    }
+    function stop(){
+      if (!active) return;
+      active = false; tid = null; mid = null;
+      reset();
+    }
+
+    // ===== 触摸通道（手机主通道）=====
+    // 按「坐标」接管，而不是按命中的元素：即使方向键被别的层盖住、或浏览器手势抢了事件，也照样能用
+    function inPad(x, y, m){
+      var g = m || 10, w = pad.clientWidth, h = pad.clientHeight;
+      if (!w || !h) return false;
+      var p = localPoint(pad, x, y);
+      return p.x >= -g && p.x <= w + g && p.y >= -g && p.y <= h + g;
+    }
+    window.addEventListener('touchstart', function(e){
+      var tg0 = e.target;
+      if (tg0 && tg0.closest && tg0.closest('#kofPick, #kovPick')) return;   // 选角色面板上的触摸别当成方向键
+      var ts = e.changedTouches || [], t = null;
+      for (var i = 0; i < ts.length; i++){
+        if (inPad(ts[i].clientX, ts[i].clientY)){ t = ts[i]; break; }
+      }
+      if (!t) return;
+      if (e.cancelable) e.preventDefault();
+      e.stopPropagation();
+      if (active) stop();
+      tid = t.identifier;
+      start(t.clientX, t.clientY);
+    }, { capture: true, passive: false });
+    window.addEventListener('touchmove', function(e){
+      if (tid === null) return;
+      var ts = e.changedTouches || [], t = null;
+      for (var i = 0; i < ts.length; i++){ if (ts[i].identifier === tid){ t = ts[i]; break; } }
+      if (!t) return;
+      if (e.cancelable) e.preventDefault();
+      e.stopPropagation();
+      moveTo(t.clientX, t.clientY);
+    }, { capture: true, passive: false });
+    function onTouchEnd(e){
+      if (tid === null) return;
+      var ts = e.changedTouches || [];
+      for (var i = 0; i < ts.length; i++){ if (ts[i].identifier === tid){ stop(); return; } }
+    }
+    window.addEventListener('touchend', onTouchEnd, true);
+    window.addEventListener('touchcancel', onTouchEnd, true);
+
+    // ===== 鼠标/触控笔通道 =====
+    pad.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'touch') return;
+      e.preventDefault();
+      if (active) stop();
+      mid = e.pointerId;
+      try { pad.setPointerCapture(e.pointerId); } catch(err){}
+      start(e.clientX, e.clientY);
+    });
+    pad.addEventListener('pointermove', function(e){
+      if (mid === null || e.pointerId !== mid) return;
+      e.preventDefault();
+      moveTo(e.clientX, e.clientY);
+    });
+    function onPtrEnd(e){ if (mid !== null && e.pointerId === mid) stop(); }
+    pad.addEventListener('pointerup', onPtrEnd);
+    pad.addEventListener('pointercancel', onPtrEnd);
+    pad.addEventListener('lostpointercapture', onPtrEnd);
+
+    pad.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    window.addEventListener('blur', stop);
+    window.__stickReset = reset;
+    // 出招助手用：静音锁（注入指令时锁住方向键，注入完按玩家当前实际推的方向恢复）
+    window.__dpadCtl = {
+      mute: function(on){
+        muted = !!on;
+        if (muted){
+          for (var k in upTimers){ if (upTimers.hasOwnProperty(k)) clearTimeout(upTimers[k]); }
+          ['u','d','l','r'].forEach(function(k){ if (keys[k]) keys[k].classList.remove('on'); });
+        } else {
+          dirs.u = 0; dirs.d = 0; dirs.l = 0; dirs.r = 0; lastCode = 5;
+          apply(want.u, want.d, want.l, want.r);
+        }
+      }
+    };
+  })();
+
+  // ================= 97拳皇 · 出招助手（简化出招 + 一键必杀） =================
+  // 1) 简化出招：玩家随手比划「↓→ / ↓← / →↓ / ↓→↓→ …」不用搓斜向，按下攻击键时自动补全成标准指令再发出；
+  // 2) 一键必杀：S 键按所选角色的出招表回放专属超必杀指令（按正向，面朝右）。
+  var KOF = (function(){
+    var on = false;                 // 只在 97拳皇 里启用
+    var hist = [];                  // 最近方向序列 [{c:数字码, t:毫秒}]
+    var lastCode = 5;               // 当前按住的方向数字码
+    var charId = '';
+    var busy = false, injCur = 5;
+    var face = 1;                   // 1 = 面朝右（正边），-1 = 面朝左（反边）：按你正在推的方向自动判断
+    var dirTmr = null, lastPick = -1, lastPickChar = '';
+
+    var CODEBITS = { 1:{d:1,l:1}, 2:{d:1}, 3:{d:1,r:1}, 4:{l:1}, 5:{}, 6:{r:1}, 7:{u:1,l:1}, 8:{u:1}, 9:{u:1,r:1} };
+    var DIRIDX = { u:4, d:5, l:6, r:7 };
+    var MIRROR = { 1:3, 2:2, 3:1, 4:6, 5:5, 6:4, 7:9, 8:8, 9:7 };
+    var DIAG = { 1:[2,4], 3:[2,6], 7:[8,4], 9:[8,6] };
+
+    // ---------- 简化出招规则：左边 = 补全后的标准指令（数字键盘码），右边 = 可接受的简化手势（逗号分隔多个等价写法） ----------
+    var RULE_DEF = [
+      ['4123641236', '426426'],          // ←↙↓↘→ ×2（岚之山 / 夏尔米狂欢 / 荒大地…）
+      ['6321463214', '624624'],          // →↘↓↙← ×2（地狱极乐落 / 终结阿根廷 / 玛丽台风…）
+      ['236236',     '2626'],            // ↓→↓→ 超必杀
+      ['214214',     '2424'],            // ↓←↓← 超必杀
+      ['2363214',    '2624'],            // ↓→ 接 ↓←（八稚女 / 龙虎乱舞 / 凤凰脚…）
+      ['2141236',    '2426'],            // ↓← 接 ↓→（大蛇薙 / 能量喷泉 / 八酒杯…）
+      ['641236',     '6426,646,642'],    // →←↙↓↘→（霸王翔吼拳）
+      ['463214',     '4624,464'],        // ←→↘↓↙←（雅典娜 闪光水晶波）
+      ['632146',     '6246'],            // 近身指令投（天地返 / 屑风 / 爆弹 / 大破坏投…）
+      ['63214',      '624'],             // →↘↓↙← 前半圆（琴月阴 / 飞燕疾风脚 / 百烈掌击…）
+      ['41236',      '426'],             // ←↙↓↘→ 后半圆（必杀忍蜂 / 真吾踢 / 台风勾拳…）
+      ['21416',      '246,2416'],        // ↓↙←↙→（金家藩 凤凰脚）
+      ['623',        '623,62,63,32'],    // →↓↘ 升龙（鬼烧 / 雷光拳 / 虎咆…）
+      ['421',        '421,42,41,12'],    // ←↓↙（独乐屠 / 龙颚碎…）
+      ['236',        '26,23,36,3'],      // ↓↘→ 波动（荒咬 / 虎煌拳 / 暗拂…）※单按 ↘ 也行
+      ['214',        '24,21,14,1']       // ↓↙← 反向波（鹤摘 / 龙炎舞 / 葵花…）※单按 ↙ 也行
+    ];
+    var ACCS = [];
+    RULE_DEF.forEach(function(r){
+      var out = r[0].split('').map(Number);
+      r[1].split(',').forEach(function(a){ ACCS.push({ a: a.split('').map(Number), out: out }); });
+    });
+    ACCS.sort(function(x, y){ return y.a.length - x.a.length; });
+
+    // ---------- 角色 → 两个专属超必杀（S 必杀 一键触发，每次随机出一个、不连出同一个；btn：A=0 C=1 B=8 D=9） ----------
+    var BTNMAP = { A:0, C:1, B:8, D:9 };
+    var ROSTER = [
+      ['kyo',      '草薙京',    '主人公队',     '236236',     'C', '2141236',    'C', '无式',            '大蛇薙'],
+      ['benimaru', '二阶堂红丸', '主人公队',     '236236',     'C', '6321463214', 'C', '雷光拳',          '大发电者(Elec-Trigger)'],
+      ['daimon',   '大门五郎',  '主人公队',     '6321463214', 'C', '4123641236', 'D', '地狱极乐落',      '岚之山'],
+      ['terry',    '特瑞',      '饿狼队',       '236236',     'D', '21416',      'C', '高轨喷泉',        '能量喷泉(Power Geyser)'],
+      ['andy',     '安迪',      '饿狼队',       '236236',     'C', '2141236',    'D', '飞翔流星拳',      '超裂破弹'],
+      ['joe',      '东丈',      '饿狼队',       '236236',     'C', '2363214',    'C', '死亡龙卷(Screw Upper)', '爆烈飓风猛虎踢'],
+      ['ryo',      '坂崎良',    '龙虎队',       '236236',     'C', '2363214',    'C', '天地霸煌拳',      '龙虎乱舞'],
+      ['robert',   '罗伯特',    '龙虎队',       '236236',     'D', '641236',     'C', '无影疾风重段脚',  '霸王翔吼拳'],
+      ['yuri',     '坂崎由莉',  '龙虎队',       '236236',     'C', '2363214',    'D', '飞燕烈孔',        '飞燕凤凰脚'],
+      ['leona',    '莉安娜',    '怒队',         '236236',     'C', '2141236',    'D', '重力风暴(Gravity Storm)', '旋转的火花(Rebel Spark)'],
+      ['ralf',     '拉尔夫',    '怒队',         '236236',     'C', '2141236',    'D', '宇宙幻影',        '乘马机炮拳'],
+      ['clark',    '克拉克',    '怒队',         '4123641236', 'D', '6321463214', 'C', '奔袭投掷(Running Three)', '终结阿根廷攻击'],
+      ['athena',   '麻宫雅典娜', '超能力队',    '6321463214', 'C', '6321463214', 'C', '闪光水晶波',      '水晶射杀'],
+      ['kensou',   '椎拳崇',    '超能力队',     '2363214',    'D', '2363214',    'B', '神龙天舞脚',      '神龙凄煌裂脚'],
+      ['chin',     '镇元斋',    '超能力队',     '236236',     'C', '2363214',    'C', '轰栏炎炮(喷火)',  '轰栏招来(火旋拳)'],
+      ['chizuru',  '神乐千鹤',  '女性格斗家队', '236236',     'D', '2141236',    'C', '三籁之布阵',      '零技之础'],
+      ['mai',      '不知火舞',  '女性格斗家队', '214214',     'C', '2141236',    'D', '凤凰之舞',        '超必杀忍蜂'],
+      ['king',     '琼',        '女性格斗家队', '2363214',    'D', '214214',     'D', '幻像之舞(Illusion Dance)', '沉默闪光(Silent Flash)'],
+      ['kim',      '金家藩',    '金队',         '21416',      'D', '21416',      'B', '凤凰脚',          '凤凰脚·B'],
+      ['chang',    '陈国汉',    '金队',         '236236',     'C', '2363214',    'C', '铁球大压杀',      '铁球大暴走'],
+      ['choi',     '蔡宝奇',    '金队',         '2363214',    'D', '6321463214', 'C', '凤凰脚',          '真超绝龙卷真空斩'],
+      ['yashiro',  '七枷社',    '新面孔队',     '236236',     'C', '2141236',    'C', '最终冲击(Final Impact)', '百万大锤蒸汽'],
+      ['shermie',  '夏尔米',    '新面孔队',     '4123641236', 'C', '6321463214', 'C', '夏尔米狂欢',      '夏尔米闪光'],
+      ['chris',    '克里斯',    '新面孔队',     '236236',     'C', '214214',     'D', '连续滑触',        '滑行者的踩踏(蝶舞)'],
+      ['yamazaki', '山崎龙二',  '特别队',       '236236',     'C', '6321463214', 'C', '断头台(Guillotine)', '钻击(Drill)'],
+      ['mary',     '布鲁·玛丽', '特别队',       '236236',     'D', '6321463214', 'D', '玛莉电闪光(M. Dynamite Swing)', '玛莉台风(M. Typhoon)'],
+      ['billy',    '比利',      '特别队',       '236236',     'C', '2363214',    'C', '大旋风',          '超火炎旋风棍'],
+      ['iori',     '八神庵',    '个人',         '2363214',    'C', '2141236',    'A', '禁千二百十一式·八稚女', '禁千二百十一式·八酒杯'],
+      ['shingo',   '矢吹真吾',  '个人',         '236236',     'C', '2141236',    'C', '外式·駈凤麟(喷火)', '燃烧真吾·BURNING SHINGO'],
+      ['o_iori',   '暴走八神',  '隐藏',         '2363214',    'C', '2141236',    'A', '八稚女',          '八酒杯'],
+      ['o_leona',  '暴走莉安娜', '隐藏',         '236236',     'C', '2141236',    'D', '重力风暴(Gravity Storm)', '旋转的火花(Rebel Spark)'],
+      ['o_yashiro', '觉醒七枷社', '隐藏',       '236236',     'C', '6321463214', 'C', '咆哮大地(可蓄)',  '暗黑地狱极乐落'],
+      ['o_shermie', '觉醒夏尔米', '隐藏',       '236236',     'C', '2141236',    'D', '暗黑雷光拳',      '宿命·幻影·震死'],
+      ['o_chris',  '觉醒克里斯', '隐藏',        '236236',     'C', '2141236',    'C', '拂大地之禁果',    '暗黑大蛇薙'],
+      ['orochi',   '大蛇',      'BOSS',         '214',        'C', '623',        'C', '阳光普照',        '掏魂'],
+      ['kyo94',    '草薙京94',  '隐藏',         '2141236',    'C', '2141236',    'D', '大蛇薙',          '大蛇薙·D']
+    ];
+    var CHARS = {};
+    ROSTER.forEach(function(r){
+      CHARS[r[0]] = { name:r[1], team:r[2],
+        sups: [ { out: r[3].split('').map(Number), btn: BTNMAP[r[4]], nm: r[7] },
+                { out: r[5].split('').map(Number), btn: BTNMAP[r[6]], nm: r[8] } ] };
+    });
+    CHARS.shingo.sups[0].twice = true;   // 真吾·駈凤麟：出招后再按一下 A/C 才是大喷火
+    CHARS.athena.sups[1].then = { out: [2,1,4], btn: BTNMAP['C'] };   // 雅典娜·水晶射杀：闪光水晶波 之后追加 ↓↙←+C
+    // ---------- 自动识别当前出战人物：读模拟器内部存档（RASTATE）里的 68K RAM，P1 角色 ID 在 RAM 偏移 0x816F ----------
+    var KOF_ID2CHAR = ['kyo','benimaru','daimon','terry','andy','joe','ryo','robert','yuri','leona','ralf','clark','athena','kensou','chin','chizuru',
+      'mai','king','kim','chang','choi','yashiro','shermie','chris','yamazaki','mary','billy','iori','o_iori','o_leona','orochi','shingo',
+      'o_yashiro','o_shermie','o_chris','kyo94'];
+    var STATE_HDR = 16, STATE_RAM = 0x3063D, RAM_CHAR1 = 0x816F;
+    function readGameChar(){
+      try {
+        var m = window.EJS_emulator && window.EJS_emulator.Module;
+        if (!m || !m._cmd_save_state || !m._save_state_info) return '';
+        m._cmd_save_state();
+        var info = m.UTF8ToString(m._save_state_info()).split('|');
+        var len = +info[0], ptr = +info[1];
+        if (!(len > 0) || !(ptr > 0)) return '';
+        var pos = ptr + STATE_HDR + STATE_RAM + RAM_CHAR1;
+        if (pos >= m.HEAPU8.length) return '';
+        var id = m.HEAPU8[pos];
+        return KOF_ID2CHAR[id] || '';
+      } catch(e){ return ''; }
+    }
+    var pollTmr = null;
+    function syncChar(){
+      var k = readGameChar();
+      if (k && CHARS[k] && k !== charId){
+        charId = k;
+        lastPick = -1;
+        saveKV();
+        paintChips();
+      }
+    }
+
+    try {
+      var sv = JSON.parse(localStorage.getItem('kof97_assist') || '{}') || {};
+      if (sv.char && CHARS[sv.char]) charId = sv.char;
+    } catch(e){}
+    function saveKV(){
+      try { localStorage.setItem('kof97_assist', JSON.stringify({ char: charId })); } catch(e){}
+    }
+
+    function mirrorSeq(seq){ return seq.map(function(c){ return MIRROR[c]; }); }
+    function curHoriz(code){ return (code === 3 || code === 6 || code === 9) ? 1 : (code === 1 || code === 4 || code === 7) ? -1 : 0; }
+    function endsWith(arr, suf){
+      if (suf.length > arr.length) return false;
+      for (var i = 0; i < suf.length; i++) if (arr[arr.length - suf.length + i] !== suf[i]) return false;
+      return true;
+    }
+    // 序列归一：折叠连续重复；把夹在两个正向之间的斜向（如 ↓↘→ 的 ↘）抹掉 → ↓→
+    function normSeq(a){
+      var s = [], i;
+      for (i = 0; i < a.length; i++) if (s[s.length - 1] !== a[i]) s.push(a[i]);
+      var changed = true;
+      while (changed && s.length >= 3){
+        changed = false;
+        for (i = 1; i < s.length - 1; i++){
+          var d = DIAG[s[i]];
+          if (!d) continue;
+          var p = s[i - 1], n = s[i + 1];
+          if ((p === d[0] && n === d[1]) || (p === d[1] && n === d[0])){ s.splice(i, 1); changed = true; break; }
+        }
+      }
+      return s;
+    }
+    function tailSince(now, W){
+      var out = [];
+      for (var i = hist.length - 1; i >= 0; i--){
+        if (now - hist[i].t <= W) out.unshift(hist[i].c); else break;
+      }
+      return out;
+    }
+    function matchGesture(now){
+      // ↓↓ 双击（醉管卷翁 / 霸气脚 / 顶门之一针…）：要保留两次 ↓ 的间隔，不能走归一化折叠
+      var t22 = tailSince(now, 800);
+      if (t22.length >= 2 && t22[t22.length - 1] === 2 && t22[t22.length - 2] === 2) return { out: [2, 5, 2] };
+      for (var i = 0; i < ACCS.length; i++){
+        var it = ACCS[i];
+        var W = 500 + 190 * it.a.length;
+        var t = tailSince(now, W);
+        if (t.length < it.a.length) continue;
+        var s = normSeq(t);
+        if (s.length >= it.a.length && endsWith(s, it.a)) return it;
+      }
+      return null;
+    }
+    // ---------- 指令注入（走底层 simSend，把方向键锁住不打架） ----------
+    function injDir(code){
+      var a = CODEBITS[injCur] || {}, b = CODEBITS[code] || {};
+      ['u','d','l','r'].forEach(function(k){ if (!!a[k] !== !!b[k]) simSend([DIRIDX[k]], !!b[k]); });
+      injCur = code;
+    }
+    function rafN(n, fn){
+      if (!window.requestAnimationFrame) return setTimeout(fn, n * 17);
+      if (n <= 0) return fn();
+      requestAnimationFrame(function(){ rafN(n - 1, fn); });
+    }
+    function runMotion(seq, btn, twice, then){
+      if (busy) return false;
+      busy = true;
+      if (window.__dpadCtl) window.__dpadCtl.mute(true);
+      simSend([4,5,6,7], false);
+      injCur = 5;
+      var i = 0;
+      function finish(){
+        injDir(5);
+        busy = false;
+        if (window.__dpadCtl) window.__dpadCtl.mute(false);
+        if (then){
+          // 追加指令（如 雅典娜 闪光水晶波 → 水晶射杀 ↓↙←+C）
+          setTimeout(function(){ runMotion(then.out, then.btn, false, null); }, 130);
+        }
+      }
+      // 跟着屏幕刷新走：每个方向至少撑满 2 帧（约 33ms@60Hz），内核每帧轮询输入时一定采得到
+      function next(){
+        if (i < seq.length){
+          injDir(seq[i++]);
+          rafN(2, next);
+        } else {
+          simSend([btn], true);
+          rafN(3, function(){
+            simSend([btn], false);
+            if (twice){
+              rafN(4, function(){
+                simSend([btn], true);
+                rafN(3, function(){ simSend([btn], false); finish(); });
+              });
+            } else finish();
+          });
+        }
+      }
+      next();
+      return true;
+    }
+
+    // ---------- 界面 ----------
+    var toastT = null;
+    function toast(msg){
+      var el = document.getElementById('ktoast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(function(){ el.classList.remove('show'); }, 1600);
+    }
+    function paintChips(){
+      var cb = document.getElementById('kofCharBtn');
+      if (cb){
+        var c = CHARS[charId];
+        cb.textContent = c ? ('👤 ' + c.name) : '👤 选角色 ▾';
+        if (c) cb.classList.remove('warn'); else cb.classList.add('warn');
+      }
+    }
+    function buildPicker(){
+      var grid = document.getElementById('kpGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      ROSTER.forEach(function(r){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'kp-item' + (r[0] === charId ? ' on' : '');
+        b.innerHTML = r[1] + '<small>' + r[2] + '</small>';
+        b.addEventListener('click', function(){
+          charId = r[0];
+          saveKV();
+          paintChips();
+          var kids = grid.querySelectorAll('.kp-item');
+          for (var i = 0; i < kids.length; i++) kids[i].classList.toggle('on', kids[i] === b);
+          var pk = document.getElementById('kofPick');
+          if (pk) pk.classList.add('hidden');
+        });
+        grid.appendChild(b);
+      });
+    }
+
+    // ---------- 对外的钩子 ----------
+    // 方向键每变一次 → 记进手势序列
+    var neutralSince = false;
+    window.__kofDir = function(code){
+      lastCode = code;
+      if (!on) return;
+      // 朝向：朝某一边持续推 150ms 就认为人物转向了那一边（反边也能放必杀）
+      clearTimeout(dirTmr);
+      var hh = curHoriz(code);
+      if (hh){
+        dirTmr = setTimeout(function(){ face = hh; }, 150);
+      }
+      var now = Date.now();
+      if (code === 5){
+        neutralSince = true;
+      } else {
+        var n = hist.length;
+        if (!(n && hist[n - 1].c === code && !neutralSince && now - hist[n - 1].t < 60)) hist.push({ c: code, t: now });
+        neutralSince = false;
+      }
+      while (hist.length && now - hist[0].t > 2200) hist.shift();
+    };
+    // 攻击键按下前（bindHold 里调）：手势对得上 → 咽下这一下，注入完整指令
+    window.__kofTryAssist = function(idx){
+      if (!on) return false;
+      if (idx !== 0 && idx !== 1 && idx !== 8 && idx !== 9) return false;
+      if (busy) return true;                       // 注入中：多余按键直接吞掉，别搅局
+      var now = Date.now();
+      var hh = curHoriz(lastCode);                 // 普通攻击时按住的方向就是朝向
+      if (hh) face = hh;
+      var m = matchGesture(now);
+      if (m){
+        hist.length = 0;                           // 一次手势只放一次招
+        var seq = m.out.slice();
+        runMotion(seq, idx);
+        return true;
+      }
+      return false;
+    };
+    // S 必杀
+    window.__kofSuper = function(){
+      if (!on) return;
+      if (busy) return;
+      syncChar();                                  // 先同步：人物死了换人后，立刻换成新上场人物的必杀
+      var c = CHARS[charId];
+      if (!c){
+        toast('识别不到人物，先点右上角「👤 选角色」选一下');
+        var cb = document.getElementById('kofCharBtn');
+        if (cb) cb.classList.add('warn');
+        return;
+      }
+      var hh = curHoriz(lastCode);
+      if (hh) face = hh;
+      hist.length = 0;
+      // 两个超必杀随机一个（同一个角色不连出同一个，保证换着来）
+      var pick = Math.random() < 0.5 ? 0 : 1;
+      if (lastPickChar === charId && pick === lastPick) pick = 1 - pick;
+      lastPick = pick; lastPickChar = charId;
+      var sp = c.sups[pick];
+      var rev = face === -1;
+      var seq = rev ? mirrorSeq(sp.out) : sp.out.slice();
+      var then = sp.then ? { out: rev ? mirrorSeq(sp.then.out) : sp.then.out.slice(), btn: sp.then.btn } : null;
+      runMotion(seq, sp.btn, !!sp.twice, then);
+    };
+    window.__kofEnter = function(isKof){
+      on = !!isKof;
+      hist.length = 0;
+      lastCode = 5;
+      face = 1; lastPick = -1; lastPickChar = '';
+      if (pollTmr){ clearInterval(pollTmr); pollTmr = null; }
+      if (on){
+        paintChips();
+        setTimeout(syncChar, 1500);
+        pollTmr = setInterval(syncChar, 1500);      // 每 1.5 秒对一次：死人或换人后自动跟上
+      }
+    };
+
+    // ---------- 一次性挂 UI 事件 ----------
+    (function initUI(){
+      var cb = document.getElementById('kofCharBtn');
+      var pk = document.getElementById('kofPick');
+      var px = document.getElementById('kpX');
+      if (cb) cb.addEventListener('click', function(){ buildPicker(); if (pk) pk.classList.remove('hidden'); });
+      if (px) px.addEventListener('click', function(){ if (pk) pk.classList.add('hidden'); });
+      if (pk) pk.addEventListener('click', function(e){ if (e.target === pk) pk.classList.add('hidden'); });
+      paintChips();
+    })();
+
+    return { enter: window.__kofEnter };
+  })();
+
+  // ================= 三国战纪 · 一键必杀（放耗能量的超必杀，不扣血） =================
+  var KOV = (function(){
+    var on = false, busy = false, injCur = 5;
+    var DIRIDX = { u:4, d:5, l:6, r:7 };
+    var CODEBITS = { 1:{d:1,l:1}, 2:{d:1}, 3:{d:1,r:1}, 4:{l:1}, 6:{r:1}, 7:{u:1,l:1}, 8:{u:1}, 9:{u:1,r:1} };
+    function injDir(code){
+      var a = CODEBITS[injCur] || {}, b = CODEBITS[code] || {};
+      ['u','d','l','r'].forEach(function(k){ if (!!a[k] !== !!b[k]) simSend([DIRIDX[k]], !!b[k]); });
+      injCur = code;
+    }
+    function rafN(n, fn){
+      if (!window.requestAnimationFrame) return setTimeout(fn, n * 17);
+      if (n <= 0) return fn();
+      requestAnimationFrame(function(){ rafN(n - 1, fn); });
+    }
+    // 各角色耗能量的「超必杀」指令（方向数字码序列，最后自动接 A 键）
+    // 2=↓ 8=↑：↓↑A=关羽/张飞/马超/诸葛亮/张辽/貂蝉；↑↓A=赵云/黄忠/陆逊/许褚
+    // （一统中原里陆逊的 ↓↑A 是疾风电剑、许褚的 ↓↑A 是泰山压顶，都是不耗气的普通必杀，所以他们俩的超必杀是 ↑↓A）
+    var SUPER = {
+      guanyu:   [2, 8],   // 狂龙出海
+      zhangfei: [2, 8],   // 夜叉探海
+      zhaoyun:  [8, 2],   // 哪吒滚轮
+      machao:   [2, 8],   // 野火燎原
+      huangzhong:[8, 2],  // 百步穿杨
+      zhugeliang:[2, 8],  // 雷霆万钧
+      zhangliao:[2, 8],   // 翻雷滚天
+      diaochan: [2, 8],   // 飞燕回廊
+      luxun:    [8, 2],   // 超必杀（↑↓A）
+      xuchu:    [8, 2]    // 超必杀（↑↓A）
+    };
+    // ---------- 自动识别当前出战武将：读模拟器内部存档里的 68K RAM ----------
+    // gRoleMem[0] 在 0x8114f4（一统中原的 P1 角色结构），+0x48 存的是 RoroRom 指针（如 0x0237005c），每名武将（正/影）唯一。
+    // 读法与金手指同源：HEAPU8[ptr + 0x1B053 + (addr - 0x800000)]，addr=0x81153c → 偏移 0x2C58F。
+    // 这张表是 20 个选人位逐个实测出来的（关羽/赵云/马超/诸葛亮/张辽/貂蝉/陆逊/许褚/张飞/黄忠 及各自影形态）。
+    var KOV_CHAR_PTR = {
+      '37005c':'guanyu',    '3700b4':'guanyu',     // 关羽 正 / 影
+      '390016':'zhaoyun',   '390072':'zhaoyun',    // 赵云 正 / 影
+      '38006a':'machao',    '3800bc':'machao',     // 马超 正 / 影
+      '390076':'zhugeliang','390088':'zhugeliang', // 诸葛亮 正 / 影
+      '36005e':'zhangliao', '360068':'zhangliao',  // 张辽 正 / 影
+      '390022':'diaochan',  '3a003e':'diaochan',   // 貂蝉 正 / 影
+      '3b0070':'luxun',     '3b0084':'luxun',      // 陆逊 正 / 影
+      '370022':'xuchu',     '37002c':'xuchu',      // 许褚 正 / 影
+      '3b0046':'zhangfei',  '3b003a':'zhangfei',   // 张飞 正 / 影
+      '380026':'huangzhong','3800ea':'huangzhong'  // 黄忠 正 / 影
+    };
+    var KOV_RAM_OFF = 0x1B053 + 0x1153C;   // 0x81153c 在 save_state blob 里的偏移
+    function readKovChar(){
+      try {
+        var m = window.EJS_emulator && window.EJS_emulator.Module;
+        if (!m || !m._cmd_save_state || !m._save_state_info) return '';
+        m._cmd_save_state();
+        var info = m.UTF8ToString(m._save_state_info()).split('|');
+        var ptr = +info[1];
+        if (!(ptr > 0)) return '';
+        var pos = ptr + KOV_RAM_OFF, H = m.HEAPU8;
+        if (pos + 4 > H.length) return '';
+        var key = ((H[pos+1] << 16) | (H[pos+2] << 8) | H[pos+3]).toString(16);
+        while (key.length < 6) key = '0' + key;
+        return KOV_CHAR_PTR[key] || '';
+      } catch(e){ return ''; }
+    }
+    var kovPoll = null;
+    function syncKovChar(){
+      if (!on) return;
+      var k = readKovChar();
+      if (k && k !== curChar){
+        curChar = k;
+        try { localStorage.setItem('kov_char', curChar); } catch(e){}
+        paintKov();
+        var inf = KINFO[k];
+        if (inf) kovToast('自动识别：' + inf[0] + ' · 必杀 = ' + inf[1]);
+      }
+    }
+    var curChar = '';
+    function run(seq){
+      if (busy) return;
+      busy = true;
+      if (window.__dpadCtl) window.__dpadCtl.mute(true);
+      simSend([4,5,6,7], false);
+      injCur = 5;
+      var i = 0;
+      function next(){
+        if (i < seq.length){ injDir(seq[i++]); rafN(4, next); }
+        else {
+          simSend([0], true);
+          rafN(4, function(){
+            simSend([0], false);
+            rafN(3, function(){
+              injDir(5);
+              busy = false;
+              if (window.__dpadCtl) window.__dpadCtl.mute(false);
+            });
+          });
+        }
+      }
+      next();
+    }
+    var CNAME = { zhangfei:'张飞', guanyu:'关羽', zhaoyun:'赵云', machao:'马超', huangzhong:'黄忠', zhugeliang:'诸葛亮', zhangliao:'张辽', diaochan:'貂蝉', luxun:'陆逊', xuchu:'许褚' };
+    var CORDER = ['zhangfei','guanyu','zhaoyun','machao','huangzhong','zhugeliang','zhangliao','diaochan','luxun','xuchu'];
+    window.__kovSetChar = function(id){
+      curChar = String(id || '').toLowerCase();
+      try { if (curChar) localStorage.setItem('kov_char', curChar); } catch(e){}
+    };
+    var KROSTER = [
+      ['zhangfei','张飞','夜叉探海 ↓↑A'],
+      ['guanyu','关羽','狂龙出海 ↓↑A'],
+      ['zhaoyun','赵云','哪吒滚轮 ↑↓A'],
+      ['machao','马超','野火燎原 ↓↑A'],
+      ['huangzhong','黄忠','百步穿杨 ↑↓A'],
+      ['zhugeliang','诸葛亮','雷霆万钧 ↓↑A'],
+      ['zhangliao','张辽','翻雷滚天 ↓↑A'],
+      ['diaochan','貂蝉','飞燕回廊 ↓↑A'],
+      ['luxun','陆逊','超必杀 ↑↓A'],
+      ['xuchu','许褚','超必杀 ↑↓A']
+    ];
+    var KINFO = {};
+    KROSTER.forEach(function(r){ KINFO[r[0]] = [r[1], r[2]]; });
+    var kovToastT = null;
+    function kovToast(msg){
+      var el = document.getElementById('ktoast');
+      if (!el) return;
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(kovToastT);
+      kovToastT = setTimeout(function(){ el.classList.remove('show'); }, 1600);
+    }
+    function paintKov(){
+      var b = document.getElementById('kovCharBtn');
+      if (!b) return;
+      b.textContent = (curChar && CNAME[curChar]) ? ('👤 ' + CNAME[curChar]) : '👤 选角色 ▾';
+    }
+    function buildKovPicker(){
+      var g = document.getElementById('kovGrid');
+      if (!g) return;
+      g.innerHTML = '';
+      KROSTER.forEach(function(r){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'kp-item' + (r[0] === curChar ? ' on' : '');
+        b.innerHTML = r[1] + '<small>' + r[2] + '</small>';
+        b.addEventListener('click', function(){
+          curChar = r[0];
+          try { localStorage.setItem('kov_char', curChar); } catch(e){}
+          var kids = g.querySelectorAll('.kp-item');
+          for (var i = 0; i < kids.length; i++) kids[i].classList.toggle('on', kids[i] === b);
+          paintKov();
+          kovToast('已选「' + r[1] + '」 必杀键 = ' + r[2]);
+        });
+        g.appendChild(b);
+      });
+    }
+    (function(){
+      var b = document.getElementById('kovCharBtn'), pk = document.getElementById('kovPick'), x = document.getElementById('kovPickX');
+      if (!b) return;
+      b.addEventListener('click', function(){ buildKovPicker(); if (pk) pk.classList.remove('hidden'); });
+      if (x) x.addEventListener('click', function(){ if (pk) pk.classList.add('hidden'); });
+      if (pk) pk.addEventListener('click', function(e){ if (e.target === pk) pk.classList.add('hidden'); });
+      paintKov();
+    })();
+    window.__kovSuper = function(){
+      if (!on || busy) return;
+      var seq = SUPER[curChar] || [2, 8];
+      run(seq.slice());
+    };
+    // 能量三豆常满兜底：HUD 气珠数在 68K RAM 0x812D32（每次超必杀/爆气 -1，游戏只在消耗那一刻重画气珠）。
+    // 这里 15ms 盯一次，一掉就补回 3；配合金手指 0x81162F=3（气永远用不完、随时可放）。
+    var kovEnergyTimer = null;
+    var KOV_LIVE_LB = 225127843 - 0x81153c;   // HEAPU8 里实时 68K RAM 基址偏移（实测：0x81153c 在 225127843）
+    // 气珠数量锁死 = 3：不管游戏把它改成多少（消耗 -1、打怪回气 +1 …），一发现不是 3 就立刻写回 3
+    function kovFixEnergy(){
+      try {
+        var m = window.EJS_emulator && window.EJS_emulator.Module;
+        if (!m || !m.HEAPU8) return;
+        var H = m.HEAPU8, i = KOV_LIVE_LB + 0x812D32;
+        if (i <= 0 || i >= H.length) return;
+        if (H[i] !== 3) H[i] = 3;
+      } catch(e){}
+    }
+    function stopKovEnergyWatch(){
+      if (kovEnergyTimer){ clearInterval(kovEnergyTimer); kovEnergyTimer = null; }
+    }
+    function startKovEnergyWatch(){
+      stopKovEnergyWatch();
+      kovEnergyTimer = setInterval(kovFixEnergy, 10);
+    }
+    window.__kovEnter = function(isKov){
+      on = !!isKov;
+      if (kovPoll){ clearInterval(kovPoll); kovPoll = null; }
+      stopKovEnergyWatch();
+      if (on){
+        startKovEnergyWatch();
+        if (!window.__kovHintShown){
+          window.__kovHintShown = true;
+          setTimeout(function(){ kovToast('进入战场后自动识别你的武将 · 按「必杀」放他的超必杀（无限气已开启）'); }, 1500);
+        }
+        setTimeout(syncKovChar, 1200);
+        kovPoll = setInterval(syncKovChar, 1200);   // 每 1.2 秒对一次：进战场/换人后自动跟上
+      }
+      paintKov();
+    };
+    window.__kovReadChar = readKovChar;   // 调试用：手动读一次当前指针
+    return { enter: window.__kovEnter };
+  })();
+
+  // ================= 西游记释厄传（一代）：一键连招 =================
+  // 「连招」键 = 自动连打 A（普攻连段）：按游戏里的连击节奏一帧不差地连续出 A
+  var ORLEGEND = (function(){
+    var busy = false;
+    function pulse(hold, gap, next){
+      simSend([0], true);
+      setTimeout(function(){
+        simSend([0], false);
+        setTimeout(next, gap);
+      }, hold);
+    }
+    // ===== 西游释厄传 一代原版：自动集气（气条常满）+ 一键乾坤波动功 =====
+    // 气值字节：0x81BF4E（0~100，实测与气条长度线性对应），读数走 savestate 拷贝。
+    var OR_GAS_ADDR = 0x81BF4E;
+    var orOrig = null, orInjectDepth = 0, orCharging = false, orHeld = {};
+    var orLastUser = 0, orComboBusy = false, orWatchTimer = null;
+    function orSleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+    function orRaw(idx, on){
+      if (!orOrig) return;
+      orInjectDepth++;
+      try { orOrig(0, idx, on); } catch(e){} finally { orInjectDepth--; }
+    }
+    function orHookInput(){
+      var g = window.EJS_emulator && window.EJS_emulator.gameManager;
+      if (!g || g.__orWrapped) return;
+      orOrig = g.simulateInput.bind(g);
+      g.simulateInput = function(p, idx, on){
+        if (!orInjectDepth){
+          orLastUser = Date.now();
+          if (on) orHeld[idx] = 1; else delete orHeld[idx];
+          if (orCharging) orStopCharge();     // 玩家一按，立刻放开集气
+        }
+        return orOrig(p, idx, on);
+      };
+      g.__orWrapped = true;
+    }
+    function orGas(){
+      try {
+        var m = window.EJS_emulator && window.EJS_emulator.Module;
+        if (!m || !m._cmd_save_state || !m._save_state_info) return -1;
+        m._cmd_save_state();
+        var info = m.UTF8ToString(m._save_state_info()).split('|');
+        var ptr = +info[1];
+        if (!(ptr > 0)) return -1;
+        return m.HEAPU8[ptr + 0x1b053 + (OR_GAS_ADDR - 0x800000)];
+      } catch(e){ return -1; }
+    }
+    function orStartCharge(){
+      if (orCharging) return;
+      orCharging = true;
+      orRaw(0, 1); orRaw(1, 1); orRaw(8, 1);     // A + C + B 同时长按 = 集气
+    }
+    function orStopCharge(){
+      if (!orCharging) return;
+      orCharging = false;
+      orRaw(0, 0); orRaw(1, 0); orRaw(8, 0);
+    }
+    // 定时器只做一件事：等游戏实例就绪后挂上输入钩子。绝不自动按键，避免干扰选人/过场。
+    function orTick(){
+      if (!window.EJS_emulator || !window.EJS_emulator.started) return;
+      orHookInput();
+    }
+    var OR_MOTION_R = [[6],[6,5],[5],[5,7],[7],[6],[7]];   // 面朝右：←↙↓↘→←→
+    var OR_MOTION_L = [[7],[7,5],[5],[5,6],[6],[7],[6]];   // 面朝左：→↘↓↙←→←
+    // 连续搓招：方向之间不回中（neo-geo 的招式判定遇到中性帧会重置）
+    async function orMotion(seq){
+      var cur = {};
+      for (var i = 0; i < seq.length; i++){
+        var k = seq[i];
+        k.forEach(function(x){ orRaw(x, 1); });                 // 先按下新方向
+        for (var o in cur){ if (cur[o] && k.indexOf(+o) < 0){ orRaw(+o, 0); delete cur[o]; } }
+        k.forEach(function(x){ cur[x] = 1; });
+        await orSleep(56);
+      }
+      orRaw(0, 1);
+      await orSleep(110);
+      orRaw(0, 0);
+      [4,5,6,7].forEach(function(x){ orRaw(x, 0); });
+    }
+    // 点一下方向键，把角色朝向固定到该方向
+    async function faceThen(dir){
+      orRaw(dir, 1);
+      await orSleep(110);
+      orRaw(dir, 0);
+    }
+    async function combo(){
+      if (busy) return false;
+      busy = true;
+      orComboBusy = true;
+      orStopCharge();
+      if (window.__dpadCtl) window.__dpadCtl.mute(true);
+      try {
+        var gv0 = orGas();
+        if (gv0 >= 0 && gv0 < 96){
+          try { toast('气不足：按住「集气」补满'); } catch(e){}
+          orComboBusy = false;
+          busy = false;
+          if (window.__dpadCtl) window.__dpadCtl.mute(false);
+          return false;
+        }
+        orStopCharge();
+        [0,1,8,4,5,6,7].forEach(function(i){ orRaw(i, 0); });   // 先放干净所有键，避免卡在集气态
+        await orSleep(260);
+        try { toast('乾坤波动功'); } catch(e){}
+        // 方向判定：先点一下方向键把朝向定死，再搓该朝向对应的指令
+        await orSleep(120);
+        await faceThen(7);                      // 点右 → 角色必定朝右
+        await orSleep(150);
+        await orMotion(OR_MOTION_R);            // 朝右版：←↙↓↘→←→+A
+        await orSleep(420);
+        await faceThen(6);                      // 点左 → 角色必定朝左
+        await orSleep(150);
+        await orMotion(OR_MOTION_L);            // 朝左版：→↘↓↙←→←+A
+      } catch(e){
+      } finally {
+        orStopCharge();
+        busy = false;
+        setTimeout(function(){ orComboBusy = false; }, 300);
+        if (window.__dpadCtl) window.__dpadCtl.mute(false);
+      }
+      return true;
+    }
+    window.__orCombo = combo;
+    window.__orDbg = {
+      gas: orGas,
+      charge: orStartCharge,
+      release: orStopCharge,
+      tick: orTick,
+      seq: function(steps){
+        var t = 0;
+        steps.forEach(function(st){
+          setTimeout(function(){ (st.k||[]).forEach(function(i){ orRaw(i,1); }); }, t);
+          t += (st.ms || 40);
+          setTimeout(function(){ (st.k||[]).forEach(function(i){ orRaw(i,0); }); }, t);
+          t += (st.gap || 20);
+        });
+        return t;
+      }
+    };
+    window.__orEnter = function(isOr){
+      if (orWatchTimer){ clearInterval(orWatchTimer); orWatchTimer = null; }
+      if (!isOr) return;
+      orHookInput();
+      orLastUser = Date.now();
+      orWatchTimer = setInterval(orTick, 600);
+    };
+    return { combo: combo };
+  })();
+
+  // 全站（大厅 + 游戏 + 详情页）：长按一律不弹复制/保存图片/截屏类系统菜单
+  function __isTextEntry(t){ return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); }
+  document.addEventListener('selectstart', function(e){
+    if (__isTextEntry(e.target)) return;
+    e.preventDefault();
+  }, true);
+  document.addEventListener('selectionchange', function(){
+    var sel = window.getSelection && window.getSelection();
+    if (sel && sel.rangeCount && String(sel).length && !__isTextEntry(document.activeElement)) sel.removeAllRanges();
+  });
+  document.addEventListener('contextmenu', function(e){
+    if (__isTextEntry(e.target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+  document.addEventListener('dragstart', function(e){ e.preventDefault(); }, true);
+  // iOS/安卓 WebView：长按触摸不触发系统 callout
+  document.addEventListener('touchstart', function(e){
+    if (e.touches && e.touches.length > 1 && document.body.classList.contains('playing') && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, true);
+
+  window.addEventListener('blur', function(){
+    simSend([0,1,2,3,4,5,6,7,8,9], false);
+    if (window.__stickReset) window.__stickReset();
+    document.querySelectorAll('.down').forEach(function(el){ el.classList.remove('down'); });
+  });
+
+  // ================= 舞台 / 大小自适应 =================
+  function fit(){
+    if (stage.classList.contains('hidden')) return;
+    var mid = $('stageMid'), wrap = $('gameWrap');
+    var availW = Math.max(200, mid.clientWidth - 8);
+    var availH = Math.max(140, mid.clientHeight - 8);
+    var gw = Math.min(availW, availH * 4 / 3);
+    var gh = gw * 3 / 4;
+    wrap.style.width = Math.round(gw) + 'px';
+    wrap.style.height = Math.round(gh) + 'px';
+    alignStick();
+  }
+  // 方向键贴着游戏画面左边（略微压住一点画面），随屏幕变化自动重排
+  function alignStick(){
+    var sw = document.querySelector('.stick-wrap'), wrap = $('gameWrap');
+    if (!sw || !wrap) return;
+    if (!document.body.classList.contains('touch')) return;
+    if (stage.classList.contains('hidden')) return;
+    if (isRotLand()){ sw.style.left = ''; return; }
+    var gw = wrap.getBoundingClientRect();
+    var pw = sw.offsetWidth;
+    if (!gw.width || !pw) return;
+    var left = Math.round(gw.left - pw + pw * 0.26);
+    if (left < 4) left = 4;
+    sw.style.left = left + 'px';
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 250); setTimeout(fit, 700); });
+  if (window.ResizeObserver){ try { new ResizeObserver(fit).observe($('stageMid')); } catch(e){} }
+
+  $('backBtn').addEventListener('click', function(){
+    location.reload();
+  });
+  $('retryBtn').addEventListener('click', function(){ location.reload(); });
+  var rotGo = $('rotGo');
+  if (rotGo) rotGo.addEventListener('click', goRotLand);
+
+  // ================= 下载 ROM → 启动模拟器 =================
+  // url 可以是单个地址，也可以是「分片数组」（>25MiB 的 ROM 在 CF Pages 上要拆片，见 assets/roms/*.partN）
+  function fetchAsFile(url, name, onProgress){
+    var urls = Array.isArray(url) ? url.slice() : [url];
+    var chunks = [], got = 0, total = 0, last = 0;
+    function finish(){
+      if (onProgress) onProgress(got, total || got);
+      return new File([new Blob(chunks, { type:'application/zip' })], name, { type:'application/zip' });
+    }
+    function next(){
+      if (!urls.length) return Promise.resolve(finish());
+      var u = urls.shift();
+      return fetch(u).then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        total += parseInt(res.headers.get('content-length') || '0', 10) || 0;
+        if (!res.body || !res.body.getReader){
+          return res.blob().then(function(b){
+            chunks.push(b); got += b.size || 0;
+            if (onProgress) onProgress(got, total || got);
+            return next();
+          });
+        }
+        var reader = res.body.getReader();
+        function pump(){
+          return reader.read().then(function(r){
+            if (r.done){
+              if (onProgress) onProgress(got, total || got);
+              return next();
+            }
+            chunks.push(r.value);
+            got += r.value.byteLength || 0;
+            var now = Date.now();
+            if (onProgress && now - last > 120){ last = now; onProgress(got, total || got); }
+            return pump();
+          });
+        }
+        return pump();
+      });
+    }
+    return next();
+  }
+
+  function setLoader(title, name, fillPct, sub){
+    $('ldTitle').textContent = title;
+    $('ldName').textContent = name;
+    $('ldFill').style.width = fillPct + '%';
+    $('ldSub').textContent = sub;
+  }
+
+  function play(g){
+    cur = g;
+    detail.classList.add('hidden');
+    document.body.classList.remove('lock');
+    lobby.classList.add('hidden');
+    stage.classList.remove('hidden');
+    document.body.classList.add('playing');
+    if (document.body.classList) document.body.classList.toggle('kof97', g.id === 'kof97');
+    if (document.body.classList) document.body.classList.toggle('kovg', g.id === 'kov');
+    if (window.__kofEnter) window.__kofEnter(g.id === 'kof97');
+    if (window.__kovEnter) window.__kovEnter(g.id === 'kov');
+    if (window.__orEnter) window.__orEnter(g.id === 'orlegend');
+    window.scrollTo(0, 0);
+    $('stName').textContent = g.name;
+    $('stMeta').textContent = '正在下载 ROM…';
+    $('ldErr').textContent = '';
+    $('retryBtn').classList.add('hidden');
+    $('loader').classList.remove('hidden');
+    buildPad(g);
+    fit();
+    setTimeout(fit, 60); setTimeout(fit, 300);
+
+    function progressOf(got, total){
+      var t = total || g.bytes;
+      var p = Math.min(100, Math.round(got / t * 100));
+      $('ldFill').style.width = p + '%';
+      $('ldSub').textContent = fmtMB(got) + ' / ' + fmtMB(t) + ' · ' + p + '%';
+      $('stMeta').textContent = '正在下载 ROM ' + p + '%';
+    }
+    setLoader('正在装载', g.romName, 0, '0.0 MB / ' + fmtMB(g.bytes));
+
+    fetchAsFile(g.rom, g.romName, progressOf).then(function(romFile){
+      if (!g.bios) return { rom: romFile, bios: null };
+      var bcfg = (g.bios === 'pgm') ? BIOS_PGM : BIOS;
+      $('ldTitle').textContent = '正在装载 BIOS';
+      $('ldName').textContent = bcfg.name;
+      $('ldFill').style.width = '0%';
+      $('ldSub').textContent = '0.0 MB / ' + fmtMB(bcfg.bytes);
+      return fetchAsFile(bcfg.url, bcfg.name, function(got, total){
+        var t = total || bcfg.bytes;
+        var p = Math.min(100, Math.round(got / t * 100));
+        $('ldFill').style.width = p + '%';
+        $('ldSub').textContent = fmtMB(got) + ' / ' + fmtMB(t) + ' · ' + p + '%';
+      }).then(function(biosFile){ return { rom: romFile, bios: biosFile }; });
+    }).then(function(files){
+      setLoader('正在唤醒 FBNeo 内核', g.romName + ' 已就绪', 100, '正在加载本地内核（约 8 MB），请稍候…');
+      $('stMeta').textContent = '正在唤醒内核…';
+      boot(g, files.rom, files.bios);
+    }).catch(function(err){
+      $('ldTitle').textContent = '加载失败';
+      $('ldFill').style.width = '0%';
+      $('ldSub').textContent = '';
+      $('ldErr').textContent = 'ROM 下载失败（' + ((err && err.message) ? err.message : '网络错误') + '）。请检查网络后重试。';
+      $('retryBtn').classList.remove('hidden');
+      $('stMeta').textContent = '加载失败';
+    });
+  }
+
+  // 彻底禁用模拟器内核自带菜单（不提供任何入口）
+  document.addEventListener('keydown', function(ev){
+    if (ev && ev.key === 'Escape' && document.body.classList.contains('playing')){ ev.preventDefault(); ev.stopPropagation(); }
+  }, true);
+
+  // FBNeo 核心自带的性能选项：自动跳帧（卡的时候才跳，平时不跳）+ 轻量音频采样/插值
+  // ── 恐龙快打：运行时给内存里的 ROM 打补丁（文件层改 ROM 会被内核 CRC 校验拒绝） ──
+  // 1) 无限子弹：六种武器（手枪/机枪/M16/霰弹/猎枪/火箭筒）各有一处「开枪减弹药」指令
+  //    subq.w #1,$6c(a6)（68k 字节 53 6E 00 6C，内存里按 16 位交换后为 6E 53 6C 00）
+  //    改成 tst.w $6c(a6)（6E 4A 6C 00）→ 弹药打多少枪都不减
+  //    地址取自 zengfr《恐龙快打存枪版》hack：25212 / 252FE / 2556A / 256D0 / 257DE / 25902
+  // 2) 枪支掉地不消失：0246B2 的 beq.w(67 18) → bra.w(60 18)
+  function patchDinoRomLive(){
+    var e = window.EJS_emulator;
+    if (!e || !e.gameManager || !e.gameManager.Module) return false;
+    var H = e.gameManager.Module.HEAPU8;
+    if (!H) return false;
+    // 锚点：0x3a0f8 起 16 字节固定签名，用来算 ROM 在内存里的基址（base + 文件偏移 = 内存下标）
+    var pat = [0x7c,0x1d,0x1e,0x00,0xc5,0x00,0x6e,0x30,0x76,0x00,0x68,0x53,0x6c,0x00,0x0e,0x2f];
+    var pl = pat.length, n = H.length - pl, i, j, ok, hit = -1;
+    for (i = 0; i < n; i++){
+      if (H[i] !== 0x7c) continue;
+      ok = true;
+      for (j = 1; j < pl; j++){ if (H[i+j] !== pat[j]){ ok = false; break; } }
+      if (ok){ hit = i; break; }
+    }
+    if (hit < 0) return false;
+    var base = hit - 0x3a0f8;
+    // 无限子弹：把 6 处 subq.w #1,$6c(a6) 全部改成 tst.w $6c(a6)
+    var sites = [0x25212, 0x252fe, 0x2556a, 0x256d0, 0x257de, 0x25902];
+    var done = 0, k, off;
+    for (k = 0; k < sites.length; k++){
+      off = base + sites[k];
+      if (off > 0 && off + 3 < H.length && H[off] === 0x6e && H[off+2] === 0x6c && H[off+3] === 0x00){
+        if (H[off+1] === 0x53) H[off+1] = 0x4a;   // subq → tst
+        if (H[off+1] === 0x4a) done++;
+      }
+    }
+    window.__dinoAmmoCount = done;
+    window.__dinoAmmoPatched = (done === sites.length);
+    // 枪支掉地不消失：内存里偶数地址字节 = raw[addr+1]，所以改 raw 偏移 0x246B3
+    var gi = base + 0x246b3;
+    if (gi > 0 && gi + 1 < H.length && H[gi] === 0x67 && H[gi+1] === 0x18){
+      H[gi] = 0x60;
+      window.__dinoGunKeep = true;
+    }
+    // 爆出来的武器全部变火箭筒：0x24BAE 的 subq.w #1,d1（raw 41 53）改成 moveq #$6,d1（raw 06 72），
+    // 于是 $26=(7-1)*2=0xC，走 0x24E96 火箭筒初始化；不再掉其他枪，食物/分数物品不受影响
+    var bi = base + 0x24bae;
+    if (bi > 0 && bi + 1 < H.length && H[bi] === 0x41 && H[bi+1] === 0x53){
+      H[bi] = 0x06; H[bi+1] = 0x72;
+    }
+    if (bi > 0 && bi + 1 < H.length && H[bi] === 0x06 && H[bi+1] === 0x72){
+      window.__dinoBazookaDrop = true;
+    }
+    return true;
+  }
+  function tuneFbPerf(){
+    var e = window.EJS_emulator;
+    if (!e || !e.started || !e.gameManager || !e.gameManager.setVariable) return false;
+    try {
+      var gm = e.gameManager;
+      gm.setVariable('fbneo-frameskip-type', 'Auto');
+      gm.setVariable('fbneo-sample-interpolation', '2-point 1st order');
+      gm.setVariable('fbneo-fm-interpolation', 'disabled');
+      gm.setVariable('fbneo-samplerate', '44100');
+      window.__fbPerf = true;
+      return true;
+    } catch(err){ return false; }
+  }
+
+  // ---------- 合金弹头魔改：把 FBNeo 官方 cheat 文件塞进内核 FS，并在开局后开启对应 core option ----------
+  function injectMslugCheat(g){
+    if (!g || !MSLUG_CHEAT_INI[g.id]) return false;
+    var em = window.EJS_emulator;
+    var gm = em && em.gameManager;
+    var FS = gm && gm.FS;
+    if (!FS) return false;
+    try {
+      ['/fbneo', '/fbneo/cheats'].forEach(function(p){
+        try { if (!FS.analyzePath(p).exists) FS.mkdir(p); } catch(e){}
+      });
+      var path = '/fbneo/cheats/' + mslugCheatDrv(g) + '.ini';
+      var old = null;
+      try { old = FS.readFile(path, { encoding:'utf8' }); } catch(e){}
+      if (old !== MSLUG_CHEAT_INI[g.id]){
+        FS.writeFile(path, MSLUG_CHEAT_INI[g.id], { encoding:'utf8' });
+      }
+      window.__mslugCheatInjected = g.id;
+      return true;
+    } catch(err){ return false; }
+  }
+  function hookMslugCheat(g){
+    if (!g || !MSLUG_CHEAT_INI[g.id]) return false;
+    var emx = window.EJS_emulator;
+    if (!emx) return false;
+    if (!emx.__mslugStartPatched && typeof emx.start === 'function'){
+      emx.__mslugStartPatched = true;
+      var _origStart = emx.start.bind(emx);
+      emx.start = function(){ try { injectMslugCheat(g); } catch(e){} return _origStart.apply(null, arguments); };
+    }
+    if (typeof emx.initializeGameManager === 'function' && !emx.__mslugInitPatched){
+      emx.__mslugInitPatched = true;
+      var _origInit = emx.initializeGameManager.bind(emx);
+      // initializeGameManager 之后 gameManager/FS 才就绪；此时 ROM 还在下载、还没 callMain，正好在 retro_load_game 之前把 cheat 文件写好
+      emx.initializeGameManager = function(){
+        return _origInit().then(function(r){
+          try { injectMslugCheat(g); } catch(e){}
+          return r;
+        });
+      };
+    }
+    return !!(emx.__mslugStartPatched || emx.__mslugInitPatched);
+  }
+  function applyMslugCheats(g){
+    if (!g || !MSLUG_CHEAT_INI[g.id]) return false;
+    var em = window.EJS_emulator;
+    var gm = em && em.gameManager;
+    if (!gm || !gm.setVariable) return false;
+    // 关键：NeoGeo 开机 POST 会做 WORK RAM 自检（约 1200 帧/20 秒），自检期间写金手指会被判成 WORK RAM ERROR。
+    // 所以等内核帧数过了自检（1350 帧 ≈ 22.5 秒，此时已到标题画面）再开，之后无限子弹/无限雷全程生效。
+    var fn = -1;
+    try { fn = gm.getFrameNum ? Number(gm.getFrameNum()) : -1; } catch(e){ fn = -1; }
+    var needFrame = MSLUG_CHEAT_MINFRAME[g.id] || 1350;
+    if (!(fn >= needFrame)) return false;
+    var opts = null, data = null;
+    try {
+      var txt = gm.getCoreOptionsJSON && gm.getCoreOptionsJSON();
+      if (txt){ data = JSON.parse(txt); if (data && data.options && data.options.length) opts = data.options; }
+    } catch(e){}
+    if (!opts && gm.getCoreOptions){
+      // 实际格式（EJS fbneo）：fbneo-cheat-5-mslug2-Infinite_Ammo_PL1|0 - Disabled; 0 - Disabled|1 - Enabled
+      var raw = null; try { raw = gm.getCoreOptions(); } catch(e){}
+      if (raw && typeof raw === 'string'){
+        opts = [];
+        raw.split('\n').forEach(function(line){
+          if (!line || line.indexOf('-' + mslugCheatDrv(g) + '-') < 0) return;
+          var a = line.split('; '), head = (a[0] || '').split('|');
+          var key = head[0], cur = head[1] || '';
+          var vals = (a[1] || '').split('|').filter(function(x){ return x !== ''; });
+          if (!key || vals.length < 2) return;
+          opts.push({ key:key, desc:key.replace(/_/g, ' '), current:cur, values: vals.map(function(v){ return { value:v, label:v }; }) });
+        });
+      }
+    }
+    if (!opts) return false;
+    var hit = [];
+    for (var i = 0; i < opts.length; i++){
+      var op = opts[i], name = String(op.desc || op.key || '');
+      if (name.indexOf('-' + mslugCheatDrv(g) + '-') < 0) continue;
+      if (!MSLUG_CHEAT_RE.test(name.trim())) continue;
+      var vals = op.values || [], pick = null;
+      for (var j = 0; j < vals.length; j++){
+        var v = vals[j], vv = String(v.value == null ? v.label || '' : v.value);
+        if (/^1(\s*-|\s|$)/.test(vv) || /(^|\s)enabled/i.test(vv)){ pick = vv; break; }
+      }
+      if (!pick) continue;
+      if (String(op.current || '') === pick){ if (hit.indexOf(name) < 0) hit.push(name); continue; }
+      try { gm.setVariable(op.key, pick); if (hit.indexOf(name) < 0) hit.push(name); } catch(e){}
+    }
+    if (hit.length){
+      window.__mslugCheats = hit;
+      window.__mslugCheatOn = g.id;
+      return true;
+    }
+    return false;
+  }
+
+  function boot(g, romFile, biosFile){
+    window.EJS_retroarchOpts = [{ name: 'audio_latency', value: 96, isString: false }];
+    window.EJS_player = '#game';
+    window.EJS_core = 'fbneo';
+    window.EJS_pathtodata = DATA;
+    window.EJS_gameUrl = romFile;            // 真正的 File 对象（文件名 kof97.zip / dino.zip …）
+    if (biosFile) window.EJS_biosUrl = biosFile; // neogeo.zip
+    window.EJS_gameName = g.id;
+    window.EJS_gameID = g.n || 1;
+    window.EJS_startOnLoaded = false;
+    window.EJS_startButtonName = '开始游戏';
+    window.EJS_color = '#ffb648';
+    window.EJS_backgroundColor = '#05030b';
+    window.EJS_onGameStart = function(){
+      $('loader').classList.add('hidden');
+      fit();
+      $('stMeta').textContent = g.bios ? '运行中 · 首次开机自检约 30~60 秒' : '运行中 · 首次开机约 10~30 秒';
+      // 内核刚起来可能还没就绪，分几次把性能选项写进核心
+      var tries = 0;
+      (function apply(){
+        if (tuneFbPerf()) return;
+        if (++tries < 10) setTimeout(apply, 400);
+      })();
+      if (g.id === 'dino'){
+        var amt = 0;
+        (function patchAmmo(){
+          if (patchDinoRomLive()) return;
+          if (++amt < 240) setTimeout(patchAmmo, 500);
+        })();
+      }
+      if (MSLUG_CHEAT_INI[g.id]){
+        var ct = 0;
+        (function cheatApply(){
+          if (applyMslugCheats(g)) return;
+          if (++ct < 240) setTimeout(cheatApply, 500);
+        })();
+      }
+    };
+    var s = document.createElement('script');
+    s.src = DATA + 'loader.js';
+    s.onerror = function(){
+      $('ldTitle').textContent = '内核脚本加载失败';
+      $('ldErr').textContent = '内核加载失败（assets/ejs/loader.js 没取到），请刷新重试。';
+      $('retryBtn').classList.remove('hidden');
+      $('stMeta').textContent = '加载失败';
+    };
+    document.head.appendChild(s);
+    if (MSLUG_CHEAT_INI[g.id]){
+      // 合金弹头：EJS_emulator 一出现就给 initializeGameManager / start 挂 hook（在 retro_load_game 之前写入 cheat 文件）
+      var mt = 0;
+      var msTimer = setInterval(function(){
+        mt++;
+        if (hookMslugCheat(g)){ clearInterval(msTimer); return; }
+        if (mt > 600) clearInterval(msTimer);
+      }, 200);
+    }
+    var tries = 0;
+    var timer = setInterval(function(){
+      tries++;
+      if ($('loader').classList.contains('hidden')){ clearInterval(timer); return; }
+      if (document.querySelector('#game .ejs_start_button') || document.querySelector('#game canvas')){
+        $('loader').classList.add('hidden');
+        $('stMeta').textContent = '点画面里的「开始游戏」开机';
+        clearInterval(timer);
+      }
+      if (tries > 240) clearInterval(timer);
+    }, 300);
+  }
+})();
+</script>
+</body>
+<!-- 狂嗨游戏厅 · 本地素材版：所有海报/背景/ROM/BIOS/内核均在 assets/ 下，离线/自托管可直接跑 -->
+</html>
