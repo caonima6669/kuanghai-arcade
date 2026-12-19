@@ -828,7 +828,6 @@ body .d-loadhint{color:#8d959e;}
 }
 </style>
 
-<link rel="stylesheet" href="assets/mech/skins.css">
 </head>
 <body>
 
@@ -849,10 +848,6 @@ body .d-loadhint{color:#8d959e;}
         <button class="tab" data-cat="格斗">格斗</button>
         <button class="tab" data-cat="过关">过关</button>
         <button class="tab" data-cat="射击">射击</button>
-        <button id="skinFab" class="skin-tab" type="button" aria-label="切换皮肤">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.4a2 2 0 0 0 1.6-3.2 1.8 1.8 0 0 1 1.4-2.8H18a3 3 0 0 0 3-3.1A9 9 0 0 0 12 3z"/><circle cx="7.7" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.3" cy="7.1" r="1.1" fill="currentColor" stroke="none"/></svg>
-          <span>换肤</span>
-        </button>
       </nav>
       <span class="mech-vent" aria-hidden="true"></span>
       <span class="mech-hex" aria-hidden="true">
@@ -986,19 +981,6 @@ body .d-loadhint{color:#8d959e;}
   </nav>
 </div>
 
-
-<div id="skinDrawer" class="skin-drawer hidden" aria-hidden="true">
-  <div class="skin-panel" role="dialog" aria-modal="true" aria-label="大厅换肤">
-    <div class="skin-panel-head">
-      <div><b>大厅换肤</b><span>每天 0 点自动轮换 · 手动选择当日生效</span></div>
-      <div class="skin-head-actions">
-        <button id="skinAuto" type="button" title="清除今日手动选择，跟随每日自动皮肤">每日自动</button>
-        <button id="skinClose" type="button" aria-label="关闭换肤">×</button>
-      </div>
-    </div>
-    <div class="skin-grid" id="skinGrid"></div>
-  </div>
-</div>
 
 <!-- ===== 游戏详情弹窗 ===== -->
 <div id="detail" class="detail hidden">
@@ -1639,180 +1621,11 @@ body .d-loadhint{color:#8d959e;}
       } else if (act === 'shop'){
         setActive(btn); tip('商城：当前版本全部游戏免费开放');
       } else if (act === 'more'){
-        setActive(btn); tip('更多：右上角搜索 / 右下角换肤 / 分类筛选');
+        setActive(btn); tip('更多：右上角搜索 / 分类筛选');
       } else if (act === 'me'){
         setActive(btn); tip('本地玩家 · 已收录 ' + grid.querySelectorAll('.game').length + ' 款经典街机');
       }
     });
-  })();
-  // ---------- 大厅换肤 ----------
-  (function(){
-    var THEMES = [
-      {id:'17', name:'重工机甲', bg:'bg-metal.png', c1:'#2f343b', c2:'#ff8a1c', dock:['首页','游戏','','排行','我的'], icons:['home','gamepad','power','trophy','user'], special:true},
-      {id:'13', name:'落日合成波', bg:'bg-13.jpg', c1:'#4a2270', c2:'#ff4fa3', dock:['首页','游戏','','收藏','我的'], icons:['home','gamepad','plus','heart','user'], special:true, hideCenter:true},
-      {id:'15', name:'酸性荧光', bg:'bg-15.jpg', c1:'#0b0d08', c2:'#c6ff1a', dock:['首页','游戏','热门','商城','我的'], icons:['home','gamepad','flame','cart','user'], special:false},
-      {id:'11', name:'街头涂鸦', bg:'bg-11.jpg', c1:'#f2efe8', c2:'#ff6a1a', dock:['首页','游戏库','街机厅','排行榜','我的'], icons:['home','gamepad','joystick','trophy','user'], special:false},
-      {id:'10', name:'极光梦境', bg:'bg-10.jpg', c1:'#2a1657', c2:'#c986ff', dock:['首页','游戏','收藏','我的','更多'], icons:['home','gamepad','heart','user','menu'], special:false},
-      {id:'7', name:'千禧金属', bg:'bg-7.jpg', c1:'#e8eef7', c2:'#a78bfa', dock:['首页','游戏','','收藏','我的'], icons:['home','gamepad','plus','star','user'], special:true},
-      {id:'8', name:'黑红和风', bg:'bg-8.jpg', c1:'#161010', c2:'#d9362b', dock:['首页','活动','游戏','排行','我的'], icons:['home','flame','gamepad','trophy','user'], special:false},
-      {id:'1', name:'霓虹街机', bg:'bg-1.jpg', c1:'#101d40', c2:'#25e6ff', dock:['首页','游戏','','游戏','我的'], icons:['home','gamepad','plus','gamepad','user'], special:true},
-      {id:'3', name:'黑金典藏', bg:'bg-3.jpg', c1:'#14130f', c2:'#d8b77a', dock:['游戏','分类','','收藏','我的'], icons:['joystick','gamepad','plus','trophy','user'], special:true, hideCenter:true},
-      {id:'4', name:'日式杂志', bg:'bg-4.jpg', c1:'#efe4cf', c2:'#c9372c', dock:['首页','游戏库','','收藏','我的'], icons:['home','gamepad','plus','star','user'], special:true, hideCenter:true},
-      {id:'5', name:'美式复古', bg:'bg-5.jpg', c1:'#f3e9d2', c2:'#1f3b6b', dock:['首页','游戏','排行','收藏','我的'], icons:['home','gamepad','trophy','heart','user'], special:false},
-      {id:'6', name:'像素复古', bg:'bg-6.jpg', c1:'#0b1230', c2:'#27e6ff', dock:['首页','游戏','收藏','排行','我的'], icons:['home','gamepad','heart','trophy','user'], special:false}
-    ];
-    var DOCK_ICONS = {
-      home:'<svg viewBox="0 0 24 24"><path d="M3 10.6L12 3l9 7.6V21h-6v-6H9v6H3z" fill="currentColor"/></svg>',
-      gamepad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="8" width="18" height="11" rx="5"/><path d="M7.5 13.5h4M9.5 11.5v4" stroke-linecap="round"/><circle cx="15.5" cy="12.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="14.5" r="1" fill="currentColor" stroke="none"/><path d="M9 8V5.5h6V8"/></svg>',
-      heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.7A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8 2.5c0 5.8-8 10.8-8 10.8z"/></svg>',
-      user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="currentColor"/><path d="M4.5 21c.7-4.3 3.6-6.8 7.5-6.8s6.8 2.5 7.5 6.8z" fill="currentColor"/></svg>',
-      menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-      flame:'<svg viewBox="0 0 24 24"><path d="M12.5 2.4c.7 3.1 4.2 4.8 4.2 9a4.7 4.7 0 0 1-9.4 0c0-1.4.5-2.6 1.4-3.7.1 1.5.8 2.5 1.7 2.9-.3-3 .6-5.7 2.1-8.2z" fill="currentColor"/><path d="M7.2 13.2C6 14.5 5.3 16 5.3 17.6a6.7 6.7 0 0 0 13.4 0c0-2.4-1.3-4.4-3.3-5.9.1 2-.7 3.5-2.1 4.4 0-1.4-.4-2.4-1.3-3.4-.9 1-1.5 2.2-1.8 3.5-.7-.6-1.7-1.6-3-3z" fill="currentColor"/></svg>',
-      cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 11h10.4l2.1-8H6.4"/><circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="20" r="1.4" fill="currentColor" stroke="none"/></svg>',
-      joystick:'<svg viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 9.8V15" stroke="currentColor" stroke-width="2"/><path d="M5 16.4h14l1.7 4.4H3.3z" fill="currentColor"/></svg>',
-      trophy:'<svg viewBox="0 0 24 24"><path d="M7 3h10v3h4v3a6 6 0 0 1-5.2 5.9A6 6 0 0 1 13 17.7V20h2.5v1.5H8.5V20H11v-2.3a6 6 0 0 1-2.8-2.8A6 6 0 0 1 3 9V6h4zM5 8v1a4 4 0 0 0 2 3.4V8zm14 0h-2v4.4A4 4 0 0 0 19 9z" fill="currentColor"/></svg>',
-      star:'<svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17.1 6.6 20l1.1-6.1L3.2 9.6l6.1-.8z" fill="currentColor"/></svg>',
-      plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
-      power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>'
-    };
-    var lobby = $('lobby'), dock = $('mobileDock'), fab = $('skinFab'), drawer = $('skinDrawer'), grid = $('skinGrid');
-    if (!lobby || !dock || !fab || !drawer || !grid) return;
-    var KEY = 'kh_lobby_skin';
-    var MANUAL_KEY = 'kh_lobby_skin_manual';
-    var DAY_MS = 86400000;
-    // 每日自动轮换：以 2026-12-19 为第 0 款（17 重工机甲），每天 0 点（本地时间）顺延下一款，12 款循环。
-    // 纯本地日期计算，不发任何网络请求。
-    var ROTATE_ANCHOR = Date.UTC(2026, 11, 19) / DAY_MS;
-    function cfgOf(id){ for (var i=0;i<THEMES.length;i++) if (THEMES[i].id === String(id)) return THEMES[i]; return THEMES[0]; }
-    function ordinalOf(id){ for (var i=0;i<THEMES.length;i++) if (THEMES[i].id === String(id)) return i + 1; return 1; }
-    function hasSkin(id){ for (var i=0;i<THEMES.length;i++) if (THEMES[i].id === String(id)) return true; return false; }
-    function dayKey(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
-    function autoSkinId(d){
-      var n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY_MS);
-      var idx = ((n - ROTATE_ANCHOR) % THEMES.length + THEMES.length) % THEMES.length;
-      return THEMES[idx].id;
-    }
-    function readManualToday(){
-      try {
-        var raw = localStorage.getItem(MANUAL_KEY);
-        if (!raw) return '';
-        var o = JSON.parse(raw);
-        if (o && o.id && hasSkin(o.id) && o.day === dayKey(new Date())) return String(o.id);
-      } catch(err){}
-      return '';
-    }
-    function stripSkinParam(){
-      try {
-        var u = new URL(location.href);
-        if (u.searchParams.has('skin')){
-          u.searchParams.delete('skin');
-          history.replaceState(null, '', u.pathname + u.search + u.hash);
-        }
-      } catch(err){}
-    }
-    function toastSkin(msg){
-      var el = $('ktoast');
-      if (el){ el.textContent = msg; el.classList.add('show'); clearTimeout(window.__skToast); window.__skToast = setTimeout(function(){ el.classList.remove('show'); }, 1900); }
-    }
-    function setDrawer(open){ drawer.classList.toggle('hidden', !open); drawer.setAttribute('aria-hidden', open ? 'false' : 'true'); }
-    function applySkin(id, manual){
-      var cfg = cfgOf(id), tid = cfg.id;
-      THEMES.forEach(function(t){ lobby.classList.remove('skin-' + t.id); });
-      lobby.classList.add('skin-' + tid);
-      lobby.setAttribute('data-skin', tid);
-      document.documentElement.setAttribute('data-lobby-skin', tid);
-      document.body.setAttribute('data-lobby-skin', tid);
-      dock.classList.toggle('no-power', !cfg.special);
-      dock.classList.toggle('hide-center', !!cfg.hideCenter);
-      var items = dock.querySelectorAll('.dock-item');
-      var pBtn = dock.querySelector('.dock-power');
-      var allBtns = [items[0], items[1], pBtn, items[2], items[3]];
-      var ACT_BY_LABEL = {'首页':'home','游戏':'games','游戏库':'games','分类':'games','街机厅':'games','热门':'rank','排行':'rank','排行榜':'rank','收藏':'fav','我的':'me','活动':'event','商城':'shop','更多':'more'};
-      for (var i=0;i<5;i++){
-        var b = allBtns[i]; if (!b) continue;
-        var lbl = cfg.dock[i] || '';
-        var ico = (cfg.icons && cfg.icons[i]) || 'gamepad';
-        var act = lbl ? (ACT_BY_LABEL[lbl] || '') : (i === 2 ? 'random' : '');
-        if (act) b.setAttribute('data-dock', act);
-        if (i === 2){
-          b.innerHTML = DOCK_ICONS[ico] + '<span class="power-label">' + lbl + '</span>';
-          b.setAttribute('aria-label', lbl || '随机开玩');
-        } else {
-          b.innerHTML = DOCK_ICONS[ico] + '<span>' + lbl + '</span>';
-        }
-      }
-      grid.querySelectorAll('.skin-card').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-skin') === tid); });
-      fab.title = (manual ? '今日手动皮肤：' : '今日自动皮肤：') + ordinalOf(tid) + ' · ' + cfg.name + '（点击换肤）';
-      lobby.setAttribute('data-skin-mode', manual ? 'manual' : 'auto');
-    }
-    function saveManual(id){
-      try {
-        localStorage.setItem(MANUAL_KEY, JSON.stringify({id:String(id), day:dayKey(new Date())}));
-        localStorage.setItem(KEY, String(id));
-      } catch(err){}
-    }
-    // 卡片
-    grid.innerHTML = THEMES.map(function(t, i){
-      return '<button type="button" class="skin-card" data-skin="' + t.id + '">' +
-        '<span class="skin-thumb" style="background-image:url(assets/mech/' + t.bg + ')"><i style="background:' + t.c1 + '"></i><i style="background:' + t.c2 + '"></i></span>' +
-        '<span class="skin-name"><b>' + (i + 1) + '</b>' + t.name + '</span></button>';
-    }).join('');
-    grid.addEventListener('click', function(e){
-      var c = e.target && e.target.closest ? e.target.closest('.skin-card') : null;
-      if (!c) return;
-      var id = c.getAttribute('data-skin');
-      saveManual(id);
-      stripSkinParam();
-      applySkin(id, true);
-      setDrawer(false);
-      var nm = cfgOf(id);
-      toastSkin('已切换：' + ordinalOf(id) + ' · ' + nm.name + '（今天固定，明天自动轮换）');
-    });
-    var closeBtn = $('skinClose');
-    if (closeBtn) closeBtn.addEventListener('click', function(){ setDrawer(false); });
-    var autoBtn = $('skinAuto');
-    if (autoBtn) autoBtn.addEventListener('click', function(){
-      try { localStorage.removeItem(MANUAL_KEY); localStorage.removeItem(KEY); } catch(err){}
-      var d = new Date(), id = autoSkinId(d), nm = cfgOf(id);
-      stripSkinParam();
-      applySkin(id, false);
-      setDrawer(false);
-      toastSkin('已跟随每日自动：今日 ' + ordinalOf(id) + ' · ' + nm.name);
-    });
-    drawer.addEventListener('click', function(e){ if (e.target === drawer) setDrawer(false); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !drawer.classList.contains('hidden')) setDrawer(false); });
-    fab.addEventListener('click', function(){ var open = drawer.classList.contains('hidden'); setDrawer(open); });
-    // 初始优先级：URL ?skin=N 直达 > 今日手动选择 > 每日自动皮肤
-    var initId = '', initManual = false;
-    try {
-      var m = /[?&]skin=([0-9]+)/.exec(location.search);
-      if (m && hasSkin(m[1])) initId = m[1];
-      if (!initId){
-        var savedToday = readManualToday();
-        if (savedToday){ initId = savedToday; initManual = true; }
-      }
-      if (!initId) initId = autoSkinId(new Date());
-    } catch(err){ if (!initId) initId = '17'; }
-    applySkin(initId, initManual);
-    // 跨过 0 点仍在页面上的：自动切到新一天的皮肤（当天的主动手动选择仍优先）
-    function scheduleMidnight(){
-      var now = new Date();
-      var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1, 0);
-      var wait = Math.max(1000, next.getTime() - now.getTime());
-      setTimeout(function(){
-        try {
-          var m2 = /[?&]skin=([0-9]+)/.exec(location.search);
-          if (!m2 || !hasSkin(m2[1])){
-            var manualToday = readManualToday();
-            if (manualToday) applySkin(manualToday, true);
-            else applySkin(autoSkinId(new Date()), false);
-          }
-        } catch(err){}
-        scheduleMidnight();
-      }, wait);
-    }
-    scheduleMidnight();
-    // 底部 Dock 的“我的”等按钮跟随皮肤后仍正常
   })();
   renderPage();
   setSel(0);

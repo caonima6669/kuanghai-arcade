@@ -3,8 +3,8 @@
 单页 HTML 街机游戏厅：EmulatorJS + FBNeo 内核，28 款街机游戏，所有素材（海报、背景、ROM、BIOS、模拟器内核）都在本仓库 `assets/` 里，可离线/自托管运行。
 
 - 线上（Cloudflare Pages）：https://kuanghai-arcade.pages.dev
-- 修改备忘（结构、按键、金手指、已做魔改、大厅 12 套换肤）：见 `游戏厅.md`
-- 大厅换肤：顶部导航里的「换肤」按钮（`#skinFab`，已并入 `#tabs`，不再悬浮遮挡）→ 12 套风格，抽屉序号按 1–12 排列；默认每天 0 点自动轮换一款（纯本地日期计算，不走请求），手动选择当日生效、次日恢复自动，抽屉内「每日自动」按钮可立刻恢复；URL `?skin=13` 可直达。
+- 修改备忘（结构、按键、金手指、已做魔改、大厅基础布局）：见 `游戏厅.md`
+- 旧版多套大厅换肤方案已移除；新的皮肤小样待选定后再实现，当前线上只保留基础大厅。
 
 ## 目录结构
 
@@ -16,9 +16,7 @@ assets/
   roms/               28 个 ROM；超过 25MiB 的 3 个拆成了 .partN 分片（CF Pages 单文件上限 25MiB）
   bios/               neogeo.zip（NEO GEO BIOS）、pgm.zip（PGM BIOS）
   ejs/                EmulatorJS 内核（fbneo 核心、语言、解压脚本）
-  mech/               大厅 12 套换肤素材：skins.css、11 张主题背景 bg-*.jpg、17 机甲框与 bg-metal.png
-  fonts/              5 套本地展示字体（WOFF2）：得意黑/站酷快乐/庆科黄油/马善政毛笔/最像素
-  titles/             12 套「狂嗨游戏厅」LOGO 透明 PNG 字标（logo-<皮肤id>.png）
+  mech/               基础大厅金属背景、桌面外框与卡片框素材
 make_index.py         从 page_oro2_src.html（外链素材版主源）生成本地化 index.html 的脚本
 test_local.py         本地冒烟测试（Playwright：海报加载 + 三款游戏能启动）
 游戏厅.md             修改备忘
