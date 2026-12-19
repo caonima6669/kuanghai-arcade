@@ -620,6 +620,9 @@
     <a class="game" data-id="tmnt2" data-cat="过关" data-sub="TURTLES IN TIME · KONAMI 1991" tabindex="0">
       <div class="poster"><img src="assets/posters/tmnt2.jpg" alt="忍者神龟" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">忍者神龟</div></div>
     </a>
+    <a class="game" data-id="mvsc" data-cat="格斗" data-sub="MARVEL VS. CAPCOM · CAPCOM 1998" tabindex="0">
+      <div class="poster"><img src="assets/posters/mvsc.jpg" alt="漫威对卡普空" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">漫威对卡普空</div></div>
+    </a>
   </main>
   <button class="pgarrow left" id="pgL" type="button" aria-label="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5L7 12l8 7.5"/></svg></button>
   <button class="pgarrow right" id="pgR" type="button" aria-label="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5L17 12l-8 7.5"/></svg></button>
@@ -627,7 +630,7 @@
 
   <div class="foot">
     <div class="orn"><i></i></div>
-    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 27 款经典内置直开</div>
+    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 28 款经典内置直开</div>
   </div>
 </div>
 
@@ -1060,6 +1063,12 @@
       bytes:3308430, romName:'tmnt2.zip', rom:'assets/roms/tmnt2.zip', bios:false,
       desc:'KONAMI 1991 年《忍者神龟：时空武士》（Turtles in Time）：四只神龟横跨史前、海盗船、西部、未来都市追杀史莱德，抓投甩屏攻击爽快，四人合作经典。A 攻击、B 跳跃。',
       keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始', btns:CPS_BTNS
+    },
+    mvsc: {
+      id:'mvsc', n:28, name:'漫威对卡普空', en:'MARVEL VS. CAPCOM · CLASH OF SUPER HEROES', year:'1998', maker:'CAPCOM', sys:'CPS2', cat:'格斗',
+      bytes:22699761, romName:'mvsc.zip', rom:'assets/roms/mvsc.zip', bios:false,
+      desc:'CAPCOM 1998 年 CPS2 跨社乱斗《Marvel vs. Capcom: Clash of Super Heroes》：漫威超级英雄与 CAPCOM 格斗角色 2v2 组队大战，可呼叫搭档援护、换人接连段，超必杀和华丽的空中连招爽快感拉满。六键：轻 / 中 / 重拳 + 轻 / 中 / 重脚。',
+      keys:'方向键移动 · X 轻拳 · S 中拳 · A 重拳 · Z 轻脚 · Q 中脚 · W 重脚 · V 投币 · Enter 开始', btns:SF_BTNS
     }
   };
 
