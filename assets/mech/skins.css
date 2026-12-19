@@ -1074,7 +1074,8 @@
 #lobby.skin-12 .mech-tag::after{content:"ARCADE SALON · 28 CLASSICS";font-family:"KH-DMMono",monospace;font-size:7.5px;letter-spacing:3.8px;color:#C8A45C;}
 #lobby.skin-12 .mech-current,#lobby.skin-12 .mech-vent,#lobby.skin-12 .mech-hex,#lobby.skin-12 .mech-head::after{display:none !important;}
 #lobby.skin-12 .mech-search{
-  position:absolute;top:16px;right:132px;width:206px;height:34px;z-index:6;display:flex;align-items:center;gap:9px;
+  /* 桌面端 .mech-nav-zone 为 relative 定位上下文（含 1px 上边框）：top:-51px 即落在 66px 头部内垂直居中（16px），与品牌行齐平 */
+  position:absolute;top:-51px;right:127px;width:206px;height:34px;z-index:6;display:flex;align-items:center;gap:9px;
   padding:0 2px;border:0;border-bottom:1px solid rgba(200,164,92,.5);border-radius:0;background:none;clip-path:none;box-shadow:none;
 }
 #lobby.skin-12 .mech-search::after{content:"/";flex:none;font-family:"KH-DMMono",monospace;font-size:8.5px;line-height:1;border:1px solid rgba(200,164,92,.4);padding:1px 5px;color:#C8A45C;pointer-events:none;}
@@ -1085,7 +1086,8 @@
 #lobby.skin-12 .search-inp::placeholder{color:#8FA3BE;}
 #lobby.skin-12 .s-led{display:none;}
 #lobby.skin-12 .skin-tab{
-  position:absolute;top:15px;right:24px;z-index:7;min-width:0;width:auto;height:36px;padding:0 18px;gap:8px;
+  /* 同 .mech-search：相对导航条上移 67px，落在头部行垂直居中（15px） */
+  position:absolute;top:-52px;right:24px;z-index:7;min-width:0;width:auto;height:36px;padding:0 18px;gap:8px;
   border:1px solid rgba(200,164,92,.55);border-radius:0;background:rgba(10,28,58,.55);color:#EBD3A0;font-family:"Noto Serif CJK SC","Noto Serif SC",serif;font-size:12.5px;font-weight:600;letter-spacing:3px;box-shadow:none;
   clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);
 }
