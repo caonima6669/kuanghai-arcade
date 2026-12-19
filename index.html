@@ -608,6 +608,18 @@
     <a class="game" data-id="snowbros" data-cat="过关" data-sub="SNOW BROS. · NICK &amp; TOM" tabindex="0">
       <div class="poster"><img src="assets/posters/snowbros.jpg" alt="雪人兄弟" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">雪人兄弟</div></div>
     </a>
+    <a class="game" data-id="samsho2" data-cat="格斗" data-sub="SAMURAI SHODOWN II · SNK 1994" tabindex="0">
+      <div class="poster"><img src="assets/posters/samsho2.jpg" alt="侍魂2" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">侍魂2</div></div>
+    </a>
+    <a class="game" data-id="ffight" data-cat="过关" data-sub="FINAL FIGHT · CAPCOM 1989" tabindex="0">
+      <div class="poster"><img src="assets/posters/ffight.jpg" alt="快打旋风" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">快打旋风</div></div>
+    </a>
+    <a class="game" data-id="hook" data-cat="过关" data-sub="HOOK · IREM 1992" tabindex="0">
+      <div class="poster"><img src="assets/posters/hook.jpg" alt="铁钩船长" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">铁钩船长</div></div>
+    </a>
+    <a class="game" data-id="tmnt2" data-cat="过关" data-sub="TURTLES IN TIME · KONAMI 1991" tabindex="0">
+      <div class="poster"><img src="assets/posters/tmnt2.jpg" alt="忍者神龟" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">忍者神龟</div></div>
+    </a>
   </main>
   <button class="pgarrow left" id="pgL" type="button" aria-label="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5L7 12l8 7.5"/></svg></button>
   <button class="pgarrow right" id="pgR" type="button" aria-label="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5L17 12l-8 7.5"/></svg></button>
@@ -615,7 +627,7 @@
 
   <div class="foot">
     <div class="orn"><i></i></div>
-    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 23 款经典内置直开</div>
+    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 27 款经典内置直开</div>
   </div>
 </div>
 
@@ -869,6 +881,13 @@
     { t:'A', s:'喷雪', i:0, c:'a', pos:'1 / 1' },
     { t:'B', s:'跳跃', i:8, c:'b', pos:'1 / 2' }
   ];
+  // 侍魂2（NEO GEO 四键）：A 弱斩 / B 中斩 / C 强斩 / D 踢
+  var SS2_BTNS = [
+    { t:'弱斩', s:'X', i:0, c:'a', pos:'2 / 1' },
+    { t:'中斩', s:'Z', i:8, c:'b', pos:'2 / 2' },
+    { t:'强斩', s:'S', i:1, c:'c', pos:'1 / 1' },
+    { t:'踢', s:'A', i:9, c:'d', pos:'1 / 2' }
+  ];
   var KOF_BTNS = [
     { t:'S', s:'必杀', superKey:true, c:'s', pos:'2 / 1' },
     { t:'E', s:'爆气', macro:[0,8,1], hold:150, c:'e', pos:'1 / 2' },
@@ -1017,6 +1036,30 @@
       bytes:289681, romName:'snowbros.zip', rom:'assets/roms/snowbros.zip', bios:false,
       desc:'Toaplan 1990 年经典固定屏平台动作《雪人兄弟》：雪人兄弟 Nick 与 Tom 喷雪把敌人裹成雪球再一脚滚出去，50 关挑战，双人合作，清关解压又耐玩。',
       keys:'方向键移动 · X 喷雪 · Z 跳跃 · V 投币 · Enter 开始', btns:SNOW_BTNS
+    },
+    samsho2: {
+      id:'samsho2', n:24, name:'侍魂2', en:'SAMURAI SHODOWN II · SHIN SAMURAI SPIRITS', year:'1994', maker:'SNK', sys:'NEO GEO', cat:'格斗',
+      bytes:14482574, romName:'samsho2.zip', rom:'assets/roms/samsho2.zip', bios:true,
+      desc:'SNK 1994 年刀剑格斗巅峰《侍魂2：霸王丸地狱变》：霸王丸、橘右京、娜可露露、牙神幻十郎等 15 名剑客参战，真剑胜负一斩定生死，修罗 / 罗刹双剑质与怒气爆发超必杀。A 弱斩、B 中斩、C 强斩、D 踢。',
+      keys:'方向键移动 · X 弱斩 · Z 中斩 · S 强斩 · A 踢 · V 投币 · Enter 开始', btns:SS2_BTNS
+    },
+    ffight: {
+      id:'ffight', n:25, name:'快打旋风', en:'FINAL FIGHT', year:'1989', maker:'CAPCOM', sys:'CPS1', cat:'过关',
+      bytes:1429616, romName:'ffight.zip', rom:'assets/roms/ffight.zip', bios:false,
+      desc:'CAPCOM 1989 年清版动作开山巨作《快打旋风》：哈格市长、科迪、凯三人闯荡 Metro City，从街头打到下水道，拳打脚踢、投技与双人合作，经典中的经典。A 攻击、B 跳跃。',
+      keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始', btns:CPS_BTNS
+    },
+    hook: {
+      id:'hook', n:26, name:'铁钩船长', en:'HOOK', year:'1992', maker:'IREM', sys:'IREM', cat:'过关',
+      bytes:2949279, romName:'hook.zip', rom:'assets/roms/hook.zip', bios:false,
+      desc:'IREM 1992 年经典清版动作《铁钩船长》（Hook）：彼得·潘踏上梦幻岛，从海盗船长虎克手里救回孩子，小飞侠、图图、水手与鳄鱼齐上阵，四人合作、刀鞭横飞。A 攻击、B 跳跃。',
+      keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始', btns:CPS_BTNS
+    },
+    tmnt2: {
+      id:'tmnt2', n:27, name:'忍者神龟', en:'TEENAGE MUTANT NINJA TURTLES · TURTLES IN TIME', year:'1991', maker:'KONAMI', sys:'KONAMI', cat:'过关',
+      bytes:3308430, romName:'tmnt2.zip', rom:'assets/roms/tmnt2.zip', bios:false,
+      desc:'KONAMI 1991 年《忍者神龟：时空武士》（Turtles in Time）：四只神龟横跨史前、海盗船、西部、未来都市追杀史莱德，抓投甩屏攻击爽快，四人合作经典。A 攻击、B 跳跃。',
+      keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始', btns:CPS_BTNS
     }
   };
 
