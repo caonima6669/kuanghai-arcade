@@ -18,6 +18,7 @@ assets/
   ejs/                EmulatorJS 内核（fbneo 核心、语言、解压脚本）
   mech/               大厅 12 套换肤素材：skins.css、11 张主题背景 bg-*.jpg、17 机甲框与 bg-metal.png
   fonts/              5 套本地展示字体（WOFF2）：得意黑/站酷快乐/庆科黄油/马善政毛笔/最像素
+  titles/             12 套「狂嗨游戏厅」LOGO 透明 PNG 字标（logo-<皮肤id>.png）
 make_index.py         从 page_oro2_src.html（外链素材版主源）生成本地化 index.html 的脚本
 test_local.py         本地冒烟测试（Playwright：海报加载 + 三款游戏能启动）
 游戏厅.md             修改备忘

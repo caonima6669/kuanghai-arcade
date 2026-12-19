@@ -2200,3 +2200,64 @@ body.mech-game-hide #skinFab{display:none;}
 #lobby.skin-17 #tabs #skinFab svg{color:#ff9a36!important}
 #lobby.skin-17 #tabs #skinFab:hover{background:linear-gradient(180deg,#ff9a36,#d96008)!important;color:#1a1206!important}
 #lobby.skin-17 #tabs #skinFab:hover svg{color:#1a1206!important}
+
+/* =========================================================
+   LOGO 字标重绘版：每套皮肤用独立透明 PNG（assets/mech/titles/logo-N.png）
+   原文字保留在 h1 里做无障碍/SEO，视觉上用背景图 1:1 呈现小样字形
+   ========================================================= */
+#lobby .mech-brand h1{
+  display:block!important;flex:none;
+  font-size:0!important;line-height:0!important;letter-spacing:0!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:0!important;text-shadow:none!important;
+  background-color:transparent!important;background-repeat:no-repeat!important;
+  background-position:left center!important;background-size:contain!important;
+  -webkit-background-clip:border-box!important;background-clip:border-box!important;
+  filter:none!important;transform:none!important;
+  height:auto!important;aspect-ratio:var(--logo-ratio,4/1);
+  width:var(--logo-w,300px);max-width:100%;
+}
+#lobby .mech-brand h1::before,#lobby .mech-brand h1::after{display:none!important;content:none!important;}
+
+/* 桌面端宽度按小样占位 */
+#lobby.skin-17 .mech-brand h1{--logo-w:clamp(320px,33vw,480px);--logo-ratio:1200/266;background-image:url("titles/logo-17.png")!important;}
+#lobby.skin-13 .mech-brand h1{--logo-w:clamp(220px,22vw,320px);--logo-ratio:1200/297;background-image:url("titles/logo-13.png")!important;}
+#lobby.skin-15 .mech-brand h1{--logo-w:clamp(380px,39vw,570px);--logo-ratio:1200/291;background-image:url("titles/logo-15.png")!important;}
+#lobby.skin-11 .mech-brand h1{--logo-w:clamp(220px,23vw,330px);--logo-ratio:1200/300;background-image:url("titles/logo-11.png")!important;}
+#lobby.skin-10 .mech-brand h1{--logo-w:clamp(190px,20vw,285px);--logo-ratio:1200/299;background-image:url("titles/logo-10.png")!important;}
+#lobby.skin-7  .mech-brand h1{--logo-w:clamp(190px,20.5vw,295px);--logo-280:1;--logo-ratio:1200/290;background-image:url("titles/logo-7.png")!important;}
+#lobby.skin-8  .mech-brand h1{--logo-w:clamp(190px,20.5vw,295px);--logo-ratio:1200/292;background-image:url("titles/logo-8.png")!important;}
+#lobby.skin-1  .mech-brand h1{--logo-w:clamp(190px,20.5vw,295px);--logo-ratio:1200/288;background-image:url("titles/logo-1.png")!important;}
+#lobby.skin-3  .mech-brand h1{--logo-w:clamp(210px,22vw,315px);--logo-ratio:1200/282;background-image:url("titles/logo-3.png")!important;}
+#lobby.skin-4  .mech-brand h1{--logo-w:clamp(210px,22.5vw,325px);--logo-ratio:1200/297;background-image:url("titles/logo-4.png")!important;}
+#lobby.skin-5  .mech-brand h1{--logo-w:clamp(230px,24vw,345px);--logo-ratio:1200/300;background-image:url("titles/logo-5.png")!important;}
+#lobby.skin-6  .mech-brand h1{--logo-w:clamp(190px,20.5vw,295px);--logo-ratio:1200/290;background-image:url("titles/logo-6.png")!important;}
+
+/* 手机端宽度按各小样手机版占位 */
+@media (max-width:900px){
+  #lobby.skin-17 .mech-brand h1{--logo-w:178px;}
+  #lobby.skin-13 .mech-brand h1{--logo-w:150px;}
+  #lobby.skin-15 .mech-brand h1{--logo-w:158px;}
+  #lobby.skin-11 .mech-brand h1{--logo-w:146px;}
+  #lobby.skin-10 .mech-brand h1{--logo-w:128px;}
+  #lobby.skin-7  .mech-brand h1{--logo-w:142px;}
+  #lobby.skin-8  .mech-brand h1{--logo-w:136px;}
+  #lobby.skin-1  .mech-brand h1{--logo-w:130px;}
+  #lobby.skin-3  .mech-brand h1{--logo-w:142px;}
+  #lobby.skin-4  .mech-brand h1{--logo-w:150px;}
+  #lobby.skin-5  .mech-brand h1{--logo-w:162px;}
+  #lobby.skin-6  .mech-brand h1{--logo-w:132px;}
+}
+
+/* LOGO 字标：17 下移避免压上边框；7 换高对比深蓝描边版；15 手机端下移避免裁切 */
+#lobby.skin-17 .mech-brand h1{--logo-w:clamp(310px,31vw,440px)!important;--logo-ratio:1200/266!important;}
+@media (max-width:900px){
+  #lobby.skin-15 .mech-head{padding-top:14px!important;}
+  #lobby.skin-15 .mech-brand{margin-top:0!important;}
+  #lobby.skin-15 .mech-brand h1{--logo-w:168px!important;}
+  #lobby.skin-15 .mech-tag{margin:0 0 3px -22px!important;}
+  #lobby.skin-7 .mech-brand h1{--logo-w:150px!important;}
+}
+@media (max-width:900px){
+  #lobby.skin-15 .mech-brand h1{--logo-w:182px!important;filter:brightness(1.18) drop-shadow(0 2px 3px rgba(0,0,0,.85))!important;}
+}
