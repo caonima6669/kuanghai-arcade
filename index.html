@@ -849,6 +849,10 @@ body .d-loadhint{color:#8d959e;}
         <button class="tab" data-cat="格斗">格斗</button>
         <button class="tab" data-cat="过关">过关</button>
         <button class="tab" data-cat="射击">射击</button>
+        <button id="skinFab" class="skin-tab" type="button" aria-label="切换皮肤">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.4a2 2 0 0 0 1.6-3.2 1.8 1.8 0 0 1 1.4-2.8H18a3 3 0 0 0 3-3.1A9 9 0 0 0 12 3z"/><circle cx="7.7" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.3" cy="7.1" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span>换肤</span>
+        </button>
       </nav>
       <span class="mech-vent" aria-hidden="true"></span>
       <span class="mech-hex" aria-hidden="true">
@@ -983,10 +987,6 @@ body .d-loadhint{color:#8d959e;}
 </div>
 
 
-<button id="skinFab" type="button" aria-label="切换皮肤">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.4a2 2 0 0 0 1.6-3.2 1.8 1.8 0 0 1 1.4-2.8H18a3 3 0 0 0 3-3.1A9 9 0 0 0 12 3z"/><circle cx="7.7" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.3" cy="7.1" r="1.1" fill="currentColor" stroke="none"/></svg>
-  <span>换肤</span>
-</button>
 <div id="skinDrawer" class="skin-drawer hidden" aria-hidden="true">
   <div class="skin-panel" role="dialog" aria-modal="true" aria-label="大厅换肤">
     <div class="skin-panel-head">
@@ -1531,7 +1531,11 @@ body .d-loadhint{color:#8d959e;}
     cards[selIdx].classList.add('sel');
     try { cards[selIdx].scrollIntoView({ block:'nearest' }); } catch(e){}
   }
+  var brandH1 = document.querySelector('#lobby .mech-brand h1');
+  if (brandH1 && !brandH1.getAttribute('data-text')) brandH1.setAttribute('data-text', brandH1.textContent.trim());
   grid.querySelectorAll('.game').forEach(function(card){
+    var gt = card.querySelector('.g-title');
+    if (gt && !card.getAttribute('data-name')) card.setAttribute('data-name', gt.textContent.trim());
     card.addEventListener('click', function(){ openDetail(card.getAttribute('data-id')); });
   });
   // 兜底委托：万一上面的直接绑定没有生效（极老内核 / 其它脚本干扰），点卡片和“开始游戏”也能用

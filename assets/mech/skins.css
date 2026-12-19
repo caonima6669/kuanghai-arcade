@@ -7,19 +7,20 @@
    ========================================================= */
 
 /* ---------- 换肤按钮 & 抽屉 ---------- */
-#skinFab{
-  position:fixed;right:18px;bottom:18px;z-index:140;display:flex;align-items:center;gap:6px;
-  padding:9px 14px;border-radius:999px;cursor:pointer;user-select:none;
-  border:1px solid rgba(255,255,255,.28);color:#fff;
-  background:linear-gradient(135deg,#242930,#0d0f12);
-  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;
-  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.2);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  transition:transform .15s,filter .15s;
+/* 换肤按钮：并入顶部导航 tabs，不再悬浮遮挡 */
+#tabs #skinFab{
+  position:static;right:auto;bottom:auto;z-index:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:34px;padding:0 11px;margin:0 0 0 2px;border-radius:999px;cursor:pointer;user-select:none;white-space:nowrap;
+  border:1.5px solid rgba(255,255,255,.55);color:#fff;
+  background:rgba(14,18,28,.5);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;font-weight:800;letter-spacing:.02em;
+  box-shadow:0 0 0 1px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.25);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:transform .15s,filter .15s;transform:none;
 }
-#skinFab svg{width:18px;height:18px;display:block;}
-#skinFab:hover{filter:brightness(1.16);transform:translateY(-1px);}
-#skinFab:active{transform:scale(.96);}
+#tabs #skinFab svg{width:15px;height:15px;display:block;flex:none;}
+#tabs #skinFab:hover{filter:brightness(1.16);transform:translateY(-1px);}
+#tabs #skinFab:active{transform:scale(.96);}
 body.playing #skinFab,body.lock #skinFab,body.playing #skinDrawer{display:none !important;}
 body.mech-game-hide #skinFab{display:none;}
 
@@ -71,8 +72,8 @@ body.mech-game-hide #skinFab{display:none;}
 #lobby .mobile-dock.hide-center{grid-template-columns:repeat(4,minmax(0,1fr)) !important;}
 
 @media (max-width:900px){
-  #skinFab{right:12px;bottom:calc(96px + env(safe-area-inset-bottom));padding:8px 12px;font-size:12px;}
-  #skinFab svg{width:16px;height:16px;}
+  #tabs #skinFab{height:30px;padding:0 8px;font-size:12px;}
+  #tabs #skinFab svg{width:14px;height:14px;}
   .skin-panel{padding:14px 12px 16px;border-radius:16px;}
   .skin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
   .skin-thumb{height:74px;}
@@ -1614,3 +1615,588 @@ body.mech-game-hide #skinFab{display:none;}
   #lobby.skin-15 .pwrap, #lobby.skin-11 .pwrap, #lobby.skin-3 .pwrap,
   #lobby.skin-4 .pwrap, #lobby.skin-5 .pwrap, #lobby.skin-6 .pwrap{padding-bottom:8px;}
 }
+
+/* =========================================================
+   高还原终版：本地字体 + 逐套对照效果图重做
+   ========================================================= */
+@font-face{font-family:"KH Smiley";src:url("../fonts/SmileySans-Oblique.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"KH KuaiLe";src:url("../fonts/ZCOOLKuaiLe-Regular.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"KH Heavy";src:url("../fonts/ZCOOLQingKeHuangYou-Regular.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"KH Brush";src:url("../fonts/MaShanZheng-Regular.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"KH Pixel";src:url("../fonts/zpix.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;}
+
+#lobby .mech-brand h1{position:relative;z-index:0;white-space:nowrap;}
+
+/* 桌面端统一竖版卡片比例（效果图是 4 列竖版海报，不再横向拉宽） */
+@media (min-width:901px){
+  #lobby:not(.skin-17) .grid{width:100%;max-width:900px;margin:0 auto;}
+}
+
+/* ===================== 13 落日合成波 ===================== */
+@media (min-width:901px){
+  #lobby.skin-13 .mech-main{
+    border:2px solid rgba(150,225,255,.62);
+    background:linear-gradient(155deg,rgba(74,30,128,.58),rgba(26,10,64,.74) 50%,rgba(54,18,108,.62));
+    box-shadow:0 0 0 1px rgba(255,86,198,.55),0 0 26px rgba(54,214,255,.4),0 34px 80px rgba(8,2,26,.78),inset 0 0 64px rgba(130,70,255,.28),inset 0 1px 0 rgba(255,255,255,.38);
+  }
+  #lobby.skin-13 .mech-head{height:112px;padding:20px 46px 0;align-items:flex-start;}
+  #lobby.skin-13 .mech-brand{gap:6px;}
+  #lobby.skin-13 .mech-brand h1{
+    font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:clamp(54px,5.5vw,82px);font-weight:900;font-style:normal;
+    line-height:.95;letter-spacing:.02em;transform:skewX(-5deg);
+    background:linear-gradient(180deg,#fff 0%,#ffe9ff 30%,#ff7bd5 55%,#b08bff 78%,#5ce8ff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 0 #230d55) drop-shadow(0 0 14px rgba(255,64,196,.55));
+  }
+  #lobby.skin-13 .mech-brand h1::before{
+    display:block;content:attr(data-text);position:absolute;left:0;top:0;z-index:2;white-space:nowrap;pointer-events:none;
+    color:transparent;-webkit-text-stroke:2.5px #2de2ff;text-shadow:0 0 14px rgba(45,230,255,.85);
+  }
+  #lobby.skin-13 .mech-tag{
+    color:#65e8ff;font-family:"Noto Sans SC",sans-serif;font-size:0;line-height:1;font-weight:800;
+    padding:0 56px;margin-left:10px;height:18px;display:flex;align-items:center;position:relative;
+    text-shadow:0 0 10px rgba(55,225,255,.85);letter-spacing:.28em;
+    background:linear-gradient(#57e8ff,#57e8ff) left center/44px 2px no-repeat,linear-gradient(#57e8ff,#57e8ff) right center/44px 2px no-repeat;
+  }
+  #lobby.skin-13 .mech-tag::after{content:"SYNTHWAVE ARCADE";font-size:14px;letter-spacing:.28em;text-shadow:0 0 10px rgba(55,225,255,.85);}
+  #lobby.skin-13 .tabs{top:56px;left:31%;gap:10px;}
+  #lobby.skin-13 .tab{min-width:64px;height:36px;padding:0 17px;border-radius:999px;font-size:15px;font-weight:700;background:rgba(44,16,96,.55);border:1.5px solid rgba(190,145,255,.55);color:#f5e9ff;box-shadow:0 2px 8px rgba(8,2,26,.35);}
+  #lobby.skin-13 .tab.on{background:linear-gradient(135deg,#ff86dd,#ff4fb0 55%,#ff8a68);color:#fff;border-color:rgba(255,230,255,.9);box-shadow:0 0 16px rgba(255,84,190,.7);}
+  #lobby.skin-13 .mech-search{top:54px;height:38px;border-radius:999px;background:rgba(40,16,88,.58);border:1.5px solid rgba(205,160,255,.55);box-shadow:inset 0 0 10px rgba(70,30,140,.45),0 0 12px rgba(80,190,255,.2);}
+  #lobby.skin-13 .search-inp{font-size:14px;font-weight:600;}
+  #lobby.skin-13 .pwrap{padding:54px 38px 0;}
+  #lobby.skin-13 .poster{border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 16px rgba(255,74,198,.5),0 10px 18px rgba(8,2,26,.65);}
+  #lobby.skin-13 .poster::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:linear-gradient(135deg,#fff0ff,#ff3bc8 28%,#42e8ff 64%,#ffd86b 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;}
+  #lobby.skin-13 .game.sel .poster,#lobby.skin-13 .game:hover .poster{box-shadow:0 0 0 1px #fff,0 0 24px rgba(255,84,200,.85),0 12px 20px rgba(8,2,26,.7);}
+  #lobby.skin-13 .poster .foil{background:linear-gradient(180deg,transparent 48%,rgba(25,8,55,.42) 66%,rgba(18,6,45,.94) 96%);}
+  #lobby.skin-13 .poster .g-title{
+    bottom:9px;left:4px;right:4px;font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:33px;font-weight:900;font-style:normal;letter-spacing:.01em;
+    background:linear-gradient(180deg,#fff 0%,#fff3c4 34%,#ffb84a 56%,#ff5a3d 80%,#ff3c5c 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:0;text-shadow:none;
+    filter:drop-shadow(0 2px 0 #1c0a45) drop-shadow(0 -1px 0 #1c0a45) drop-shadow(1.5px 0 0 #1c0a45) drop-shadow(-1.5px 0 0 #1c0a45) drop-shadow(0 4px 5px rgba(0,0,0,.7));
+  }
+  #lobby.skin-13 .pgarrow{width:50px;height:50px;background:rgba(38,15,86,.62);border:1.5px solid #8fefff;color:#eaffff;box-shadow:0 0 18px rgba(255,76,204,.55),inset 0 0 10px rgba(90,225,255,.5);}
+  #lobby.skin-13 .pg-plate span{font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:22px;color:#f4f0ff;text-shadow:0 0 10px rgba(90,225,255,.75);}
+  #lobby.skin-13 .pg-tri{width:12px;height:12px;background:#6fecff;filter:drop-shadow(0 0 6px #37d8ff);}
+}
+
+/* ===================== 15 酸性荧光 ===================== */
+@media (min-width:901px){
+  #lobby.skin-15 .mech-main{
+    border:2px solid rgba(196,255,30,.55);
+    background:linear-gradient(160deg,rgba(10,12,8,.94),rgba(5,7,5,.96));
+    box-shadow:0 0 0 1px #050604,0 0 28px rgba(176,255,26,.38),0 32px 80px rgba(0,0,0,.8),inset 0 0 56px rgba(160,235,20,.06);
+  }
+  #lobby.skin-15 .mech-head{height:146px;padding:0 46px 0;margin-top:-30px;position:relative;z-index:6;}
+  #lobby.skin-15 .mech-brand{align-items:flex-end;margin-top:0;}
+  #lobby.skin-15 .mech-brand h1{
+    font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:clamp(80px,8.2vw,118px);font-weight:900;font-style:normal;line-height:.9;letter-spacing:.015em;transform:skewX(-9deg);
+    background:linear-gradient(180deg,#fff 0%,#f4fafa 22%,#aab6bd 40%,#5e6a73 49%,#ffffff 57%,#d3dcdf 68%,#8d999f 84%,#eef3f4 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(3px 0 0 #050604) drop-shadow(-3px 0 0 #050604) drop-shadow(0 3px 0 #050604) drop-shadow(0 -3px 0 #050604) drop-shadow(3px 3px 0 #050604) drop-shadow(-3px -3px 0 #050604) drop-shadow(3px -3px 0 #050604) drop-shadow(-3px 3px 0 #050604) drop-shadow(0 8px 0 #050604) drop-shadow(0 13px 10px rgba(0,0,0,.72));
+  }
+  #lobby.skin-15 .mech-brand h1::before{display:none;}
+  #lobby.skin-15 .mech-tag{
+    margin:0 0 8px -66px;padding:12px 28px 8px;background:#c8ff20;color:#080a06;
+    clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);transform:rotate(-5deg);z-index:3;
+    box-shadow:6px 7px 0 rgba(0,0,0,.7);border:0;font-size:0;line-height:1;
+  }
+  #lobby.skin-15 .mech-tag::after{content:"ARCADE";font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:34px;font-weight:900;letter-spacing:.03em;color:#070904;}
+  #lobby.skin-15 .mech-nav-zone{height:48px;padding:0 46px 0 108px;}
+  #lobby.skin-15 .tabs{gap:12px;}
+  #lobby.skin-15 .tab{min-width:76px;height:36px;padding:0 20px;font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:18px;font-weight:900;letter-spacing:.04em;background:rgba(7,9,6,.82);border:1.5px solid #a8dc18;color:#cfff35;box-shadow:inset 0 0 10px rgba(180,255,20,.1);}
+  #lobby.skin-15 .tab.on{background:#c8ff20;color:#080b05;border-color:#e8ff9a;box-shadow:0 0 18px rgba(190,255,30,.62);}
+  #lobby.skin-15 .mech-search{top:36px;height:40px;background:rgba(7,9,6,.82);border:1.5px solid #a8dc18;box-shadow:inset 0 0 12px rgba(180,255,20,.12),0 0 14px rgba(170,240,20,.2);}
+  #lobby.skin-15 .search-btn{color:#c8ff2e;}
+  #lobby.skin-15 .search-inp{font-family:"Noto Sans SC",sans-serif;font-weight:600;}
+  #lobby.skin-15 .grid{max-width:960px;}
+  #lobby.skin-15 .pwrap{padding:2px 46px 0;}
+  #lobby.skin-15 .game{padding:5px 5px 38px;background:linear-gradient(180deg,#11160e,#070a06);border:2px solid rgba(180,235,30,.62);border-radius:12px;box-shadow:0 0 0 1px #030403,0 0 12px rgba(170,240,20,.22),0 9px 16px rgba(0,0,0,.65);}
+  #lobby.skin-15 .poster{border-radius:8px;}
+  #lobby.skin-15 .poster::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(135deg,#e6ff8a,#8fbe18 45%,#c8ff20 70%,#5f7d12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;}
+  #lobby.skin-15 .poster .foil{display:block;background:linear-gradient(180deg,transparent 55%,rgba(5,8,4,.7) 81%,rgba(4,6,3,.96) 100%);}
+  #lobby.skin-15 .poster .g-title{
+    bottom:-37px;height:34px;left:-5px;right:-5px;background:#070a06;border-top:1px solid rgba(190,255,30,.35);
+    font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:28px;font-weight:900;letter-spacing:.02em;color:#d6ff37;text-shadow:0 0 9px rgba(180,255,40,.45);
+  }
+  #lobby.skin-15 .game.sel,#lobby.skin-15 .game:hover{box-shadow:0 0 0 2px #c8ff20,0 0 24px rgba(190,255,30,.68);}
+  #lobby.skin-15 .pgarrow{width:48px;height:48px;background:#c8ff20;color:#070a05;box-shadow:0 0 20px rgba(190,255,30,.65);}
+  #lobby.skin-15 .pg-plate span{font-family:"KH Smiley",sans-serif;font-size:24px;color:#f7f9f4;letter-spacing:.06em;text-shadow:0 0 10px rgba(190,255,30,.45);}
+}
+
+/* ===================== 13 边框加强 ===================== */
+@media (min-width:901px){
+  #lobby.skin-13 .poster::after{padding:3.5px;background:linear-gradient(135deg,#ff8be0 0%,#ff5a4a 34%,#ffd35c 62%,#65e9ff 100%);}
+  #lobby.skin-13 .poster{box-shadow:0 0 0 1px rgba(255,255,255,.45),0 0 18px rgba(255,72,170,.62),0 10px 18px rgba(8,2,26,.65);}
+  #lobby.skin-15 .mech-main::before{display:block!important;content:"";position:absolute;right:-2px;bottom:-2px;width:170px;height:44px;background:linear-gradient(135deg,transparent 0 26%,#c8ff20 26%);clip-path:polygon(30% 0,100% 0,100% 100%,0 100%);z-index:2;pointer-events:none;}
+}
+
+/* ===================== 11 街头涂鸦 ===================== */
+@media (min-width:901px){
+  #lobby.skin-11 .mech-main{background:linear-gradient(180deg,rgba(252,249,241,.97),rgba(240,235,224,.97));border:2px solid #151515;box-shadow:9px 11px 0 #171717,0 28px 60px rgba(0,0,0,.5);}
+  #lobby.skin-11 .mech-head{height:138px;padding:14px 44px 0;}
+  #lobby.skin-11 .mech-brand{flex-direction:row;align-items:flex-end;gap:0;}
+  #lobby.skin-11 .mech-brand h1{
+    font-family:"KH Brush","Ma Shan Zheng",cursive;font-size:clamp(64px,6.4vw,96px);line-height:.9;font-weight:400;letter-spacing:.01em;
+    color:#111;-webkit-text-fill-color:#111;background:none;transform:rotate(-2deg) skewX(-2deg);text-shadow:2px 2px 0 rgba(255,255,255,.65);filter:none;
+  }
+  #lobby.skin-11 .mech-brand h1::before{
+    display:block;content:"";position:absolute;left:-18px;right:auto;width:calc(100% + 44px);top:46%;height:30px;z-index:-1;transform:rotate(-2deg) skewX(-12deg);
+    background:linear-gradient(90deg,rgba(255,176,24,0) 0%,#ffb01a 6%,#ff7d17 42%,#ff3e8e 55%,#2f6bff 82%,rgba(47,107,255,0) 100%);
+    clip-path:polygon(0 24%,4% 6%,96% 0,100% 72%,95% 100%,2% 86%);opacity:.95;
+  }
+  #lobby.skin-11 .mech-tag{
+    display:flex;align-items:center;justify-content:center;margin:0 0 10px 14px;padding:5px 18px 4px;background:#d8f52b;color:#111;
+    border:2px solid #111;box-shadow:3px 3px 0 #111;transform:rotate(-4deg);clip-path:none;z-index:3;
+  }
+  #lobby.skin-11 .mech-tag::after{content:"STREET ARCADE";font-family:"KH KuaiLe","Noto Sans SC",sans-serif;font-size:20px;font-weight:900;letter-spacing:.03em;}
+  #lobby.skin-11 .tabs{top:108px;left:63%;}
+  #lobby.skin-11 .tab{min-width:70px;height:40px;padding:0 10px;font-family:"KH KuaiLe","Noto Sans SC",sans-serif;font-size:22px;background:#fbf7eb;border:1.5px solid #141414;transform:rotate(-2deg);box-shadow:3px 3px 0 #141414;}
+  #lobby.skin-11 .tab.on{background:#ff6a1a;color:#111;}
+  #lobby.skin-11 .mech-search{top:32px;right:38px;width:min(310px,25vw);height:44px;background:#fffdf6;border:2px solid #141414;box-shadow:4px 4px 0 #141414;}
+  #lobby.skin-11 .search-inp{font-weight:700;}
+  #lobby.skin-11 .pwrap{padding:10px 46px 0;}
+  #lobby.skin-11 .grid{max-width:880px;gap:22px 20px;}
+  #lobby.skin-11 .game{
+    padding:9px 9px 42px;background:#fffdf7;border:2px solid #171717;border-radius:2px;
+    box-shadow:6px 7px 0 #1b1b1b;transform:rotate(-.8deg);
+  }
+  #lobby.skin-11 .game:nth-child(even){transform:rotate(.7deg);}
+  #lobby.skin-11 .game.sel,#lobby.skin-11 .game:hover{transform:rotate(0deg) translateY(-3px);box-shadow:8px 10px 0 #1b1b1b;}
+  #lobby.skin-11 .poster img{border:2px solid #111;}
+  #lobby.skin-11 .poster::before{
+    content:"★";top:-12px;right:-10px;font-size:34px;color:#ffd21e;z-index:7;text-shadow:2px 2px 0 #111,-1px -1px 0 #111;
+    background:none;border:0;box-shadow:none;transform:rotate(12deg);
+  }
+  #lobby.skin-11 .poster .g-title{
+    bottom:-36px;height:35px;background:#111;color:#fff;font-family:"KH KuaiLe","Noto Sans SC",sans-serif;
+    font-size:21px;font-weight:400;letter-spacing:.02em;border-top:4px solid #ff7a1a;overflow:hidden;
+  }
+  #lobby.skin-11 .pgarrow{width:64px;height:64px;background:#ff6a1a;border:2.5px solid #111;color:#111;box-shadow:4px 4px 0 #111;}
+  #lobby.skin-11 .pgarrow svg{width:38px;height:38px;}
+  #lobby.skin-11 .pgarrow.left{left:-30px;}
+  #lobby.skin-11 .pgarrow.right{right:-30px;}
+  #lobby.skin-11 .pg-plate{background:#fffdf6;border:2px solid #111;box-shadow:3px 3px 0 #111;}
+  #lobby.skin-11 .pg-plate span{font-family:"KH KuaiLe",sans-serif;font-size:25px;color:#111;}
+}
+
+/* ===================== 10 极光梦境 ===================== */
+@media (min-width:901px){
+  #lobby.skin-10 .mech-main{
+    border:2px solid rgba(188,160,255,.62);
+    background:linear-gradient(155deg,rgba(58,40,116,.56),rgba(26,18,70,.74) 55%,rgba(44,28,100,.62));
+    box-shadow:0 0 0 1px rgba(120,220,255,.42),0 0 28px rgba(156,104,255,.38),0 34px 80px rgba(8,4,30,.72),inset 0 0 60px rgba(120,90,255,.22),inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  #lobby.skin-10 .mech-head{height:114px;padding:20px 46px 0;}
+  #lobby.skin-10 .mech-brand h1{
+    font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:clamp(54px,5.2vw,78px);line-height:.95;font-weight:900;font-style:normal;letter-spacing:.02em;transform:skewX(-5deg);
+    background:linear-gradient(180deg,#fff 0%,#f5e9ff 28%,#d7b6ff 52%,#ff9ee2 76%,#fff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 #2a155e) drop-shadow(0 0 15px rgba(180,110,255,.75));
+  }
+  #lobby.skin-10 .mech-brand h1::before{display:block;content:attr(data-text);position:absolute;left:0;top:0;z-index:2;white-space:nowrap;pointer-events:none;color:transparent;-webkit-text-stroke:2px #a985ff;text-shadow:0 0 12px rgba(180,120,255,.8);}
+  #lobby.skin-10 .mech-tag{padding:0 42px;margin-left:10px;height:18px;display:flex;align-items:center;color:#9fe9ff;background:linear-gradient(#9fe9ff,#9fe9ff) left center/32px 1.5px no-repeat,linear-gradient(#9fe9ff,#9fe9ff) right center/32px 1.5px no-repeat;text-shadow:0 0 10px rgba(120,225,255,.8);}
+  #lobby.skin-10 .mech-tag::after{content:"AURORA ARCADE";font-size:14px;letter-spacing:.3em;color:#a9e8ff;text-shadow:0 0 10px rgba(120,225,255,.8);}
+  #lobby.skin-10 .tabs{top:56px;left:31%;gap:10px;}
+  #lobby.skin-10 .tab{min-width:64px;height:36px;padding:0 17px;border-radius:999px;font-size:15px;font-weight:700;background:rgba(46,26,98,.55);border:1.5px solid rgba(190,158,255,.55);color:#f2e9ff;}
+  #lobby.skin-10 .tab.on{background:linear-gradient(135deg,#ff9be3,#b088ff 58%,#7fd8ff);color:#fff;border-color:#f4e7ff;box-shadow:0 0 16px rgba(172,120,255,.7);}
+  #lobby.skin-10 .mech-search{top:54px;height:38px;border-radius:999px;background:rgba(42,26,92,.58);border:1.5px solid rgba(190,160,255,.55);box-shadow:inset 0 0 10px rgba(80,50,150,.4),0 0 12px rgba(100,190,255,.2);}
+  #lobby.skin-10 .pwrap{padding:54px 38px 0;}
+  #lobby.skin-10 .poster{border-radius:15px;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 16px rgba(148,104,255,.55),0 10px 18px rgba(8,4,30,.65);}
+  #lobby.skin-10 .poster::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;background:linear-gradient(135deg,#f1d9ff,#8f6bff 35%,#55dfff 70%,#ff96e4);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;}
+  #lobby.skin-10 .poster .g-title{
+    bottom:10px;font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:29px;font-weight:900;letter-spacing:.02em;color:#fff;-webkit-text-stroke:0;text-shadow:none;
+    filter:drop-shadow(0 2px 0 #241553) drop-shadow(0 0 2px #241553) drop-shadow(0 0 10px rgba(170,120,255,.65));
+  }
+  #lobby.skin-10 .pgarrow{width:50px;height:50px;border:1.5px solid #a9e4ff;background:rgba(48,28,104,.65);color:#eafaff;box-shadow:0 0 18px rgba(160,110,255,.6),inset 0 0 10px rgba(120,210,255,.45);}
+  #lobby.skin-10 .pg-plate span{font-family:"KH Smiley",sans-serif;font-size:22px;color:#f4efff;text-shadow:0 0 10px rgba(160,180,255,.8);}
+  #lobby.skin-10 .pg-tri{background:#9fdcff;filter:drop-shadow(0 0 6px #8fbcff);}
+}
+
+/* ===================== 7 千禧金属 ===================== */
+@media (min-width:901px){
+  #lobby.skin-7 .mech-main{
+    border:2px solid rgba(255,255,255,.85);
+    background:linear-gradient(160deg,rgba(228,235,245,.30),rgba(150,166,190,.20) 50%,rgba(236,241,250,.28));
+    box-shadow:0 0 0 1px rgba(255,255,255,.55),0 10px 0 rgba(255,255,255,.22),0 34px 70px rgba(54,64,84,.5),0 0 36px rgba(180,220,255,.5),inset 0 2px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(255,255,255,.5),inset 0 0 48px rgba(255,255,255,.2);
+    backdrop-filter:blur(10px) saturate(1.15);
+  }
+  #lobby.skin-7 .mech-head{height:114px;padding:18px 46px 0;}
+  #lobby.skin-7 .mech-brand h1{
+    font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:clamp(54px,5.2vw,78px);line-height:.95;font-weight:900;font-style:normal;letter-spacing:.02em;transform:skewX(-6deg);
+    background:linear-gradient(180deg,#fff 0%,#eef4fb 22%,#8b97a8 42%,#ffffff 54%,#aab6c5 76%,#f7fbff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(2px 0 0 #4c5869) drop-shadow(-2px 0 0 #4c5869) drop-shadow(0 2px 0 #4c5869) drop-shadow(0 -2px 0 #4c5869) drop-shadow(0 5px 0 #3b4655) drop-shadow(0 10px 12px rgba(40,50,68,.55));
+  }
+  #lobby.skin-7 .mech-brand h1::before{display:none;}
+  #lobby.skin-7 .mech-tag{margin-left:12px;height:22px;display:flex;align-items:center;color:#33445e;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:0 16px;text-shadow:0 1px 0 rgba(255,255,255,.7);box-shadow:0 2px 6px rgba(70,86,110,.2);}
+  #lobby.skin-7 .mech-tag::after{content:"✦ ARCADE 2000 ✦";font-size:12px;letter-spacing:.22em;color:#33445e;text-shadow:0 1px 0 rgba(255,255,255,.7);}
+  #lobby.skin-7 .tabs{top:58px;left:31%;gap:10px;}
+  #lobby.skin-7 .tab{min-width:64px;height:36px;padding:0 17px;border-radius:999px;font-size:15px;font-weight:800;background:rgba(255,255,255,.62);border:1.5px solid rgba(255,255,255,.95);color:#2f3f58;text-shadow:0 1px 0 rgba(255,255,255,.65);box-shadow:0 2px 6px rgba(80,96,118,.22);}
+  #lobby.skin-7 .tab.on{background:linear-gradient(135deg,#3f4f69,#7b8ba3 48%,#3b4a62);color:#fff;border-color:#dfe8f5;text-shadow:0 1px 2px #1c2636;box-shadow:0 3px 0 rgba(60,76,100,.45),0 0 16px rgba(255,255,255,.75);}
+  #lobby.skin-7 .mech-search{top:56px;height:38px;border-radius:999px;background:rgba(255,255,255,.24);border:1.5px solid rgba(255,255,255,.8);box-shadow:inset 0 2px 6px rgba(255,255,255,.5),0 3px 10px rgba(58,70,92,.3);}
+  #lobby.skin-7 .search-inp{color:#223046;font-weight:700;} #lobby.skin-7 .search-inp::placeholder{color:#445467;}
+  #lobby.skin-7 .search-btn{color:#26364c;}
+  #lobby.skin-7 .pwrap{padding:54px 38px 0;}
+  #lobby.skin-7 .poster{border-radius:16px;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(120,138,164,.55),0 7px 0 rgba(255,255,255,.38),0 14px 22px rgba(48,60,82,.45),inset 0 2px 0 #fff;overflow:hidden;}
+  #lobby.skin-7 .poster::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),inset 0 0 16px rgba(190,225,255,.45);pointer-events:none;z-index:3;}
+  #lobby.skin-7 .poster .g-title{
+    bottom:8px;font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:29px;font-weight:900;letter-spacing:.02em;
+    background:linear-gradient(180deg,#fff 0%,#eaf2fb 38%,#8795a8 58%,#fff 72%,#b7c4d3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;text-shadow:none;
+    filter:drop-shadow(0 2px 0 #2c394d) drop-shadow(0 0 2px #2c394d) drop-shadow(0 4px 6px rgba(20,30,46,.6));
+  }
+  #lobby.skin-7 .pgarrow{width:50px;height:50px;background:rgba(64,78,102,.62);border:2px solid rgba(255,255,255,.95);color:#fff;box-shadow:0 4px 0 rgba(255,255,255,.45),0 0 16px rgba(255,255,255,.55),inset 0 2px 6px rgba(255,255,255,.7);text-shadow:0 1px 3px #1e2a3c;}
+  #lobby.skin-7 .pg-plate span{font-family:"KH Smiley",sans-serif;font-size:22px;color:#25344c;text-shadow:0 1px 0 rgba(255,255,255,.85),0 2px 3px rgba(44,56,78,.35);}
+  #lobby.skin-7 .pg-tri{background:#33445e;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7));}
+}
+
+/* ===================== 8 黑红和风 ===================== */
+@media (min-width:901px){
+  #lobby.skin-8 .mech-main{
+    border:1.5px solid rgba(160,44,34,.72);
+    background:linear-gradient(155deg,rgba(18,8,7,.9),rgba(8,4,4,.94) 55%,rgba(24,7,6,.92));
+    box-shadow:0 0 0 1px rgba(212,58,40,.3),0 0 30px rgba(180,30,20,.32),0 34px 80px rgba(0,0,0,.82),inset 0 0 56px rgba(120,18,12,.25);
+  }
+  #lobby.skin-8 .mech-head{height:122px;padding:18px 46px 0;}
+  #lobby.skin-8 .mech-brand{align-items:center;gap:16px;}
+  #lobby.skin-8 .mech-brand h1{
+    font-family:"KH Brush","Ma Shan Zheng",cursive;font-size:clamp(66px,6.4vw,96px);line-height:.9;font-weight:400;letter-spacing:.02em;
+    color:#fff;-webkit-text-fill-color:#fff;background:none;text-shadow:4px 4px 0 #8a1410,7px 7px 0 #050202;filter:drop-shadow(0 0 10px rgba(210,50,36,.35));
+  }
+  #lobby.skin-8 .mech-brand h1::before{display:block;content:"";position:absolute;left:-12px;right:auto;width:calc(100% + 22px);bottom:12%;height:11px;z-index:-1;background:linear-gradient(90deg,transparent,#a81a14 12%,#67100d 85%,transparent);transform:rotate(-1.5deg);}
+  #lobby.skin-8 .mech-tag{
+    width:56px;height:56px;padding:0;margin:0 0 4px 2px;display:flex;align-items:center;justify-content:center;font-size:0!important;overflow:hidden;line-height:1;
+    background:#b21b15;border:2px solid #e35b44;color:#fff;transform:rotate(-4deg);box-shadow:3px 3px 0 rgba(0,0,0,.6);clip-path:none;
+  }
+  #lobby.skin-8 .mech-tag::after{content:"游";font-family:"KH Brush",cursive;font-size:40px;line-height:1;letter-spacing:0;color:#fff;}
+  #lobby.skin-8 .tabs{top:56px;left:47%;gap:8px;}
+  #lobby.skin-8 .tab{min-width:58px;height:32px;padding:0 10px;border:0;border-radius:0;background:transparent;color:#f0e4dc;font-family:"Noto Serif SC","Songti SC",serif;font-size:16px;font-weight:700;letter-spacing:.1em;box-shadow:none;}
+  #lobby.skin-8 .tab.on{background:none;color:#ffdfc4;border-bottom:2px solid #d63b26;box-shadow:0 2px 0 rgba(214,59,38,.35);}
+  #lobby.skin-8 .mech-search{top:44px;height:38px;border-radius:0;background:rgba(28,8,7,.75);border:1px solid rgba(190,72,54,.6);box-shadow:inset 0 0 12px rgba(130,20,14,.35);}
+  #lobby.skin-8 .search-inp{font-family:"Noto Serif SC",serif;font-size:14px;color:#f4e7de;} #lobby.skin-8 .search-inp::placeholder{color:#c9a79d;}
+  #lobby.skin-8 .search-btn{color:#e7b7a8;}
+  #lobby.skin-8 .pwrap{padding:58px 38px 0;}
+  #lobby.skin-8 .poster{border-radius:2px;border:1px solid #8d2b20;box-shadow:0 0 0 1px #2a0d0a,0 0 0 4px rgba(40,12,10,.85),0 0 16px rgba(170,34,24,.35),0 10px 18px rgba(0,0,0,.75);overflow:hidden;}
+  #lobby.skin-8 .poster::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,190,160,.18),inset 0 0 18px rgba(60,10,8,.45);pointer-events:none;z-index:3;}
+  #lobby.skin-8 .poster .foil{background:linear-gradient(180deg,transparent 50%,rgba(12,3,3,.55) 72%,rgba(8,2,2,.96) 96%);}
+  #lobby.skin-8 .poster .g-title{
+    bottom:9px;font-family:"KH Brush",cursive;font-size:35px;font-weight:400;letter-spacing:.03em;color:#fff8f2;-webkit-text-stroke:0;text-shadow:2px 2px 0 #5c0f0b,0 0 8px rgba(0,0,0,.95);
+  }
+  #lobby.skin-8 .pgarrow{width:48px;height:48px;border:1.5px solid rgba(214,78,56,.65);background:rgba(40,8,7,.7);color:#f6d8ca;box-shadow:0 0 14px rgba(190,40,28,.4);}
+  #lobby.skin-8 .pg-plate span{font-family:"KH Brush",serif;font-size:24px;color:#f7e8da;text-shadow:0 0 8px rgba(196,60,40,.5);}
+  #lobby.skin-8 .pg-tri{background:#c63a26;filter:drop-shadow(0 0 5px rgba(210,64,40,.8));}
+}
+
+/* ===================== 1 霓虹街机 ===================== */
+@media (min-width:901px){
+  #lobby.skin-1 .mech-main{
+    border:2px solid rgba(86,222,255,.62);
+    background:linear-gradient(155deg,rgba(10,24,66,.62),rgba(6,12,42,.8) 55%,rgba(10,22,58,.68));
+    box-shadow:0 0 0 1px rgba(255,72,208,.32),0 0 28px rgba(40,208,255,.38),0 34px 80px rgba(0,4,20,.82),inset 0 0 56px rgba(40,120,220,.25),inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  #lobby.skin-1 .mech-head{height:112px;padding:20px 46px 0;}
+  #lobby.skin-1 .mech-brand h1{
+    font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:clamp(54px,5.2vw,78px);line-height:.95;font-weight:900;font-style:normal;letter-spacing:.02em;transform:skewX(-5deg);
+    background:linear-gradient(180deg,#fff 0%,#b8f2ff 30%,#5fdcff 52%,#ff9de6 78%,#fff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 #071236) drop-shadow(0 0 14px rgba(50,210,255,.7));
+  }
+  #lobby.skin-1 .mech-brand h1::before{display:block;content:attr(data-text);position:absolute;left:0;top:0;z-index:2;white-space:nowrap;pointer-events:none;color:transparent;-webkit-text-stroke:2px #32d8ff;text-shadow:0 0 12px rgba(50,216,255,.85);}
+  #lobby.skin-1 .mech-tag{padding:0 42px;margin-left:10px;height:18px;display:flex;align-items:center;color:#72e8ff;background:linear-gradient(#5adfff,#5adfff) left center/32px 1.5px no-repeat,linear-gradient(#5adfff,#5adfff) right center/32px 1.5px no-repeat;}
+  #lobby.skin-1 .mech-tag::after{content:"ARCADE HALL";font-size:14px;letter-spacing:.3em;color:#8eeaff;text-shadow:0 0 10px rgba(60,220,255,.85);}
+  #lobby.skin-1 .tabs{top:54px;left:31%;gap:10px;}
+  #lobby.skin-1 .tab{min-width:64px;height:36px;padding:0 17px;border-radius:999px;font-size:15px;font-weight:700;background:rgba(14,36,88,.55);border:1.5px solid rgba(90,208,255,.5);color:#dff7ff;}
+  #lobby.skin-1 .tab.on{background:linear-gradient(135deg,#39d7ff,#3f86ff 58%,#7a6cff);color:#fff;border-color:#c9f5ff;box-shadow:0 0 16px rgba(50,200,255,.68);}
+  #lobby.skin-1 .mech-search{top:52px;height:38px;border-radius:999px;background:rgba(10,28,74,.6);border:1.5px solid rgba(90,205,255,.52);box-shadow:inset 0 0 10px rgba(20,80,160,.4),0 0 12px rgba(60,200,255,.2);}
+  #lobby.skin-1 .pwrap{padding:52px 38px 0;}
+  #lobby.skin-1 .poster{border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 16px rgba(55,200,255,.48),0 10px 18px rgba(0,4,22,.68);}
+  #lobby.skin-1 .poster::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;background:linear-gradient(135deg,#6df3ff,#5d8cff 38%,#b079ff 68%,#ff9a62);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;}
+  #lobby.skin-1 .poster .g-title{
+    bottom:10px;font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:29px;font-weight:900;letter-spacing:.02em;color:#fff;-webkit-text-stroke:0;text-shadow:none;
+    background:linear-gradient(180deg,#fff 0%,#d6f7ff 38%,#69dcff 72%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 #061238) drop-shadow(0 0 2px #061238) drop-shadow(0 0 10px rgba(60,210,255,.6));
+  }
+  #lobby.skin-1 .pgarrow{width:50px;height:50px;border:1.5px solid #7ee8ff;background:rgba(10,28,78,.68);color:#eafcff;box-shadow:0 0 18px rgba(45,200,255,.6),inset 0 0 10px rgba(60,200,255,.4);}
+  #lobby.skin-1 .pg-plate span{font-family:"KH Smiley",sans-serif;font-size:22px;color:#f2fbff;text-shadow:0 0 10px rgba(60,210,255,.85);}
+  #lobby.skin-1 .pg-tri{background:#74e9ff;filter:drop-shadow(0 0 6px #35cfff);}
+}
+
+/* ===================== 3 黑金典藏 ===================== */
+@media (min-width:901px){
+  #lobby.skin-3 .mech-main{background:linear-gradient(155deg,rgba(24,22,18,.95),rgba(9,8,7,.97) 55%,rgba(20,17,12,.95));border:1px solid rgba(206,172,112,.55);box-shadow:0 0 0 1px rgba(0,0,0,.9),0 0 34px rgba(204,160,82,.16),0 32px 74px rgba(0,0,0,.8),inset 0 0 60px rgba(200,150,80,.06);}
+  #lobby.skin-3 .mech-head{height:110px;padding:20px 48px 0;}
+  #lobby.skin-3 .mech-brand{gap:8px;}
+  #lobby.skin-3 .mech-brand h1{
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:clamp(46px,4.5vw,66px);font-weight:700;letter-spacing:.18em;
+    background:linear-gradient(180deg,#fff7e4 0%,#efd9aa 38%,#c9a15e 68%,#8f6b37 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000) drop-shadow(0 0 14px rgba(214,174,102,.22));
+  }
+  #lobby.skin-3 .mech-tag{padding:0 0 0 8px;margin:0;color:#cbb083;}
+  #lobby.skin-3 .mech-tag::after{content:"ARCADE ARCHIVE";font-family:"Times New Roman","Noto Serif SC",serif;font-size:13px;letter-spacing:.44em;color:#cbb083;}
+  #lobby.skin-3 .tabs{top:52px;left:40%;gap:10px;}
+  #lobby.skin-3 .tab{font-size:17px;letter-spacing:.14em;color:#958873;}
+  #lobby.skin-3 .tab.on{color:#f1ddb4;}
+  #lobby.skin-3 .mech-search{top:46px;right:44px;}
+  #lobby.skin-3 .pwrap{padding:50px 46px 0;}
+  #lobby.skin-3 .grid{max-width:880px;gap:24px 26px;}
+  #lobby.skin-3 .poster{border-radius:2px;box-shadow:0 0 0 1px #c9a35c,0 0 0 2px #1a140b,0 10px 22px rgba(0,0,0,.65);}
+  #lobby.skin-3 .poster::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,234,196,.35);pointer-events:none;}
+  #lobby.skin-3 .poster .g-title{
+    bottom:-35px;height:32px;font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;font-weight:600;letter-spacing:.1em;color:#f2e3c6;text-shadow:0 1px 2px #000;
+  }
+  #lobby.skin-3 .pgarrow{width:26px;height:52px;color:#d9b878;opacity:.9;}
+  #lobby.skin-3 .pgarrow svg{width:26px;height:52px;}
+  #lobby.skin-3 .pg-plate span{font-family:"Noto Serif SC",serif;font-size:19px;color:#ead9b8;letter-spacing:.22em;}
+  #lobby.skin-3 .pg-tri{display:block;width:8px;height:8px;background:#c8a25f;filter:none;}
+}
+
+/* ===================== 4 日式杂志 ===================== */
+@media (min-width:901px){
+  #lobby.skin-4 .mech-main{
+    background:linear-gradient(180deg,rgba(250,244,232,.96),rgba(238,228,208,.97));border:2px solid #1f1a14;
+    box-shadow:10px 12px 0 rgba(45,34,22,.32),0 30px 64px rgba(40,28,12,.4),inset 0 0 70px rgba(160,120,70,.14);
+  }
+  #lobby.skin-4 .mech-head{height:140px;padding:16px 46px 0;}
+  #lobby.skin-4 .mech-brand h1{
+    font-family:"KH Brush","Ma Shan Zheng",cursive;font-size:clamp(72px,7.2vw,108px);line-height:.86;font-weight:400;letter-spacing:.01em;transform:rotate(-2deg) skewX(-3deg);
+    color:#12100d;-webkit-text-fill-color:#12100d;background:none;text-shadow:3px 3px 0 rgba(255,255,255,.45),5px 6px 0 rgba(31,26,20,.22);
+  }
+  #lobby.skin-4 .mech-brand h1::before{
+    display:block;content:"";position:absolute;left:-20px;right:auto;width:calc(100% + 46px);top:12%;height:74%;z-index:-1;transform:rotate(-2deg);
+    background:linear-gradient(90deg,#e24130 0 44%,#2957cc 44% 100%);
+    clip-path:polygon(1% 12%,99% 0,97% 88%,3% 100%);opacity:.94;
+  }
+  #lobby.skin-4 .mech-brand h1::after{
+    display:block;content:"";position:absolute;left:-26px;top:22%;width:120%;height:56%;z-index:-2;transform:rotate(2deg);
+    background:repeating-linear-gradient(90deg,rgba(31,26,20,.28) 0 2px,transparent 2px 9px);opacity:.5;
+  }
+  #lobby.skin-4 .mech-tag{
+    right:48px;bottom:18px;color:#1c1812;font-family:"Courier New",monospace;font-size:20px;font-weight:900;letter-spacing:.03em;
+    background:#f8efdc;border:1.5px solid #1c1812;padding:4px 10px 3px;box-shadow:3px 3px 0 #1c1812;transform:rotate(1.5deg);
+  }
+  #lobby.skin-4 .mech-tag::after{content:"ARCADE HALL · VOL.01";font-size:19px;letter-spacing:.02em;color:#1c1812;}
+  #lobby.skin-4 .mech-nav-zone{padding:0 46px;height:50px;}
+  #lobby.skin-4 .tab{min-width:86px;height:38px;background:#f8f1e2;border:1.5px solid #1c1812;border-radius:3px;font-family:"Noto Sans SC",sans-serif;font-size:17px;font-weight:800;box-shadow:3px 3px 0 rgba(28,24,18,.28);transform:rotate(-1deg);}
+  #lobby.skin-4 .tab:nth-child(even){transform:rotate(1.2deg);}
+  #lobby.skin-4 .tab.on{background:#c9372c;color:#fff7ea;border-color:#1c1812;}
+  #lobby.skin-4 .mech-search{top:2px;height:40px;background:#fdf8ee;border:2px solid #1c1812;border-radius:2px;box-shadow:4px 4px 0 #1c1812;}
+  #lobby.skin-4 .pwrap{padding:8px 40px 0;}
+  #lobby.skin-4 .grid{max-width:880px;gap:20px 20px;}
+  #lobby.skin-4 .game{
+    padding:8px 8px 42px;background:#fffdf7;border:1.5px solid #1c1812;border-radius:1px;box-shadow:6px 7px 0 rgba(28,24,18,.28);
+    transform:rotate(-.7deg);position:relative;
+  }
+  #lobby.skin-4 .game:nth-child(even){transform:rotate(.6deg);}
+  #lobby.skin-4 .game::after{
+    display:flex!important;align-items:center;justify-content:center;content:attr(data-name);position:absolute;left:8px;right:8px;bottom:78px;z-index:5;pointer-events:none;text-align:center;
+    font-family:"KH Heavy","Noto Sans SC",sans-serif;font-size:21px;line-height:1;color:#fff;letter-spacing:.01em;
+    -webkit-text-stroke:1.5px #17130f;text-shadow:3px 3px 0 #d53728,0 0 2px #17130f;
+    white-space:nowrap;overflow:hidden;transform:rotate(-1.5deg);filter:none;opacity:1;background:none;height:auto;transition:none;
+  }
+  #lobby.skin-4 .poster img{border:1.5px solid #1c1812;}
+  #lobby.skin-4 .poster::before{width:30px;height:30px;line-height:30px;font-size:16px;top:-10px;left:-10px;background:#c9372c;border:1.5px solid #1c1812;}
+  #lobby.skin-4 .poster .g-title{
+    bottom:-37px;height:34px;font-family:"Noto Sans SC",sans-serif;font-size:20px;font-weight:800;letter-spacing:.04em;color:#1d1813;
+  }
+  #lobby.skin-4 .pgarrow{width:48px;height:48px;background:#1c1812;border:2px solid #f4ead8;color:#f4ead8;box-shadow:3px 3px 0 rgba(28,24,18,.35);}
+  #lobby.skin-4 .pgarrow.left{left:-6px;}
+  #lobby.skin-4 .pgarrow.right{right:-6px;}
+  #lobby.skin-4 .pg-plate span{font-family:"Courier New",monospace;font-size:19px;color:#1d1813;}
+}
+
+/* ===================== 5 美式复古 ===================== */
+@media (min-width:901px){
+  #lobby.skin-5 .mech-main{
+    background:linear-gradient(180deg,#fff9e8,#f7e9c9);border:3px solid #16264a;
+    box-shadow:0 0 0 3px #fff8e6,0 0 0 6px #16264a,0 0 0 14px rgba(255,246,222,.25),0 30px 64px rgba(40,28,8,.45);
+  }
+  #lobby.skin-5 .mech-head{height:120px;padding:16px 46px 0;}
+  #lobby.skin-5 .mech-brand{gap:2px;}
+  #lobby.skin-5 .mech-brand h1{
+    font-family:"KH Heavy","Noto Sans SC",sans-serif;font-size:clamp(60px,6vw,88px);line-height:.94;font-weight:400;letter-spacing:.01em;transform:rotate(-2deg);
+    background:linear-gradient(90deg,#e4402e 0 20%,#189d9a 20% 40%,#ffcb24 40% 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 #16264a) drop-shadow(0 0 0 #16264a);
+  }
+  #lobby.skin-5 .mech-brand h1::before{display:block;content:attr(data-text);position:absolute;left:0;top:0;z-index:2;white-space:nowrap;pointer-events:none;color:transparent;-webkit-text-stroke:3.5px #16264a;}
+  #lobby.skin-5 .mech-brand::after{color:#ffcb24;font-size:32px;transform:translateY(-26px) rotate(12deg);-webkit-text-stroke:2px #16264a;}
+  #lobby.skin-5 .mech-tag{display:none!important;}
+  #lobby.skin-5 .mech-tag::after{content:"POP ARCADE";font-family:"KH KuaiLe",sans-serif;font-size:18px;color:#16264a;letter-spacing:.03em;}
+  #lobby.skin-5 .mech-nav-zone{top:52px;left:33%;height:40px;}
+  #lobby.skin-5 .tab{min-width:68px;height:36px;padding:0 16px;background:#fffaf0;border:2px solid #16264a;color:#16264a;box-shadow:2px 3px 0 #16264a;font-size:16px;font-weight:800;}
+  #lobby.skin-5 .tab.on{background:#16264a;color:#ffd84a;}
+  #lobby.skin-5 .mech-search{top:50px;right:40px;height:40px;background:#fffaf0;border:2px solid #16264a;box-shadow:3px 4px 0 #16264a;}
+  #lobby.skin-5 .pwrap{padding:54px 40px 0;}
+  #lobby.skin-5 .grid{max-width:880px;gap:20px 20px;}
+  #lobby.skin-5 .game{padding:6px 6px 38px;border:2.5px solid #16264a;border-radius:15px;box-shadow:0 7px 0 var(--card-shadow-c,#1d9c9a),0 11px 16px rgba(40,30,10,.22);}
+  #lobby.skin-5 .poster{border-radius:10px;}
+  #lobby.skin-5 .poster img{border-radius:10px;}
+  #lobby.skin-5 .game .poster .g-title{
+    bottom:-36px;height:33px;font-family:"KH KuaiLe","Noto Sans SC",sans-serif;font-size:24px;font-weight:400;color:#16264a;letter-spacing:.02em;text-shadow:none;
+  }
+  #lobby.skin-5 .game::before{display:block!important;content:"★";position:absolute;right:6px;top:-13px;z-index:6;color:#ffcb24;font-size:21px;line-height:1;-webkit-text-stroke:1.5px #16264a;transform:rotate(10deg);pointer-events:none;}
+  #lobby.skin-5 .pgarrow{width:54px;height:54px;background:#e4402e;border:2.5px solid #16264a;color:#fff9e8;box-shadow:3px 4px 0 #16264a;}
+  #lobby.skin-5 .pgarrow.right{background:#189d9a;}
+  #lobby.skin-5 .pg-plate{background:#fff9e8;border:2px solid #16264a;box-shadow:3px 3px 0 #16264a;clip-path:none;border-radius:999px;min-width:112px;}
+  #lobby.skin-5 .pg-plate span{font-family:"KH KuaiLe",sans-serif;font-size:22px;color:#16264a;text-shadow:none;}
+  #lobby.skin-5 .pg-tri{display:block;background:#16264a;filter:none;}
+}
+
+/* ===================== 6 像素复古 ===================== */
+@media (min-width:901px){
+  #lobby.skin-6 .mech-main{
+    background:linear-gradient(155deg,rgba(12,16,52,.94),rgba(7,8,30,.96));border:3px solid #39e8ff;
+    box-shadow:0 0 0 4px #692dff,0 0 0 7px #0a0d28,0 0 30px rgba(50,220,255,.45),inset 0 0 50px rgba(50,100,255,.16);
+  }
+  #lobby.skin-6 .mech-head{height:118px;padding:16px 44px 0;align-items:flex-start;}
+  #lobby.skin-6 .mech-brand{align-items:flex-end;gap:14px;position:relative;}
+  #lobby.skin-6 .mech-brand h1{
+    font-family:"KH Pixel","Courier New",monospace;font-size:clamp(52px,5.6vw,84px);line-height:1.05;font-weight:400;letter-spacing:.04em;transform:none;
+    background:linear-gradient(180deg,#8ff5ff 0%,#2edfff 45%,#ffe44a 55%,#ffd02e 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(4px 4px 0 #7024e8) drop-shadow(0 0 12px rgba(52,222,255,.55));
+  }
+  #lobby.skin-6 .mech-tag{position:absolute;left:4px;top:calc(100% + 3px);padding:0;margin:0;color:#ff5fd8;text-shadow:2px 2px 0 #43106e;}
+  #lobby.skin-6 .mech-tag::after{content:"CREDIT 01";font-family:"KH Pixel",monospace;font-size:17px;letter-spacing:.08em;color:#ff5fd8;text-shadow:2px 2px 0 #43106e;}
+  #lobby.skin-6 .mech-nav-zone{top:40px;left:34%;height:40px;}
+  #lobby.skin-6 .tabs{top:40px;left:40%;gap:8px;}
+  #lobby.skin-6 .tab{min-width:68px;height:34px;padding:0 14px;border-radius:2px;background:rgba(10,18,54,.9);border:2px solid #35b8ff;color:#9ff0ff;font-family:"KH Pixel",monospace;font-size:16px;box-shadow:3px 3px 0 #5926cf;}
+  #lobby.skin-6 .tab.on{background:#ffe14a;color:#15102c;border-color:#fff4a2;box-shadow:3px 3px 0 #ff3fd4;}
+  #lobby.skin-6 .mech-search{top:38px;height:38px;background:rgba(9,15,48,.92);border:2px solid #35dfff;box-shadow:3px 3px 0 #5926cf;border-radius:0;clip-path:none;}
+  #lobby.skin-6 .search-inp{font-family:"KH Pixel",monospace;font-size:14px;color:#bff5ff;}
+  #lobby.skin-6 .pwrap{padding:54px 38px 0;}
+  #lobby.skin-6 .grid{max-width:880px;gap:18px 18px;}
+  #lobby.skin-6 .game{
+    padding:6px 6px 37px;background:#11183f;border:3px solid #35e6ff;border-radius:0;
+    clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+    box-shadow:inset 0 0 0 2px #4b24c4,5px 5px 0 #6a2ee0;filter:none;
+  }
+  #lobby.skin-6 .game:nth-child(even){border-color:#b56bff;box-shadow:inset 0 0 0 2px #1c3a9e,5px 5px 0 #2cbfe8;}
+  #lobby.skin-6 .poster img{border:2px solid #2d6fe0;}
+  #lobby.skin-6 .game .poster .g-title{
+    bottom:-35px;height:32px;font-family:"KH Pixel","Courier New",monospace;font-size:18px;letter-spacing:0;font-weight:400;letter-spacing:.03em;color:#ffe14a;
+    text-shadow:2px 2px 0 #6b2ad4,3px 3px 0 #081026;
+  }
+  #lobby.skin-6 .pgarrow{width:46px;height:46px;border-radius:0;background:#101a4a;border:2px solid #35e6ff;color:#7ff0ff;box-shadow:4px 4px 0 #6a2ee0;clip-path:none;}
+  #lobby.skin-6 .pgarrow svg{width:24px;height:24px;}
+  #lobby.skin-6 .pg-plate{background:#111a48;border:2px solid #35e6ff;box-shadow:3px 3px 0 #6a2ee0;clip-path:none;border-radius:0;min-width:120px;}
+  #lobby.skin-6 .pg-plate span{font-family:"KH Pixel",monospace;font-size:20px;color:#ffe14a;letter-spacing:.06em;text-shadow:2px 2px 0 #6a2ee0;}
+  #lobby.skin-6 .pg-plate span::before{content:"PAGE ";}
+  #lobby.skin-6 .pg-tri{display:block;background:#ff5fd8;width:10px;height:10px;filter:none;}
+}
+
+/* ===================== 换肤按钮并入导航：逐套配色 ===================== */
+  #lobby.skin-17 .tabs #skinFab{height:38px;border-color:rgba(255,150,50,.65);color:#ffc06a;background:linear-gradient(180deg,#3b4249,#20252a);box-shadow:0 0 10px rgba(255,120,20,.25),inset 0 1px 0 rgba(255,255,255,.2);}
+  #lobby.skin-13 .tabs #skinFab{border-color:rgba(255,225,255,.9);color:#fff;background:linear-gradient(135deg,#ff86dd,#ff4fb0 55%,#ff8a68);box-shadow:0 0 14px rgba(255,84,190,.55);text-shadow:0 1px 2px rgba(90,10,70,.5);}
+  #lobby.skin-15 .tabs #skinFab{height:36px;border-color:#e8ff9a;color:#080b05;background:#c8ff20;font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:18px;font-weight:900;box-shadow:0 0 16px rgba(190,255,30,.5);backdrop-filter:none;}
+  #lobby.skin-11 .tabs #skinFab{height:38px;padding:0 12px;border:2px solid #141414;border-radius:0;color:#111;background:#ff6a1a;font-family:"KH KuaiLe","Noto Sans SC",sans-serif;font-size:20px;font-weight:900;clip-path:polygon(3% 8%,97% 0,100% 90%,2% 100%);transform:rotate(-2deg);box-shadow:3px 3px 0 #141414;backdrop-filter:none;}
+  #lobby.skin-10 .tabs #skinFab{height:36px;border-color:#c7a8ff;color:#f3eaff;background:rgba(46,26,98,.65);box-shadow:0 0 14px rgba(160,110,255,.45);}
+  #lobby.skin-7 .tabs #skinFab{height:36px;border-color:#fff;color:#2f3f58;background:rgba(255,255,255,.72);box-shadow:0 2px 6px rgba(80,96,118,.25);text-shadow:0 1px 0 rgba(255,255,255,.7);}
+  #lobby.skin-8 .tabs #skinFab{height:32px;border:0;border-bottom:2px solid #d63b26;border-radius:0;color:#ffdfc4;background:none;font-family:"Noto Serif SC","Songti SC",serif;font-size:16px;letter-spacing:.08em;box-shadow:none;backdrop-filter:none;padding:0 9px;}
+  #lobby.skin-1 .tabs #skinFab{height:36px;border-color:#7ee8ff;color:#eafcff;background:rgba(10,28,78,.62);box-shadow:0 0 14px rgba(45,200,255,.45);}
+  #lobby.skin-3 .tabs #skinFab{height:36px;border:0;color:#dfc08a;background:none;font-family:"Noto Serif SC","Songti SC",serif;font-size:16px;font-weight:600;letter-spacing:.08em;box-shadow:none;backdrop-filter:none;padding:0 8px;}
+  #lobby.skin-3 .tabs #skinFab svg{display:none;}
+  #lobby.skin-4 .tabs #skinFab{height:36px;border:1.5px solid #1c1812;border-radius:3px;color:#1c1812;background:#fff8ea;box-shadow:2px 3px 0 rgba(40,30,20,.25);transform:rotate(1deg);font-size:15px;font-weight:800;backdrop-filter:none;}
+  #lobby.skin-5 .tabs #skinFab{height:36px;border:2px solid #16264a;color:#16264a;background:#ffcb24;box-shadow:2px 3px 0 #16264a;font-weight:800;backdrop-filter:none;}
+  #lobby.skin-6 .tabs #skinFab{height:34px;border:2px solid #ffd84d;border-radius:2px;color:#ffe14a;background:#14143c;font-family:"KH Pixel","Courier New",monospace;font-size:15px;font-weight:400;box-shadow:2px 2px 0 #6a2ee0;backdrop-filter:none;}
+
+@media (max-width:900px){
+  #lobby.skin-17 .tabs #skinFab{height:30px;padding:0 8px;font-size:12px;}
+  #lobby.skin-15 .tabs #skinFab{height:30px;padding:0 9px;font-size:14px;}
+  #lobby.skin-11 .tabs #skinFab{height:30px;padding:0 8px;font-size:15px;}
+  #lobby.skin-10 .tabs #skinFab,#lobby.skin-7 .tabs #skinFab,#lobby.skin-1 .tabs #skinFab,#lobby.skin-4 .tabs #skinFab,#lobby.skin-5 .tabs #skinFab,#lobby.skin-13 .tabs #skinFab{height:30px;padding:0 8px;font-size:12px;}
+  #lobby.skin-6 .tabs #skinFab{height:30px;padding:0 7px;font-size:12px;}
+  #lobby.skin-3 .tabs #skinFab,#lobby.skin-8 .tabs #skinFab{height:30px;padding:0 6px;font-size:13px;}
+}
+
+/* ===================== 手机端高还原统一修正 ===================== */
+@media (max-width:900px){
+  /* 13 落日合成波 */
+  #lobby.skin-13 .mech-brand h1{font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:37px;font-weight:900;font-style:normal;letter-spacing:.02em;transform:skewX(-5deg);
+    background:linear-gradient(180deg,#fff 0%,#ffe9ff 30%,#ff7bd5 55%,#b08bff 78%,#5ce8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 3px #2de2ff) drop-shadow(0 0 8px rgba(45,230,255,.8)) drop-shadow(0 3px 0 #230d55);}
+  #lobby.skin-13 .mech-brand h1::before{display:none;}
+  #lobby.skin-13 .mech-tag{display:flex!important;align-items:center;color:#65e8ff;font-size:0!important;padding:0 26px;margin:0 0 0 4px;height:14px;background:linear-gradient(#57e8ff,#57e8ff) left center/20px 1.5px no-repeat,linear-gradient(#57e8ff,#57e8ff) right center/20px 1.5px no-repeat;text-shadow:0 0 8px rgba(55,225,255,.85);}
+  #lobby.skin-13 .mech-tag::after{content:"SYNTHWAVE ARCADE";font-size:9px;letter-spacing:.2em;color:#7debff;}
+  /* 10 极光梦境 */
+  #lobby.skin-10 .mech-brand h1{font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:37px;font-weight:900;font-style:normal;letter-spacing:.02em;transform:skewX(-5deg);
+    background:linear-gradient(180deg,#fff 0%,#f5e9ff 28%,#d7b6ff 52%,#ff9ee2 76%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 3px #a985ff) drop-shadow(0 0 9px rgba(180,110,255,.75)) drop-shadow(0 3px 0 #2a155e);}
+  #lobby.skin-10 .mech-brand h1::before{display:none;}
+  /* 1 霓虹街机 */
+  #lobby.skin-1 .mech-brand h1{font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:37px;font-weight:900;font-style:normal;letter-spacing:.02em;transform:skewX(-5deg);
+    background:linear-gradient(180deg,#fff 0%,#b8f2ff 30%,#5fdcff 52%,#ff9de6 78%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 3px #32d8ff) drop-shadow(0 0 9px rgba(50,210,255,.75)) drop-shadow(0 3px 0 #071236);}
+  #lobby.skin-1 .mech-brand h1::before{display:none;}
+  /* 11 街头涂鸦：毛笔标题 + 油漆刷痕 + 贴纸 */
+  #lobby.skin-11 .mech-brand h1{font-family:"KH Brush","Ma Shan Zheng",cursive;font-size:47px;line-height:.9;font-weight:400;letter-spacing:.01em;color:#111;-webkit-text-fill-color:#111;background:none;transform:rotate(-2deg) skewX(-2deg);text-shadow:1px 1px 0 rgba(255,255,255,.7);filter:none;}
+  #lobby.skin-11 .mech-brand h1::before{display:block!important;content:"";position:absolute;left:-8px;right:auto;width:calc(100% + 22px);top:46%;height:16px;z-index:-1;transform:rotate(-2deg) skewX(-12deg);background:linear-gradient(90deg,rgba(255,176,24,0),#ffb01a 6%,#ff7d17 42%,#ff3e8e 55%,#2f6bff 82%,rgba(47,107,255,0));clip-path:polygon(0 24%,4% 6%,96% 0,100% 72%,95% 100%,2% 86%);opacity:.95;}
+  #lobby.skin-11 .mech-tag{display:flex!important;align-items:center;justify-content:center;margin:0 0 3px -24px;padding:3px 8px 2px;background:#d8f52b;border:1.5px solid #111;box-shadow:1px 2px 0 #111;transform:rotate(-4deg);clip-path:none;font-size:0!important;line-height:1;}
+  #lobby.skin-11 .mech-tag::after{content:"STREET ARCADE";font-family:"KH KuaiLe",sans-serif;font-size:12px;letter-spacing:.01em;color:#111;}
+  /* 8 黑红和风：毛笔标题 + 红印章 */
+  #lobby.skin-8 .mech-brand h1{font-family:"KH Brush","Ma Shan Zheng",cursive;font-size:47px;line-height:.9;font-weight:400;letter-spacing:.02em;color:#fff;-webkit-text-fill-color:#fff;background:none;text-shadow:2px 2px 0 #8a1410,4px 4px 0 #050202;filter:drop-shadow(0 0 6px rgba(210,50,36,.35));}
+  #lobby.skin-8 .mech-brand h1::before{display:none;}
+  #lobby.skin-8 .mech-tag{display:flex!important;align-items:center;justify-content:center;width:32px;height:32px;padding:0;margin:0 0 3px 0;background:#b21b15;border:1.5px solid #e35b44;box-shadow:2px 2px 0 rgba(0,0,0,.6);transform:rotate(-4deg);font-size:0!important;line-height:1;clip-path:none;}
+  #lobby.skin-8 .mech-tag::after{content:"游";font-family:"KH Brush",cursive;font-size:23px;line-height:1;color:#fff;}
+  /* 4 日式杂志：毛笔标题 + 红蓝衬底 */
+  #lobby.skin-4 .mech-brand h1{font-family:"KH Brush","Ma Shan Zheng",cursive;font-size:47px;line-height:.88;font-weight:400;color:#12100d;-webkit-text-fill-color:#12100d;background:none;transform:rotate(-2deg) skewX(-2deg);text-shadow:2px 2px 0 rgba(255,255,255,.5);}
+  #lobby.skin-4 .mech-brand h1::before{display:block!important;content:"";position:absolute;left:-8px;right:auto;width:calc(100% + 20px);top:12%;height:74%;z-index:-1;transform:rotate(-2deg);background:linear-gradient(90deg,#e24130 0 44%,#2957cc 44% 100%);clip-path:polygon(1% 12%,99% 0,97% 88%,3% 100%);opacity:.94;}
+  #lobby.skin-4 .mech-brand h1::after{display:none;}
+  #lobby.skin-4 .mech-tag{display:block!important;position:static;margin:0 0 2px 4px;padding:2px 6px;background:#f8efdc;border:1.5px solid #1c1812;box-shadow:2px 2px 0 #1c1812;transform:rotate(1.5deg);color:#1c1812;font-size:0!important;line-height:1.15;max-width:none;white-space:nowrap;}
+  #lobby.skin-4 .mech-tag::after{content:"ARCADE HALL · VOL.01";font-family:"Courier New",monospace;font-size:10px;font-weight:900;color:#1c1812;letter-spacing:0;}
+  /* 5 美式复古 */
+  #lobby.skin-5 .mech-brand h1{font-family:"KH Heavy","Noto Sans SC",sans-serif;font-size:40px;line-height:.94;font-weight:400;letter-spacing:.01em;transform:rotate(-2deg);
+    background:linear-gradient(90deg,#e4402e 0 20%,#189d9a 20% 40%,#ffcb24 40% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 #16264a);}
+  #lobby.skin-5 .mech-brand h1::before{display:none;}
+  /* 6 像素复古 */
+  #lobby.skin-6 .mech-brand h1{font-family:"KH Pixel","Courier New",monospace;font-size:37px;line-height:1.05;font-weight:400;letter-spacing:.03em;background:linear-gradient(180deg,#8ff5ff 0%,#2edfff 45%,#ffe44a 55%,#ffd02e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2.5px 2.5px 0 #7024e8) drop-shadow(0 0 8px rgba(52,222,255,.5));}
+  #lobby.skin-6 .mech-brand h1::before{display:none;}
+  #lobby.skin-6 .mech-tag{display:none!important;}
+  /* 7 千禧金属：手机端加深对比，避免银白背景发虚 */
+  #lobby.skin-7{background:linear-gradient(rgba(54,64,86,.5),rgba(24,32,50,.62)),url("bg-7.jpg") center top/cover fixed;}
+  #lobby.skin-7 .mech-main{background:linear-gradient(180deg,rgba(98,112,134,.76),rgba(44,56,80,.84));box-shadow:none;}
+  #lobby.skin-7 .mech-brand h1{font-family:"KH Smiley","Noto Sans SC",sans-serif;font-size:37px;font-weight:900;font-style:normal;letter-spacing:.02em;transform:skewX(-6deg);
+    background:linear-gradient(180deg,#fff 0%,#eef4fb 22%,#8b97a8 42%,#ffffff 54%,#aab6c5 76%,#f7fbff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(1.5px 0 0 #37465c) drop-shadow(-1.5px 0 0 #37465c) drop-shadow(0 1.5px 0 #37465c) drop-shadow(0 4px 5px rgba(20,30,48,.6));}
+  #lobby.skin-7 .mech-tag{display:none!important;}
+  #lobby.skin-7 .tab{background:rgba(255,255,255,.72);color:#26364f;border-color:#fff;text-shadow:none;}
+  #lobby.skin-7 .tab.on{background:#33465f;color:#fff;text-shadow:none;}
+  #lobby.skin-7 .mech-search{background:rgba(255,255,255,.72)!important;border-color:#fff!important;}
+  #lobby.skin-7 .mobile-dock{background:linear-gradient(180deg,rgba(66,80,104,.95),rgba(28,38,58,.97))!important;border-top:1.5px solid rgba(255,255,255,.7)!important;box-shadow:0 -6px 18px rgba(16,24,40,.55),inset 0 2px 0 rgba(255,255,255,.55)!important;}
+  #lobby.skin-7 .mobile-dock:not(.hide-center){grid-template-columns:repeat(5,minmax(0,1fr));}
+  #lobby.skin-7 .dock-item{color:#e9eff8!important;}
+  #lobby.skin-7 .dock-item svg{color:#e9eff8!important;}
+  #lobby.skin-7 .dock-item.is-on{color:#fff!important;}
+  #lobby.skin-7 .dock-item.is-on svg{color:#fff!important;background:linear-gradient(135deg,#7c8da8,#3d4d68);border-radius:50%;padding:4px;width:30px;height:30px;box-shadow:0 2px 6px rgba(20,30,48,.5),inset 0 1px 0 rgba(255,255,255,.6)!important;}
+  #lobby.skin-7 .dock-item.is-on span{background:none!important;color:#fff!important;}
+  #lobby.skin-7 .mobile-dock.no-power .dock-power{color:#e9eff8!important;}
+  #lobby.skin-7 .mobile-dock.no-power .dock-power svg{color:#e9eff8!important;}
+  /* 手机端换肤按钮统一高度，保持文字可读 */
+  #tabs #skinFab{flex:none;white-space:nowrap;}
+}
+
+/* 最后一次手机细节修正 */
+@media (max-width:900px){
+  #lobby.skin-4 .mech-brand h1{font-size:43px;}
+  #lobby.skin-4 .mech-tag{flex:none;max-width:none!important;white-space:nowrap!important;}
+  #lobby.skin-4 .mech-tag::after{font-size:9px!important;}
+}
+#lobby.skin-8 .mech-brand::after{display:none!important;}
+@media (max-width:900px){
+  #lobby.skin-4 .mech-tag{width:max-content;}
+  #lobby.skin-4 .mech-tag::after{white-space:nowrap!important;}
+}
+
+/* 17 换肤按钮：入导航后盖住机甲斜纹装饰，做深底亮橙描边保证可读 */
+#lobby.skin-17 #tabs #skinFab{
+  position:relative!important; z-index:6!important;
+  background:linear-gradient(180deg,#2c3238 0%,#161a1e 100%)!important;
+  border:1.5px solid #ff9a36!important; color:#ffd08a!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 10px rgba(255,122,20,.35),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  margin-left:12px;
+}
+#lobby.skin-17 #tabs #skinFab svg{color:#ff9a36!important}
+#lobby.skin-17 #tabs #skinFab:hover{background:linear-gradient(180deg,#ff9a36,#d96008)!important;color:#1a1206!important}
+#lobby.skin-17 #tabs #skinFab:hover svg{color:#1a1206!important}

@@ -4,7 +4,7 @@
 
 - 线上（Cloudflare Pages）：https://kuanghai-arcade.pages.dev
 - 修改备忘（结构、按键、金手指、已做魔改、大厅 12 套换肤）：见 `游戏厅.md`
-- 大厅换肤：右下角「换肤」按钮（`#skinFab`）→ 12 套风格一键切换，URL `?skin=13` 也可直达，自动记住上次选择；17 重工机甲为默认皮肤。
+- 大厅换肤：顶部导航里的「换肤」按钮（`#skinFab`，已并入 `#tabs`，不再悬浮遮挡）→ 12 套风格一键切换，URL `?skin=13` 也可直达，自动记住上次选择；17 重工机甲为默认皮肤。
 
 ## 目录结构
 
@@ -17,6 +17,7 @@ assets/
   bios/               neogeo.zip（NEO GEO BIOS）、pgm.zip（PGM BIOS）
   ejs/                EmulatorJS 内核（fbneo 核心、语言、解压脚本）
   mech/               大厅 12 套换肤素材：skins.css、11 张主题背景 bg-*.jpg、17 机甲框与 bg-metal.png
+  fonts/              5 套本地展示字体（WOFF2）：得意黑/站酷快乐/庆科黄油/马善政毛笔/最像素
 make_index.py         从 page_oro2_src.html（外链素材版主源）生成本地化 index.html 的脚本
 test_local.py         本地冒烟测试（Playwright：海报加载 + 三款游戏能启动）
 游戏厅.md             修改备忘
