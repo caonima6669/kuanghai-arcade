@@ -990,8 +990,11 @@ body .d-loadhint{color:#8d959e;}
 <div id="skinDrawer" class="skin-drawer hidden" aria-hidden="true">
   <div class="skin-panel" role="dialog" aria-modal="true" aria-label="大厅换肤">
     <div class="skin-panel-head">
-      <div><b>大厅换肤</b><span>12 款风格，点击即换 · 自动记住</span></div>
-      <button id="skinClose" type="button" aria-label="关闭换肤">×</button>
+      <div><b>大厅换肤</b><span>每天 0 点自动轮换 · 手动选择当日生效</span></div>
+      <div class="skin-head-actions">
+        <button id="skinAuto" type="button" title="清除今日手动选择，跟随每日自动皮肤">每日自动</button>
+        <button id="skinClose" type="button" aria-label="关闭换肤">×</button>
+      </div>
     </div>
     <div class="skin-grid" id="skinGrid"></div>
   </div>
@@ -1675,9 +1678,44 @@ body .d-loadhint{color:#8d959e;}
     var lobby = $('lobby'), dock = $('mobileDock'), fab = $('skinFab'), drawer = $('skinDrawer'), grid = $('skinGrid');
     if (!lobby || !dock || !fab || !drawer || !grid) return;
     var KEY = 'kh_lobby_skin';
+    var MANUAL_KEY = 'kh_lobby_skin_manual';
+    var DAY_MS = 86400000;
+    // 每日自动轮换：以 2026-12-19 为第 0 款（17 重工机甲），每天 0 点（本地时间）顺延下一款，12 款循环。
+    // 纯本地日期计算，不发任何网络请求。
+    var ROTATE_ANCHOR = Date.UTC(2026, 11, 19) / DAY_MS;
     function cfgOf(id){ for (var i=0;i<THEMES.length;i++) if (THEMES[i].id === String(id)) return THEMES[i]; return THEMES[0]; }
+    function ordinalOf(id){ for (var i=0;i<THEMES.length;i++) if (THEMES[i].id === String(id)) return i + 1; return 1; }
+    function hasSkin(id){ for (var i=0;i<THEMES.length;i++) if (THEMES[i].id === String(id)) return true; return false; }
+    function dayKey(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+    function autoSkinId(d){
+      var n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY_MS);
+      var idx = ((n - ROTATE_ANCHOR) % THEMES.length + THEMES.length) % THEMES.length;
+      return THEMES[idx].id;
+    }
+    function readManualToday(){
+      try {
+        var raw = localStorage.getItem(MANUAL_KEY);
+        if (!raw) return '';
+        var o = JSON.parse(raw);
+        if (o && o.id && hasSkin(o.id) && o.day === dayKey(new Date())) return String(o.id);
+      } catch(err){}
+      return '';
+    }
+    function stripSkinParam(){
+      try {
+        var u = new URL(location.href);
+        if (u.searchParams.has('skin')){
+          u.searchParams.delete('skin');
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+      } catch(err){}
+    }
+    function toastSkin(msg){
+      var el = $('ktoast');
+      if (el){ el.textContent = msg; el.classList.add('show'); clearTimeout(window.__skToast); window.__skToast = setTimeout(function(){ el.classList.remove('show'); }, 1900); }
+    }
     function setDrawer(open){ drawer.classList.toggle('hidden', !open); drawer.setAttribute('aria-hidden', open ? 'false' : 'true'); }
-    function applySkin(id, save){
+    function applySkin(id, manual){
       var cfg = cfgOf(id), tid = cfg.id;
       THEMES.forEach(function(t){ lobby.classList.remove('skin-' + t.id); });
       lobby.classList.add('skin-' + tid);
@@ -1704,43 +1742,76 @@ body .d-loadhint{color:#8d959e;}
         }
       }
       grid.querySelectorAll('.skin-card').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-skin') === tid); });
-      fab.title = '当前皮肤：' + tid + ' ' + cfg.name + '（点击换肤）';
-      try { if (save) localStorage.setItem(KEY, tid); } catch(err){}
-      if (save){
-        try {
-          var u = new URL(location.href);
-          u.searchParams.set('skin', tid);
-          history.replaceState(null, '', u.pathname + u.search + u.hash);
-        } catch(err){}
-      }
+      fab.title = (manual ? '今日手动皮肤：' : '今日自动皮肤：') + ordinalOf(tid) + ' · ' + cfg.name + '（点击换肤）';
+      lobby.setAttribute('data-skin-mode', manual ? 'manual' : 'auto');
+    }
+    function saveManual(id){
+      try {
+        localStorage.setItem(MANUAL_KEY, JSON.stringify({id:String(id), day:dayKey(new Date())}));
+        localStorage.setItem(KEY, String(id));
+      } catch(err){}
     }
     // 卡片
-    grid.innerHTML = THEMES.map(function(t){
+    grid.innerHTML = THEMES.map(function(t, i){
       return '<button type="button" class="skin-card" data-skin="' + t.id + '">' +
         '<span class="skin-thumb" style="background-image:url(assets/mech/' + t.bg + ')"><i style="background:' + t.c1 + '"></i><i style="background:' + t.c2 + '"></i></span>' +
-        '<span class="skin-name"><b>' + t.id + '</b>' + t.name + '</span></button>';
+        '<span class="skin-name"><b>' + (i + 1) + '</b>' + t.name + '</span></button>';
     }).join('');
     grid.addEventListener('click', function(e){
       var c = e.target && e.target.closest ? e.target.closest('.skin-card') : null;
       if (!c) return;
-      applySkin(c.getAttribute('data-skin'), true);
+      var id = c.getAttribute('data-skin');
+      saveManual(id);
+      stripSkinParam();
+      applySkin(id, true);
       setDrawer(false);
-      var nm = cfgOf(c.getAttribute('data-skin'));
-      var el = $('ktoast'); if (el){ el.textContent = '已切换：' + nm.id + ' · ' + nm.name; el.classList.add('show'); clearTimeout(window.__skToast); window.__skToast = setTimeout(function(){ el.classList.remove('show'); }, 1600); }
+      var nm = cfgOf(id);
+      toastSkin('已切换：' + ordinalOf(id) + ' · ' + nm.name + '（今天固定，明天自动轮换）');
     });
     var closeBtn = $('skinClose');
     if (closeBtn) closeBtn.addEventListener('click', function(){ setDrawer(false); });
+    var autoBtn = $('skinAuto');
+    if (autoBtn) autoBtn.addEventListener('click', function(){
+      try { localStorage.removeItem(MANUAL_KEY); localStorage.removeItem(KEY); } catch(err){}
+      var d = new Date(), id = autoSkinId(d), nm = cfgOf(id);
+      stripSkinParam();
+      applySkin(id, false);
+      setDrawer(false);
+      toastSkin('已跟随每日自动：今日 ' + ordinalOf(id) + ' · ' + nm.name);
+    });
     drawer.addEventListener('click', function(e){ if (e.target === drawer) setDrawer(false); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !drawer.classList.contains('hidden')) setDrawer(false); });
     fab.addEventListener('click', function(){ var open = drawer.classList.contains('hidden'); setDrawer(open); });
-    // 初始：URL ?skin=13 优先，其次本地记住，默认 17
-    var initId = '17';
+    // 初始优先级：URL ?skin=N 直达 > 今日手动选择 > 每日自动皮肤
+    var initId = '', initManual = false;
     try {
       var m = /[?&]skin=([0-9]+)/.exec(location.search);
-      if (m) initId = m[1];
-      else { var saved = localStorage.getItem(KEY); if (saved) initId = saved; }
-    } catch(err){}
-    applySkin(initId, false);
+      if (m && hasSkin(m[1])) initId = m[1];
+      if (!initId){
+        var savedToday = readManualToday();
+        if (savedToday){ initId = savedToday; initManual = true; }
+      }
+      if (!initId) initId = autoSkinId(new Date());
+    } catch(err){ if (!initId) initId = '17'; }
+    applySkin(initId, initManual);
+    // 跨过 0 点仍在页面上的：自动切到新一天的皮肤（当天的主动手动选择仍优先）
+    function scheduleMidnight(){
+      var now = new Date();
+      var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1, 0);
+      var wait = Math.max(1000, next.getTime() - now.getTime());
+      setTimeout(function(){
+        try {
+          var m2 = /[?&]skin=([0-9]+)/.exec(location.search);
+          if (!m2 || !hasSkin(m2[1])){
+            var manualToday = readManualToday();
+            if (manualToday) applySkin(manualToday, true);
+            else applySkin(autoSkinId(new Date()), false);
+          }
+        } catch(err){}
+        scheduleMidnight();
+      }, wait);
+    }
+    scheduleMidnight();
     // 底部 Dock 的“我的”等按钮跟随皮肤后仍正常
   })();
   renderPage();

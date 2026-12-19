@@ -2261,3 +2261,18 @@ body.mech-game-hide #skinFab{display:none;}
 @media (max-width:900px){
   #lobby.skin-15 .mech-brand h1{--logo-w:182px!important;filter:brightness(1.18) drop-shadow(0 2px 3px rgba(0,0,0,.85))!important;}
 }
+
+/* 换肤抽屉：每日自动按钮 */
+.skin-panel-head .skin-head-actions{display:flex;align-items:center;gap:8px;flex:none;}
+#skinAuto{
+  flex:none;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.06);color:#cfd6de;font-family:inherit;font-size:12px;font-weight:700;
+  letter-spacing:.02em;white-space:nowrap;cursor:pointer;
+}
+#skinAuto:hover{background:rgba(255,255,255,.14);color:#fff;}
+@media (max-width:520px){
+  .skin-panel-head{align-items:flex-start;}
+  .skin-panel-head span{font-size:11px;}
+  #skinAuto{height:32px;padding:0 10px;font-size:11px;}
+  #skinClose{width:32px;height:32px;}
+}
