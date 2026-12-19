@@ -508,37 +508,361 @@
     body.touch.playing.rotland .btns.six3{grid-template-columns:repeat(3,var(--btn));grid-template-rows:repeat(2,var(--btn));}
   }
 </style>
+
+<style id="mech-ui">
+/* =========================================================
+   第 17 款「重工机甲风」1:1 双端皮肤（只作用于大厅，不改动游戏逻辑）
+   ========================================================= */
+#lobby.mech-lobby{
+  position:relative;z-index:1;height:100vh;height:100dvh;min-height:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  background:linear-gradient(180deg,rgba(5,7,9,.28),rgba(4,6,8,.58)),url("assets/mech/bg-metal.png") center center/cover no-repeat;
+}
+#lobby.mech-lobby::before{display:none;}
+#lobby.mech-lobby::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 45%,transparent 52%,rgba(0,0,0,.55) 100%);}
+#lobby .mech-main{
+  position:relative;z-index:2;width:min(1260px,94vw);height:min(820px,92dvh);
+  display:flex;flex-direction:column;padding:0;isolation:isolate;
+  filter:drop-shadow(0 26px 46px rgba(0,0,0,.72));
+}
+#lobby .mech-main::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url("assets/mech/frame-desktop.svg") center/100% 100% no-repeat;}
+#lobby .mech-main::after{content:"";position:absolute;inset:18px 26px 20px;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 70% at 50% 50%,rgba(255,128,22,.08),transparent 72%);}
+
+/* ---- 顶部：标题 + 标签 + 搜索框 ---- */
+#lobby .mech-head{position:relative;z-index:3;flex:none;height:102px;display:flex;align-items:center;gap:18px;padding:14px 56px 0 50px;}
+#lobby .mech-brand{display:flex;align-items:center;gap:16px;min-width:0;}
+#lobby .mech-brand h1{
+  margin:0;font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:clamp(40px,4.5vw,68px);line-height:1;font-weight:900;font-style:italic;letter-spacing:.04em;
+  white-space:nowrap;transform:skewX(-4deg);
+  background:linear-gradient(180deg,#ffffff 0%,#eef1f4 43%,#b3bac2 53%,#ffffff 64%,#d9dee3 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 rgba(0,0,0,.82)) drop-shadow(0 7px 8px rgba(0,0,0,.62)) drop-shadow(0 0 10px rgba(255,255,255,.18));
+}
+#lobby .mech-brand h1::before{content:"";display:inline-block;width:13px;height:.62em;margin-right:12px;vertical-align:-.02em;transform:skewX(18deg);
+  background:repeating-linear-gradient(180deg,#ffb24a 0 7px,#d8660a 7px 14px);box-shadow:0 0 10px rgba(255,120,20,.55);}
+#lobby .mech-tag{
+  margin-top:12px;padding:7px 16px 6px;font-size:clamp(10px,1vw,13px);font-weight:800;letter-spacing:.1em;white-space:nowrap;
+  color:#f0f2f4;background:linear-gradient(180deg,#5a616a,#30353b 48%,#1d2024);
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  border-top:1px solid rgba(255,255,255,.3);box-shadow:inset 0 -2px 0 rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.5);text-shadow:0 1px 2px #000;
+}
+#lobby .mech-current{display:none;}
+#lobby .mech-head::after{content:"";position:absolute;left:50px;bottom:7px;width:220px;height:5px;
+  background:repeating-linear-gradient(120deg,#ff9226 0 14px,transparent 14px 23px);opacity:.85;filter:drop-shadow(0 0 5px rgba(255,100,0,.45));}
+
+/* ---- 分类条 + 搜索框 ---- */
+#lobby .mech-nav-zone{position:static;z-index:4;flex:none;height:58px;padding:0 42px;display:flex;align-items:flex-start;}
+#lobby .tabs{display:flex;align-items:center;gap:8px;margin:2px 0 0;padding:0;flex-wrap:nowrap;}
+#lobby .tabs .tdot{display:none;}
+#lobby .tab{
+  position:relative;min-width:118px;height:42px;margin:0;padding:0 20px;border:1px solid #0b0d0f;border-radius:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(15px,1.4vw,20px);font-weight:800;letter-spacing:.08em;
+  color:#f2f4f6;background:linear-gradient(180deg,#5b626b 0%,#373c43 38%,#1b1e22 100%);
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%,0 10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -3px 0 rgba(0,0,0,.55),inset 0 0 12px rgba(0,0,0,.35);
+  text-shadow:0 1px 2px rgba(0,0,0,.7);transition:filter .15s,color .15s,background .15s;
+}
+#lobby .tab::before{content:"";position:absolute;left:14px;right:14px;top:3px;height:2px;background:rgba(255,255,255,.18);}
+#lobby .tab::after{display:none;}
+#lobby .tab:hover{filter:brightness(1.18);color:#fff;}
+#lobby .tab.on{
+  color:#1c1206;background:linear-gradient(180deg,#ffc463 0%,#ff9d2e 44%,#f1770d 72%,#c95400 100%);
+  text-shadow:0 1px 0 rgba(255,255,255,.35);filter:drop-shadow(0 0 10px rgba(255,112,10,.38));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(110,34,0,.5);
+}
+#lobby .tab.on::before{background:rgba(255,255,255,.42);}
+#lobby .mech-vent{position:absolute;left:528px;top:132px;width:250px;height:22px;pointer-events:none;
+  background:repeating-linear-gradient(120deg,#171a1d 0 13px,#c96110 13px 19px);
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);opacity:.62;}
+#lobby .mech-hex{display:none;}
+
+#lobby .mech-search{
+  position:absolute;top:29px;right:52px;width:min(340px,31vw);height:50px;z-index:6;
+  display:flex;align-items:center;gap:8px;padding:0 10px 0 12px;
+  background:linear-gradient(180deg,#0f1113 0%,#1a1d21 100%);
+  border:2px solid #4c535b;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  box-shadow:0 0 0 2px #08090b,inset 0 2px 8px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.45);
+}
+#lobby .search-btn{display:flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;padding:0;border:0;background:none;color:#f1f3f5;transform:none;}
+#lobby .search-btn:hover{color:#ffb14b;transform:none;}
+#lobby .search-btn svg{width:24px;height:24px;display:block;filter:drop-shadow(0 1px 2px #000);}
+#lobby .search-inp{
+  display:block;flex:1;min-width:0;width:auto;height:100%;opacity:1;margin:0;padding:0;border:0;outline:none;background:transparent;
+  color:#f5f6f7;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;font-weight:600;letter-spacing:.05em;
+}
+#lobby .search-inp::placeholder{color:#d8dbde;opacity:.92;}
+#lobby .s-led{flex:none;width:26px;height:8px;border-radius:2px;margin-right:2px;background:linear-gradient(180deg,#ffc35f,#ef7910);box-shadow:0 0 9px rgba(255,120,20,.55);}
+
+/* ---- 内凹卡片池 + 网格 ---- */
+#lobby .pwrap{
+  position:relative;z-index:3;flex:1;min-height:0;margin:0 46px;padding:12px 44px 10px;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(31,35,40,.97) 0%,rgba(16,18,21,.98) 48%,rgba(11,13,15,.99) 100%);
+  border:2px solid #3d434b;
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%,0 16px);
+  box-shadow:inset 0 0 0 2px #060708,inset 0 8px 22px rgba(0,0,0,.86),inset 0 -10px 24px rgba(0,0,0,.75),0 0 18px rgba(0,0,0,.55);
+}
+#lobby .pwrap::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    radial-gradient(circle at 18px 18px,#6f767f 0 4px,#111316 4.5px 6px,transparent 6.5px),
+    radial-gradient(circle at calc(100% - 18px) 18px,#6f767f 0 4px,#111316 4.5px 6px,transparent 6.5px),
+    radial-gradient(circle at 18px calc(100% - 18px),#6f767f 0 4px,#111316 4.5px 6px,transparent 6.5px),
+    radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),#6f767f 0 4px,#111316 4.5px 6px,transparent 6.5px);}
+#lobby .grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:calc((100% - 12px) / 2);gap:12px 16px;
+  width:100%;max-width:none;height:100%;margin:0;padding:0;align-content:center;
+}
+#lobby .grid.pg-center{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:12px 16px;}
+#lobby .grid.pg-center .game{width:calc((100% - 48px) / 4);height:calc((100% - 12px) / 2);}
+
+#lobby .game{
+  position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;padding:10px 10px 11px;
+  text-decoration:none;color:inherit;outline:none;cursor:pointer;
+  background:url("assets/mech/card-frame.svg") center/100% 100% no-repeat;
+  filter:drop-shadow(0 9px 10px rgba(0,0,0,.62));
+  transition:transform .18s ease,filter .18s ease;
+}
+#lobby .game.pg-hide,#lobby .game.hide{display:none !important;}
+#lobby .game::before,#lobby .game::after{display:none !important;}
+#lobby .poster{
+  position:relative;width:100%;height:100%;aspect-ratio:auto;border-radius:1px;overflow:hidden;background:#090a0c;
+  box-shadow:inset 0 0 0 1px #08090a,inset 0 0 18px rgba(0,0,0,.55);
+}
+#lobby .poster img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01);transition:transform .45s ease,filter .25s ease;}
+#lobby .poster::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:1px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 22px rgba(0,0,0,.5);}
+#lobby .poster::after{display:none !important;}
+#lobby .poster .foil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.34) 67%,rgba(4,5,7,.93) 89%,#050607 100%);}
+#lobby .poster .g-title{
+  position:absolute;left:5%;right:5%;bottom:11px;z-index:4;text-align:center;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(15px,1.5vw,20px);font-weight:900;
+  letter-spacing:.04em;line-height:1.18;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 2px 2px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.9);
+}
+#lobby .game:hover,#lobby .game.sel,#lobby .game:focus-visible{transform:translateY(-2px);filter:drop-shadow(0 10px 11px rgba(0,0,0,.72)) drop-shadow(0 0 11px rgba(255,110,18,.62));}
+#lobby .game:hover .poster img,#lobby .game.sel .poster img{transform:scale(1.055);filter:saturate(1.08) contrast(1.04);}
+#lobby .game.sel .poster,#lobby .game:focus-visible .poster{box-shadow:inset 0 0 0 2px #ff8a1c,inset 0 0 20px rgba(0,0,0,.4),0 0 18px rgba(255,105,15,.55);}
+
+/* ---- 左右橙光箭头 + 底部页码 ---- */
+#lobby .pgarrow{
+  position:absolute;top:50%;z-index:7;width:64px;height:120px;padding:0;border:0;background:none;
+  transform:translateY(-50%);opacity:1;cursor:pointer;
+  filter:drop-shadow(0 0 9px rgba(255,110,18,.55)) drop-shadow(0 6px 8px rgba(0,0,0,.75));
+  transition:filter .15s,opacity .15s;visibility:visible;
+}
+#lobby .pgarrow svg{width:100%;height:100%;display:block;filter:none;}
+#lobby .pgarrow.left{left:-26px;transform:translateY(-50%) scaleX(-1);}
+#lobby .pgarrow.right{right:-26px;}
+#lobby .pgarrow:hover{filter:drop-shadow(0 0 14px rgba(255,128,25,.9)) drop-shadow(0 6px 8px rgba(0,0,0,.75));}
+#lobby .pgarrow:active{transform:translateY(-50%) scale(.95);}
+#lobby .pgarrow.left:active{transform:translateY(-50%) scaleX(-1) scale(.95);}
+#lobby .pgarrow[disabled]{opacity:.2;cursor:default;filter:none;}
+#lobby .mech-pager{position:relative;z-index:4;flex:none;height:46px;display:flex;align-items:center;justify-content:center;gap:28px;}
+#lobby .pg-plate{
+  position:relative;min-width:154px;height:34px;padding:0 24px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#343a41 0%,#1b1e22 45%,#0f1114 100%);
+  border:1px solid #5e656e;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 2px #090b0d,inset 0 0 12px rgba(0,0,0,.8),0 4px 10px rgba(0,0,0,.6);
+}
+#lobby .pg-plate span{font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:18px;font-weight:900;letter-spacing:.12em;color:#f4f5f6;text-shadow:0 2px 2px #000;font-variant-numeric:tabular-nums;}
+#lobby .pg-plate::before{content:"";position:absolute;inset:5px 10px;border-top:1px solid rgba(255,138,28,.42);border-bottom:1px solid rgba(255,138,28,.24);pointer-events:none;}
+#lobby .pg-tri{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;filter:drop-shadow(0 0 5px rgba(255,115,18,.7));}
+#lobby .pg-tri.l{border-right:11px solid #ff8a1c;}
+#lobby .pg-tri.r{border-left:11px solid #ff8a1c;}
+#lobby .mobile-dock{display:none;}
+
+/* ---- 详情弹窗也统一成重工机甲橙 ---- */
+body .detail{background:rgba(4,6,8,.86);}
+body .d-box{
+  background:linear-gradient(180deg,#292d32 0%,#14171a 48%,#0e1012 100%);
+  border:2px solid #545b64;border-radius:2px;
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);
+  box-shadow:0 0 0 3px #070809,0 28px 70px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.16);
+}
+body .d-close{border-radius:2px;border:1px solid #5b626b;background:linear-gradient(180deg,#4b5159,#202429);color:#f0f1f2;font-weight:900;}
+body .d-close:hover{border-color:#ff8a1c;color:#ffb45a;}
+body .d-cover img{border-radius:1px;border:2px solid #5d646d;box-shadow:0 0 0 4px #0e1012,0 0 20px rgba(255,110,18,.18),0 14px 34px rgba(0,0,0,.75);}
+body .chip{border-radius:2px;background:rgba(255,138,28,.1);border:1px solid rgba(255,138,28,.35);color:#ffc177;font-weight:600;}
+body .d-name{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:900;color:#fff;letter-spacing:.04em;text-shadow:0 2px 2px #000;}
+body .d-en{color:#ff9c3c;letter-spacing:.16em;}
+body .d-desc{color:#c9cdd2;}
+body .d-info{background:rgba(0,0,0,.32);border:1px solid #3b4148;border-radius:2px;color:#bfc4ca;}
+body .d-info b{color:#ffb45a;}
+body .play{border-radius:2px;color:#201206;background:linear-gradient(180deg,#ffc766 0%,#ff9b2e 55%,#dd6507 100%);box-shadow:0 10px 26px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.55);letter-spacing:.22em;}
+body .d-loadhint{color:#8d959e;}
+
+/* =========================================================
+   手机端 1:1（≤900px）
+   ========================================================= */
+@media (max-width:900px){
+  html,body{background:#111316;}
+  #lobby.mech-lobby{
+    display:block;height:auto;min-height:100vh;min-height:100dvh;overflow:visible;padding:0 0 calc(92px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(8,10,12,.34),rgba(8,10,12,.64)),url("assets/mech/bg-metal.png") center top/cover no-repeat fixed;
+    background-color:#0f1114;
+  }
+  #lobby.mech-lobby::after{display:none;}
+  #lobby .mech-main{
+    width:100%;height:auto;min-height:100vh;min-height:100dvh;margin:0;padding:calc(12px + env(safe-area-inset-top)) 12px 0;
+    background:
+      linear-gradient(180deg,rgba(31,35,40,.94) 0%,rgba(18,21,24,.97) 42%,rgba(12,14,17,.99) 100%);
+    border-left:1px solid rgba(255,255,255,.05);border-right:1px solid rgba(0,0,0,.6);
+    filter:none;isolation:auto;
+  }
+  #lobby .mech-main::before,#lobby .mech-main::after{display:none;}
+  #lobby .mech-head{height:auto;min-height:48px;padding:0 4px 0 2px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  #lobby .mech-brand{gap:0;}
+  #lobby .mech-brand h1{
+    font-size:clamp(29px,8.6vw,38px);letter-spacing:.02em;transform:skewX(-5deg);
+    filter:drop-shadow(0 3px 0 rgba(0,0,0,.85)) drop-shadow(0 4px 5px rgba(0,0,0,.65));
+  }
+  #lobby .mech-brand h1::before{width:9px;margin-right:8px;}
+  #lobby .mech-tag{display:none;}
+  #lobby .mech-current{
+    display:flex;align-items:center;justify-content:center;flex:none;min-width:66px;height:34px;padding:0 14px;
+    font-size:15px;font-weight:900;letter-spacing:.06em;color:#1b1005;
+    background:linear-gradient(180deg,#ffc15c 0%,#ff8a1c 55%,#dc6104 100%);
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 10px rgba(255,110,18,.35);
+  }
+  #lobby .mech-head::after{left:2px;right:53%;top:47px;bottom:auto;width:auto;height:3px;
+    background:repeating-linear-gradient(120deg,#ff9226 0 10px,transparent 10px 17px);opacity:.95;}
+  #lobby .mech-nav-zone{position:relative;display:block;height:auto;padding:10px 0 44px;}
+  #lobby .tabs{display:flex;gap:7px;margin:0;padding:0;width:100%;}
+  #lobby .tab{
+    flex:1;min-width:0;height:35px;padding:0 2px;font-size:14px;letter-spacing:.03em;
+    clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%,0 6px);
+  }
+  #lobby .tab::before{left:8px;right:8px;top:2px;height:1.5px;}
+  #lobby .mech-vent{display:none;}
+  #lobby .mech-hex{display:block;position:absolute;left:4px;bottom:2px;width:32px;height:32px;}
+  #lobby .mech-hex svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 6px rgba(255,110,18,.4));}
+  #lobby .mech-search{
+    position:absolute;right:4px;bottom:0;top:auto;width:38px;height:38px;padding:0;gap:0;justify-content:center;
+    background:transparent;border:0;clip-path:none;box-shadow:none;transition:all .18s ease;
+  }
+  #lobby .mech-search .search-btn{width:38px;height:38px;color:#e9ebee;}
+  #lobby .mech-search .search-btn svg{width:27px;height:27px;filter:drop-shadow(0 2px 2px #000);}
+  #lobby .mech-search .s-led{display:none;}
+  #lobby .search-inp{display:none;}
+  #lobby .mech-search.open{
+    left:48px;right:2px;width:auto;padding:0 8px 0 4px;justify-content:flex-start;gap:4px;
+    background:linear-gradient(180deg,#0e1012,#191c20);border:1px solid #565d66;
+    clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);
+    box-shadow:inset 0 2px 6px #000,0 0 0 1px #08090b;
+  }
+  #lobby .mech-search.open .search-btn{width:30px;height:30px;}
+  #lobby .mech-search.open .search-btn svg{width:20px;height:20px;}
+  #lobby .mech-search.open .search-inp{display:block;flex:1;height:34px;font-size:14px;letter-spacing:.03em;}
+
+  #lobby .pwrap{
+    margin:0;padding:2px 2px 0;background:none;border:0;clip-path:none;box-shadow:none;overflow:visible;
+  }
+  #lobby .pwrap::before{display:none;}
+  #lobby .grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;
+    gap:13px 12px;width:100%;height:auto;align-content:start;
+  }
+  #lobby .grid.pg-center{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+  #lobby .grid.pg-center .game{width:100%;height:auto;}
+  #lobby .game{height:auto;aspect-ratio:240/266;padding:8px 8px 9px;filter:drop-shadow(0 7px 8px rgba(0,0,0,.62));}
+  #lobby .game.pg-hide{display:block !important;}
+  #lobby .poster .g-title{font-size:clamp(13px,3.6vw,16px);bottom:9px;letter-spacing:.03em;}
+  #lobby .pgarrow,#lobby .mech-pager{display:none !important;}
+
+  #lobby .mobile-dock{
+    display:grid;position:fixed;left:0;right:0;bottom:0;z-index:55;height:calc(80px + env(safe-area-inset-bottom));
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    grid-template-columns:1fr 1fr 78px 1fr 1fr;align-items:center;
+    background:linear-gradient(180deg,#41464d 0%,#24282d 18%,#15181b 48%,#0c0e10 100%);
+    border-top:2px solid #626a73;
+    box-shadow:0 -7px 24px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  #lobby .mobile-dock::before{content:"";position:absolute;left:0;top:0;width:86px;height:6px;
+    background:repeating-linear-gradient(120deg,#ff8a1c 0 10px,transparent 10px 16px);opacity:.9;}
+  #lobby .mobile-dock::after{content:"";position:absolute;right:10px;top:4px;width:46px;height:2px;background:#ff8a1c;box-shadow:0 0 7px rgba(255,110,18,.85);}
+  #lobby .dock-item{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;padding:0;border:0;background:none;
+    color:#e4e7ea;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;
+  }
+  #lobby .dock-item svg{width:25px;height:25px;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.65));}
+  #lobby .dock-item span{padding:1px 5px;line-height:1.25;}
+  #lobby .dock-item.is-on{color:#fff;}
+  #lobby .dock-item.is-on svg{color:#ff8f24;filter:drop-shadow(0 0 6px rgba(255,110,18,.55));}
+  #lobby .dock-item.is-on span{background:linear-gradient(180deg,#ffa532,#ef7208);color:#1c1004;font-weight:900;border-radius:2px;}
+  #lobby .dock-power{
+    justify-self:center;align-self:center;width:64px;height:64px;margin-top:-27px;padding:0;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:#2a1400;
+    background:radial-gradient(circle at 35% 28%,#ffd47f 0%,#ff9a28 38%,#e96d05 68%,#9e3b00 100%);
+    border:3px solid #2a2e33;
+    box-shadow:0 0 0 3px rgba(255,138,28,.55),0 7px 18px rgba(0,0,0,.75),inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 8px rgba(100,30,0,.45);
+  }
+  #lobby .dock-power svg{width:30px;height:30px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.28));}
+  #lobby .dock-power:active{transform:scale(.94);filter:brightness(.9);}
+
+  body .d-box{padding:16px;border-radius:2px;}
+  body .d-name{font-size:24px;}
+  body .play{font-size:17px;}
+}
+
+/* 小屏 / 矮屏桌面适配 */
+@media (min-width:901px) and (max-height:720px){
+  #lobby.mech-lobby{padding:8px;}
+  #lobby .mech-main{height:min(820px,96dvh);}
+  #lobby .mech-head{height:88px;padding-top:8px;}
+  #lobby .mech-brand h1{font-size:clamp(34px,4.2vw,52px);}
+  #lobby .mech-tag{margin-top:8px;}
+  #lobby .mech-search{top:20px;height:44px;}
+  #lobby .mech-nav-zone{height:46px;}
+  #lobby .tab{height:35px;min-width:100px;font-size:16px;}
+  #lobby .mech-vent{display:none;}
+  #lobby .mech-pager{height:38px;}
+  #lobby .pg-plate{height:29px;}
+  #lobby .pg-plate span{font-size:15px;}
+}
+</style>
+
+<link rel="stylesheet" href="assets/mech/skins.css">
 </head>
 <body>
 
 <!-- ===== 大厅 ===== -->
-<div id="lobby">
-  <div class="corner c-tl"><b>游戏</b><span>不止于胜负</span><span>更是一种回忆</span></div>
-  <div class="corner c-tr"><b>经典</b><span>永不褪色</span><span>热爱常在</span></div>
-  <div class="corner c-bl"><b>重温</b><span>那些年的热血与时光</span></div>
-  <div class="corner c-br"><b>街机</b><span>是一代人的</span><span>共同记忆</span></div>
-
-  <header class="marquee">
-    <div class="marquee-in">
-      <div class="titles">
-        <div class="orn o1"><i></i></div>
-        <div class="h1row"><span class="wing l"></span><h1>狂嗨游戏厅</h1><span class="wing r"></span></div>
-        <div class="subline"><span class="rule"></span><span class="sub">ARCADE HALL · 经典收藏</span><span class="rule"></span></div>
-        <div class="orn o2"><i></i></div>
+<div id="lobby" class="mech-lobby">
+  <div class="mech-main">
+    <header class="mech-head">
+      <div class="mech-brand">
+        <h1>狂嗨游戏厅</h1>
+        <span class="mech-tag">MECH HANGAR</span>
       </div>
-      <nav class="tabs" id="tabs">
-        <button class="tab on" data-cat="all">全部</button><span class="tdot">·</span>
-        <button class="tab" data-cat="格斗">格斗</button><span class="tdot">·</span>
-        <button class="tab" data-cat="过关">过关</button><span class="tdot">·</span>
-        <button class="tab" data-cat="射击">射击</button>
-        <button class="search-btn" id="searchBtn" type="button" aria-label="搜索游戏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20.5 20.5" stroke-linecap="round"/></svg></button>
-        <input id="searchInp" class="search-inp" type="search" placeholder="搜索游戏…" autocomplete="off">
-      </nav>
-    </div>
-  </header>
+      <div class="mech-current" id="mechCurrent">全部</div>
+    </header>
 
-  <div class="pwrap">
-  <main class="grid" id="grid">
+    <div class="mech-nav-zone">
+      <nav class="tabs" id="tabs">
+        <button class="tab on" data-cat="all">全部</button>
+        <button class="tab" data-cat="格斗">格斗</button>
+        <button class="tab" data-cat="过关">过关</button>
+        <button class="tab" data-cat="射击">射击</button>
+      </nav>
+      <span class="mech-vent" aria-hidden="true"></span>
+      <span class="mech-hex" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="#292d32" stroke="#ff8a1c" stroke-width="3"/><path d="M24 12l9 5.5v12L24 35l-9-5.5v-12z" fill="#ff8a1c"/><circle cx="24" cy="24" r="4.2" fill="#23272c"/></svg>
+      </span>
+      <div class="mech-search" id="mechSearch">
+        <button class="search-btn" id="searchBtn" type="button" aria-label="搜索游戏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.6" cy="10.6" r="6.2"/><path d="M15.4 15.4L20.5 20.5"/></svg></button>
+        <input id="searchInp" class="search-inp" type="search" placeholder="搜索游戏" autocomplete="off">
+        <span class="s-led" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="pwrap">
+      <main class="grid" id="grid">
     <a class="game" data-id="kof97" data-cat="格斗" data-sub="KOF '97 PLUS · 满气 / 隐藏人物全开" tabindex="0">
       <div class="poster"><img src="assets/posters/kof97.jpg" alt="拳皇97" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">拳皇97</div></div>
     </a>
@@ -624,13 +948,52 @@
       <div class="poster"><img src="assets/posters/mvsc.jpg" alt="漫威对卡普空" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">漫威对卡普空</div></div>
     </a>
   </main>
-  <button class="pgarrow left" id="pgL" type="button" aria-label="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5L7 12l8 7.5"/></svg></button>
-  <button class="pgarrow right" id="pgR" type="button" aria-label="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5L17 12l-8 7.5"/></svg></button>
+      <button class="pgarrow left" id="pgL" type="button" aria-label="上一页">
+        <svg viewBox="0 0 64 120"><path d="M8 6 H30 L62 60 L30 114 H8 L40 60 Z" fill="currentColor" opacity=".2"/><path d="M30 28 L52 60 L30 92" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20 20 L42 60 L20 100" fill="none" stroke="currentColor" stroke-width="3" opacity=".6"/></svg>
+      </button>
+      <button class="pgarrow right" id="pgR" type="button" aria-label="下一页">
+        <svg viewBox="0 0 64 120"><path d="M8 6 H30 L62 60 L30 114 H8 L40 60 Z" fill="currentColor" opacity=".2"/><path d="M30 28 L52 60 L30 92" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20 20 L42 60 L20 100" fill="none" stroke="currentColor" stroke-width="3" opacity=".6"/></svg>
+      </button>
+    </div>
+
+    <div class="mech-pager">
+      <span class="pg-tri l" aria-hidden="true"></span>
+      <div class="pg-plate"><span id="pgNum">1 / 4</span></div>
+      <span class="pg-tri r" aria-hidden="true"></span>
+    </div>
   </div>
 
-  <div class="foot">
-    <div class="orn"><i></i></div>
-    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 28 款经典内置直开</div>
+  <nav class="mobile-dock" id="mobileDock" aria-label="底部导航">
+    <button type="button" class="dock-item is-on" data-dock="home">
+      <svg viewBox="0 0 24 24"><path d="M3 10.6L12 3l9 7.6V21h-6v-6H9v6H3z" fill="currentColor"/></svg><span>首页</span>
+    </button>
+    <button type="button" class="dock-item" data-dock="games">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="8" width="18" height="11" rx="5"/><path d="M7.5 13.5h4M9.5 11.5v4" stroke-linecap="round"/><circle cx="15.5" cy="12.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="14.5" r="1" fill="currentColor" stroke="none"/><path d="M9 8V5.5h6V8"/></svg><span>游戏</span>
+    </button>
+    <button type="button" class="dock-power" data-dock="random" aria-label="随机开玩">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><span class="power-label"></span>
+    </button>
+    <button type="button" class="dock-item" data-dock="rank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v3h4v3a6 6 0 0 1-5.2 5.9A6 6 0 0 1 13 17.7V20h2.5v1.5h-7V20H11v-2.3a6 6 0 0 1-2.8-2.8A6 6 0 0 1 3 9V6h4zM5 8v1a4 4 0 0 0 2 3.4V8zm14 0h-2v4.4A4 4 0 0 0 19 9z"/></svg><span>排行</span>
+    </button>
+    <button type="button" class="dock-item" data-dock="me">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c3.4 0 6 2.5 6 5.7 0 1.3-.4 2.4-1 3.4l1.2 3c.3.8-.3 1.6-1.1 1.6h-2.2v3.8H9.1v-3.8H6.9c-.8 0-1.4-.8-1.1-1.6l1.2-3c-.6-1-1-2.1-1-3.4C6 5.5 8.6 3 12 3zm-2 5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><span>我的</span>
+    </button>
+  </nav>
+</div>
+
+
+<button id="skinFab" type="button" aria-label="切换皮肤">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.4a2 2 0 0 0 1.6-3.2 1.8 1.8 0 0 1 1.4-2.8H18a3 3 0 0 0 3-3.1A9 9 0 0 0 12 3z"/><circle cx="7.7" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.3" cy="7.1" r="1.1" fill="currentColor" stroke="none"/></svg>
+  <span>换肤</span>
+</button>
+<div id="skinDrawer" class="skin-drawer hidden" aria-hidden="true">
+  <div class="skin-panel" role="dialog" aria-modal="true" aria-label="大厅换肤">
+    <div class="skin-panel-head">
+      <div><b>大厅换肤</b><span>12 款风格，点击即换 · 自动记住</span></div>
+      <button id="skinClose" type="button" aria-label="关闭换肤">×</button>
+    </div>
+    <div class="skin-grid" id="skinGrid"></div>
   </div>
 </div>
 
@@ -1107,7 +1470,8 @@
   }
   // ---- 大厅分页（只给电脑版）：一页 8 款，左右透明箭头翻页；手机端保持原来的一整条列表 ----
   var PG_SIZE = 8, pgIdx = 0;
-  var pgL = $('pgL'), pgR = $('pgR'), pgDots = $('pgDots');
+  var pgL = $('pgL'), pgR = $('pgR'), pgDots = $('pgDots'), pgNum = $('pgNum');
+  var pgWrap = document.querySelector('#lobby .mech-pager');
   function pgEnabled(){
     try {
       if (document.body.classList.contains('touch')) return false;
@@ -1126,11 +1490,14 @@
       if (pgL) pgL.style.display = 'none';
       if (pgR) pgR.style.display = 'none';
       if (pgDots) pgDots.style.display = 'none';
+      if (pgWrap) pgWrap.style.display = 'none';
       return;
     }
     var pages = Math.max(1, Math.ceil(cards.length / PG_SIZE));
+    if (pgWrap) pgWrap.style.display = pages > 1 ? '' : 'none';
     if (pgIdx > pages - 1) pgIdx = pages - 1;
     if (pgIdx < 0) pgIdx = 0;
+    if (pgNum) pgNum.textContent = (pgIdx + 1) + ' / ' + pages;
     var from = pgIdx * PG_SIZE, to = from + PG_SIZE;
     cards.forEach(function(c, i){ c.classList.toggle('pg-hide', i < from || i >= to); });
     var nShow = Math.max(0, Math.min(PG_SIZE, cards.length - from));
@@ -1198,18 +1565,179 @@
     tab.addEventListener('click', function(){
       $('tabs').querySelectorAll('.tab').forEach(function(t){ t.classList.remove('on'); });
       tab.classList.add('on');
+      var mc = $('mechCurrent'); if (mc) mc.textContent = tab.textContent;
       applyFilter();
     });
   });
   (function(){
-    var sb = $('searchBtn'), si = $('searchInp');
+    var sb = $('searchBtn'), si = $('searchInp'), box = $('mechSearch');
     if (!sb || !si) return;
-    sb.addEventListener('click', function(){
-      var open = si.classList.toggle('open');
-      if (open) setTimeout(function(){ si.focus(); }, 60);
-      else { si.value = ''; applyFilter(); }
+    sb.addEventListener('click', function(e){
+      if (e && e.stopPropagation) e.stopPropagation();
+      var isMob = window.innerWidth <= 900;
+      if (isMob){
+        var open = !si.classList.contains('open');
+        si.classList.toggle('open', open);
+        if (box) box.classList.toggle('open', open);
+        if (open) setTimeout(function(){ try { si.focus(); } catch(err){} }, 60);
+        else { si.value = ''; applyFilter(); }
+      } else {
+        try { si.focus(); } catch(err){}
+      }
     });
     si.addEventListener('input', applyFilter);
+    si.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' || e.key === 'Enter'){
+        if (e.key === 'Escape'){
+          si.value = ''; applyFilter(); try { si.blur(); } catch(err){}
+          if (window.innerWidth <= 900){ si.classList.remove('open'); if (box) box.classList.remove('open'); }
+        } else { try { si.blur(); } catch(err){} }
+      }
+    });
+  })();
+  (function(){
+    var dock = $('mobileDock'); if (!dock) return;
+    var tT = null;
+    function tip(msg){
+      var el = $('ktoast'); if (!el) return;
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(tT); tT = setTimeout(function(){ el.classList.remove('show'); }, 1700);
+    }
+    function setActive(btn){ dock.querySelectorAll('.dock-item, .dock-power').forEach(function(b){ b.classList.toggle('is-on', b === btn); }); }
+    dock.addEventListener('click', function(e){
+      var btn = e.target && e.target.closest ? e.target.closest('[data-dock]') : null; if (!btn) return;
+      var act = btn.getAttribute('data-dock');
+      if (act === 'home'){
+        var all = $('tabs').querySelector('.tab[data-cat="all"]'); if (all) all.click();
+        var si = $('searchInp'); if (si){ si.value = ''; si.classList.remove('open'); var box = $('mechSearch'); if (box) box.classList.remove('open'); applyFilter(); }
+        setActive(btn); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(err){ window.scrollTo(0, 0); }
+        tip('已回到大厅首页');
+      } else if (act === 'games'){
+        setActive(btn); var g = $('grid'); if (g) try { g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(err){}
+        tip('共 ' + pgAllCards().length + ' 款经典街机');
+      } else if (act === 'random'){
+        var pool = pgAllCards();
+        if (pool.length){
+          var pick = pool[Math.floor(Math.random() * pool.length)];
+          var t = pick.querySelector('.g-title');
+          tip('随机选台：' + (t ? t.textContent : '经典街机'));
+          openDetail(pick.getAttribute('data-id'));
+        }
+      } else if (act === 'rank'){
+        setActive(btn); tip('经典榜：拳皇97 · 合金弹头 · 三国战纪…');
+      } else if (act === 'fav'){
+        setActive(btn); tip('收藏夹：喜欢的游戏随时回来玩');
+      } else if (act === 'event'){
+        setActive(btn); tip('活动：经典街机常驻大厅，随时开玩');
+      } else if (act === 'shop'){
+        setActive(btn); tip('商城：当前版本全部游戏免费开放');
+      } else if (act === 'more'){
+        setActive(btn); tip('更多：右上角搜索 / 右下角换肤 / 分类筛选');
+      } else if (act === 'me'){
+        setActive(btn); tip('本地玩家 · 已收录 ' + grid.querySelectorAll('.game').length + ' 款经典街机');
+      }
+    });
+  })();
+  // ---------- 大厅换肤 ----------
+  (function(){
+    var THEMES = [
+      {id:'17', name:'重工机甲', bg:'bg-metal.png', c1:'#2f343b', c2:'#ff8a1c', dock:['首页','游戏','','排行','我的'], icons:['home','gamepad','power','trophy','user'], special:true},
+      {id:'13', name:'落日合成波', bg:'bg-13.jpg', c1:'#4a2270', c2:'#ff4fa3', dock:['首页','游戏','','收藏','我的'], icons:['home','gamepad','plus','heart','user'], special:true, hideCenter:true},
+      {id:'15', name:'酸性荧光', bg:'bg-15.jpg', c1:'#0b0d08', c2:'#c6ff1a', dock:['首页','游戏','热门','商城','我的'], icons:['home','gamepad','flame','cart','user'], special:false},
+      {id:'11', name:'街头涂鸦', bg:'bg-11.jpg', c1:'#f2efe8', c2:'#ff6a1a', dock:['首页','游戏库','街机厅','排行榜','我的'], icons:['home','gamepad','joystick','trophy','user'], special:false},
+      {id:'10', name:'极光梦境', bg:'bg-10.jpg', c1:'#2a1657', c2:'#c986ff', dock:['首页','游戏','收藏','我的','更多'], icons:['home','gamepad','heart','user','menu'], special:false},
+      {id:'7', name:'千禧金属', bg:'bg-7.jpg', c1:'#e8eef7', c2:'#a78bfa', dock:['首页','游戏','','收藏','我的'], icons:['home','gamepad','plus','star','user'], special:true},
+      {id:'8', name:'黑红和风', bg:'bg-8.jpg', c1:'#161010', c2:'#d9362b', dock:['首页','活动','游戏','排行','我的'], icons:['home','flame','gamepad','trophy','user'], special:false},
+      {id:'1', name:'霓虹街机', bg:'bg-1.jpg', c1:'#101d40', c2:'#25e6ff', dock:['首页','游戏','','游戏','我的'], icons:['home','gamepad','plus','gamepad','user'], special:true},
+      {id:'3', name:'黑金典藏', bg:'bg-3.jpg', c1:'#14130f', c2:'#d8b77a', dock:['游戏','分类','','收藏','我的'], icons:['joystick','gamepad','plus','trophy','user'], special:true, hideCenter:true},
+      {id:'4', name:'日式杂志', bg:'bg-4.jpg', c1:'#efe4cf', c2:'#c9372c', dock:['首页','游戏库','','收藏','我的'], icons:['home','gamepad','plus','star','user'], special:true, hideCenter:true},
+      {id:'5', name:'美式复古', bg:'bg-5.jpg', c1:'#f3e9d2', c2:'#1f3b6b', dock:['首页','游戏','排行','收藏','我的'], icons:['home','gamepad','trophy','heart','user'], special:false},
+      {id:'6', name:'像素复古', bg:'bg-6.jpg', c1:'#0b1230', c2:'#27e6ff', dock:['首页','游戏','收藏','排行','我的'], icons:['home','gamepad','heart','trophy','user'], special:false}
+    ];
+    var DOCK_ICONS = {
+      home:'<svg viewBox="0 0 24 24"><path d="M3 10.6L12 3l9 7.6V21h-6v-6H9v6H3z" fill="currentColor"/></svg>',
+      gamepad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="8" width="18" height="11" rx="5"/><path d="M7.5 13.5h4M9.5 11.5v4" stroke-linecap="round"/><circle cx="15.5" cy="12.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="14.5" r="1" fill="currentColor" stroke="none"/><path d="M9 8V5.5h6V8"/></svg>',
+      heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.7A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8 2.5c0 5.8-8 10.8-8 10.8z"/></svg>',
+      user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="currentColor"/><path d="M4.5 21c.7-4.3 3.6-6.8 7.5-6.8s6.8 2.5 7.5 6.8z" fill="currentColor"/></svg>',
+      menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+      flame:'<svg viewBox="0 0 24 24"><path d="M12.5 2.4c.7 3.1 4.2 4.8 4.2 9a4.7 4.7 0 0 1-9.4 0c0-1.4.5-2.6 1.4-3.7.1 1.5.8 2.5 1.7 2.9-.3-3 .6-5.7 2.1-8.2z" fill="currentColor"/><path d="M7.2 13.2C6 14.5 5.3 16 5.3 17.6a6.7 6.7 0 0 0 13.4 0c0-2.4-1.3-4.4-3.3-5.9.1 2-.7 3.5-2.1 4.4 0-1.4-.4-2.4-1.3-3.4-.9 1-1.5 2.2-1.8 3.5-.7-.6-1.7-1.6-3-3z" fill="currentColor"/></svg>',
+      cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 11h10.4l2.1-8H6.4"/><circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="20" r="1.4" fill="currentColor" stroke="none"/></svg>',
+      joystick:'<svg viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 9.8V15" stroke="currentColor" stroke-width="2"/><path d="M5 16.4h14l1.7 4.4H3.3z" fill="currentColor"/></svg>',
+      trophy:'<svg viewBox="0 0 24 24"><path d="M7 3h10v3h4v3a6 6 0 0 1-5.2 5.9A6 6 0 0 1 13 17.7V20h2.5v1.5H8.5V20H11v-2.3a6 6 0 0 1-2.8-2.8A6 6 0 0 1 3 9V6h4zM5 8v1a4 4 0 0 0 2 3.4V8zm14 0h-2v4.4A4 4 0 0 0 19 9z" fill="currentColor"/></svg>',
+      star:'<svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17.1 6.6 20l1.1-6.1L3.2 9.6l6.1-.8z" fill="currentColor"/></svg>',
+      plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+      power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>'
+    };
+    var lobby = $('lobby'), dock = $('mobileDock'), fab = $('skinFab'), drawer = $('skinDrawer'), grid = $('skinGrid');
+    if (!lobby || !dock || !fab || !drawer || !grid) return;
+    var KEY = 'kh_lobby_skin';
+    function cfgOf(id){ for (var i=0;i<THEMES.length;i++) if (THEMES[i].id === String(id)) return THEMES[i]; return THEMES[0]; }
+    function setDrawer(open){ drawer.classList.toggle('hidden', !open); drawer.setAttribute('aria-hidden', open ? 'false' : 'true'); }
+    function applySkin(id, save){
+      var cfg = cfgOf(id), tid = cfg.id;
+      THEMES.forEach(function(t){ lobby.classList.remove('skin-' + t.id); });
+      lobby.classList.add('skin-' + tid);
+      lobby.setAttribute('data-skin', tid);
+      document.documentElement.setAttribute('data-lobby-skin', tid);
+      document.body.setAttribute('data-lobby-skin', tid);
+      dock.classList.toggle('no-power', !cfg.special);
+      dock.classList.toggle('hide-center', !!cfg.hideCenter);
+      var items = dock.querySelectorAll('.dock-item');
+      var pBtn = dock.querySelector('.dock-power');
+      var allBtns = [items[0], items[1], pBtn, items[2], items[3]];
+      var ACT_BY_LABEL = {'首页':'home','游戏':'games','游戏库':'games','分类':'games','街机厅':'games','热门':'rank','排行':'rank','排行榜':'rank','收藏':'fav','我的':'me','活动':'event','商城':'shop','更多':'more'};
+      for (var i=0;i<5;i++){
+        var b = allBtns[i]; if (!b) continue;
+        var lbl = cfg.dock[i] || '';
+        var ico = (cfg.icons && cfg.icons[i]) || 'gamepad';
+        var act = lbl ? (ACT_BY_LABEL[lbl] || '') : (i === 2 ? 'random' : '');
+        if (act) b.setAttribute('data-dock', act);
+        if (i === 2){
+          b.innerHTML = DOCK_ICONS[ico] + '<span class="power-label">' + lbl + '</span>';
+          b.setAttribute('aria-label', lbl || '随机开玩');
+        } else {
+          b.innerHTML = DOCK_ICONS[ico] + '<span>' + lbl + '</span>';
+        }
+      }
+      grid.querySelectorAll('.skin-card').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-skin') === tid); });
+      fab.title = '当前皮肤：' + tid + ' ' + cfg.name + '（点击换肤）';
+      try { if (save) localStorage.setItem(KEY, tid); } catch(err){}
+      if (save){
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set('skin', tid);
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch(err){}
+      }
+    }
+    // 卡片
+    grid.innerHTML = THEMES.map(function(t){
+      return '<button type="button" class="skin-card" data-skin="' + t.id + '">' +
+        '<span class="skin-thumb" style="background-image:url(assets/mech/' + t.bg + ')"><i style="background:' + t.c1 + '"></i><i style="background:' + t.c2 + '"></i></span>' +
+        '<span class="skin-name"><b>' + t.id + '</b>' + t.name + '</span></button>';
+    }).join('');
+    grid.addEventListener('click', function(e){
+      var c = e.target && e.target.closest ? e.target.closest('.skin-card') : null;
+      if (!c) return;
+      applySkin(c.getAttribute('data-skin'), true);
+      setDrawer(false);
+      var nm = cfgOf(c.getAttribute('data-skin'));
+      var el = $('ktoast'); if (el){ el.textContent = '已切换：' + nm.id + ' · ' + nm.name; el.classList.add('show'); clearTimeout(window.__skToast); window.__skToast = setTimeout(function(){ el.classList.remove('show'); }, 1600); }
+    });
+    var closeBtn = $('skinClose');
+    if (closeBtn) closeBtn.addEventListener('click', function(){ setDrawer(false); });
+    drawer.addEventListener('click', function(e){ if (e.target === drawer) setDrawer(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !drawer.classList.contains('hidden')) setDrawer(false); });
+    fab.addEventListener('click', function(){ var open = drawer.classList.contains('hidden'); setDrawer(open); });
+    // 初始：URL ?skin=13 优先，其次本地记住，默认 17
+    var initId = '17';
+    try {
+      var m = /[?&]skin=([0-9]+)/.exec(location.search);
+      if (m) initId = m[1];
+      else { var saved = localStorage.getItem(KEY); if (saved) initId = saved; }
+    } catch(err){}
+    applySkin(initId, false);
+    // 底部 Dock 的“我的”等按钮跟随皮肤后仍正常
   })();
   renderPage();
   setSel(0);
