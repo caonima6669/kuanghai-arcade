@@ -80,7 +80,7 @@
 .skin-card.on .skin-name b{background:#e8c584;color:#1d1608;}
 
 /* ---------- 注入元素的公共默认：未启用时全部隐藏 ---------- */
-#lobby .sk-cat,#lobby .sk-no,#lobby .sk-play,#lobby .sk-badge,#lobby .sk-en,#lobby .sk-yr,#lobby .sk-m,
+#lobby .sk-cat,#lobby .sk-no,#lobby .sk-badge,#lobby .sk-en,#lobby .sk-yr,#lobby .sk-m,
 #lobby .sk-hero,#lobby .sk-msearch,#lobby .sk-navmeta,#lobby .sk2-top,#lobby .sk2-label,#lobby .sk2-foot,
 #lobby .sk6-decor,#lobby .sk6-hot,#lobby .sk6-art,#lobby .sk12-fig,#lobby .sk13-art{display:none;}
 #lobby .sk-hero .sk-cta,#lobby .sk-hero .sk-ghost{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;white-space:nowrap;}
@@ -542,9 +542,6 @@
 #lobby.skin-2 .poster .foil{border-radius:14px;background:linear-gradient(180deg,transparent 55%,rgba(8,10,12,.42));}
 #lobby.skin-2 .game:hover .poster img{transform:scale(1.05);}
 #lobby.skin-2 .sk-cat{left:10px;top:10px;font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:1.5px;line-height:1.2;padding:4px 9px;border-radius:999px;background:rgba(9,11,13,.6);color:#eef0f2;border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
-#lobby.skin-2 .sk-play{position:absolute;right:10px;bottom:10px;z-index:3;width:34px;height:34px;border-radius:50%;background:#d7ff3f;color:#131802;display:none;place-items:center;}
-#lobby.skin-2 .sk-play svg{width:14px;height:14px;}
-#lobby.skin-2 .game.sk-hot .sk-play,#lobby.skin-2 .game:hover .sk-play{display:grid;}
 #lobby.skin-2 .game.sk-hot{transform:translateY(-4px);}
 #lobby.skin-2 .game.sk-hot .poster img{border-color:rgba(215,255,63,.7);box-shadow:0 0 0 3px rgba(215,255,63,.14),0 18px 34px rgba(0,0,0,.45);}
 #lobby.skin-2 .game.sk-hot:hover{transform:translateY(-5px);}
@@ -564,7 +561,7 @@
   #lobby.skin-2 .mech-tag{margin-top:3px;}
   #lobby.skin-2 .mech-tag::after{font-size:7.5px;letter-spacing:1.8px;}
   #lobby.skin-2 .sk2-top,#lobby.skin-2 .sk2-label,#lobby.skin-2 .sk2-foot{display:none;}
-  #lobby.skin-2 .mech-nav-zone{position:static;display:block;height:auto;margin:2px 0 12px;padding:0;}
+  #lobby.skin-2 .mech-nav-zone{position:static;display:block;height:auto;margin:2px 0 12px;padding:0;z-index:9;}
   #lobby.skin-2 .tabs{position:static;width:100%;flex-direction:row;gap:8px;}
   #lobby.skin-2 .tab{flex:1;height:36px;padding:0;justify-content:center;gap:6px;border-radius:999px;background:#12151a;border:1px solid #2a303a;color:#c9ced6;font-size:13px;font-weight:700;letter-spacing:.3px;}
   #lobby.skin-2 .tab::before{display:none;}
@@ -603,8 +600,6 @@
   #lobby.skin-2 .poster .foil{border-radius:12px;}
   #lobby.skin-2 .game.sk-hot{transform:none;}
   #lobby.skin-2 .sk-cat{left:8px;top:8px;font-size:9px;padding:3px 7px;letter-spacing:1px;}
-  #lobby.skin-2 .sk-play{right:8px;bottom:8px;width:28px;height:28px;}
-  #lobby.skin-2 .sk-play svg{width:11px;height:11px;}
   #lobby.skin-2 .poster .g-title{left:2px;top:calc(100% + 8px);font-size:13.5px;max-width:calc(100% - 6px);}
   #lobby.skin-2 .sk-m2{left:2px;top:calc(100% + 28px);font-size:10.5px;max-width:calc(100% - 4px);}
   #lobby.skin-2 .sk-yr{display:none;}
