@@ -999,7 +999,7 @@ body .d-loadhint{color:#8d959e;}
 <div id="skinDrawer" class="skin-drawer hidden" aria-hidden="true">
   <div class="skin-panel" role="dialog" aria-modal="true" aria-label="大厅换肤">
     <div class="skin-panel-head">
-      <div><b>大厅换肤</b><span>选定两款双端皮肤，点击即换并本地记住</span></div>
+      <div><b>大厅换肤</b><span>六款主题皮肤 · 每日自动轮换 · 点击即换并本地记住</span></div>
       <button id="skinClose" type="button" aria-label="关闭换肤">×</button>
     </div>
     <div class="skin-grid" id="skinGrid"></div>
@@ -1506,7 +1506,7 @@ body .d-loadhint{color:#8d959e;}
     if (pgWrap) pgWrap.style.display = pages > 1 ? '' : 'none';
     if (pgIdx > pages - 1) pgIdx = pages - 1;
     if (pgIdx < 0) pgIdx = 0;
-    if (pgNum) pgNum.textContent = (pgIdx + 1) + ' / ' + pages;
+    if (pgNum) pgNum.textContent = (pgIdx + 1 < 10 ? '0' : '') + (pgIdx + 1) + ' / ' + (pages < 10 ? '0' : '') + pages;
     var from = pgIdx * PG_SIZE, to = from + PG_SIZE;
     cards.forEach(function(c, i){ c.classList.toggle('pg-hide', i < from || i >= to); });
     var nShow = Math.max(0, Math.min(PG_SIZE, cards.length - from));
@@ -1651,61 +1651,274 @@ body .d-loadhint{color:#8d959e;}
       }
     });
   })();
-  // ---------- 大厅两款选定皮肤 ----------
+// ---------- 大厅六套主题皮肤：1 投币黄金年代 / 2 夜场放映厅 / 6 晴空电玩 / 7 日落合成波 / 12 午夜蓝金 / 13 液态银 ----------
+  // 纯前端换肤：不新增任何网络请求；默认按本地日期每天自动轮换一套，点选后本地记住，可随时切回「每日轮换」。
   (function(){
     var THEMES = [
-      { id:'5', name:'赛博霓虹', color:'#0b1026' },
-      { id:'6', name:'红黑擂台', color:'#210708' }
+      { id:'1',  name:'投币黄金年代', sub:'COIN-OP GOLDEN AGE',   color:'#ffb023' },
+      { id:'2',  name:'夜场放映厅',   sub:'MIDNIGHT SCREENING',   color:'#d7ff3f' },
+      { id:'6',  name:'晴空电玩',     sub:'SUNNY SKY ARCADE',     color:'#1E78FF' },
+      { id:'7',  name:'日落合成波',   sub:'SUNSET SYNTHWAVE',     color:'#ff3ea5' },
+      { id:'12', name:'午夜蓝金',     sub:'MIDNIGHT NOIR & GOLD', color:'#C8A45C' },
+      { id:'13', name:'液态银',       sub:'LIQUID METAL',         color:'#9fb0c4' }
     ];
-    var KEY = 'kh_lobby_skin';
-    var lobby = $('lobby'), fab = $('skinFab'), drawer = $('skinDrawer'), grid = $('skinGrid');
-    if (!lobby || !fab || !drawer || !grid) return;
-    function has(id){ return THEMES.some(function(t){ return t.id === String(id); }); }
+    var ORDER = ['1','2','6','7','12','13'];
+    var KEY = 'kh_lobby_theme';          // 有值 = 手动选定；无值 = 跟随每日轮换
+    var lobby = $('lobby'), fab = $('skinFab'), drawer = $('skinDrawer'), skinGridEl = $('skinGrid');
+    if (!lobby || !fab || !drawer || !skinGridEl || !grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.game'));
+    var tabsEl = $('tabs'), pgNumEl = $('pgNum');
+    var navZone = lobby.querySelector('.mech-nav-zone'), heroEl = $('lobbyHero');
+    var mechMain = lobby.querySelector('.mech-main'), headEl = lobby.querySelector('.mech-head');
+
+    function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function has(id){ return ORDER.indexOf(String(id)) >= 0; }
     function cfg(id){ for (var i=0;i<THEMES.length;i++) if (THEMES[i].id === String(id)) return THEMES[i]; return THEMES[0]; }
+    function dayNum(){
+      var d = new Date();
+      return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    }
+    function todayId(){ return ORDER[((dayNum() % ORDER.length) + ORDER.length) % ORDER.length]; }
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    function store(id){ try { if (id) localStorage.setItem(KEY, String(id)); else localStorage.removeItem(KEY); } catch(e){} }
+    function saved(){ try { var v = localStorage.getItem(KEY); return (v && has(v)) ? String(v) : ''; } catch(e){ return ''; } }
+
+    var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11.2-6.8a1 1 0 0 0 0-1.72L9.5 4.34A1 1 0 0 0 8 5.2z"/></svg>';
+    var SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.6" cy="10.6" r="6.2"/><path d="M15.4 15.4L20.5 20.5"/></svg>';
+
+    /* ============ 1. 给每张卡片补齐各皮肤需要的角标 / 编号 / 英文名 / 年份 / 厂商 ============ */
+    cards.forEach(function(card, i){
+      var id = card.getAttribute('data-id'), g = (typeof GAMES !== 'undefined' && GAMES[id]) || {};
+      var post = card.querySelector('.poster'); if (!post) return;
+      var cat = g.cat || card.getAttribute('data-cat') || '';
+      card.setAttribute('data-sk-cat', cat);
+      if (i === 0) card.classList.add('sk-first');
+      if (i === 0) card.classList.add('sk-on');
+      if (i === 1) card.classList.add('sk-hot');
+      var box = document.createElement('div');
+      box.innerHTML =
+        '<span class="sk-cat">' + esc(cat) + '</span>' +
+        '<span class="sk-no"><i>NO.</i>' + pad(i + 1) + '</span>' +
+        '<span class="sk-play">' + PLAY + '</span>' +
+        '<span class="sk-badge"></span>' +
+        '<span class="sk-en">' + esc(g.en || '') + '</span>' +
+        '<span class="sk-yr">' + esc(g.year || '') + '</span>' +
+        '<span class="sk-m sk-m2">' + esc((g.maker || '') + ' · ' + (g.sys || '')) + '</span>' +
+        '<span class="sk-m sk-m6">' + esc((g.maker || '') + ' · ' + (g.year || '') + ' · ' + (g.sys || '')) + '</span>';
+      var frag = document.createDocumentFragment();
+      while (box.firstChild) frag.appendChild(box.firstChild);
+      post.appendChild(frag);
+    });
+
+    /* ============ 2. 主视觉（Hero）：六套样稿各一份，按皮肤显示 ============ */
+    var SUN = '<svg viewBox="0 0 24 24" fill="#FFB300"><circle cx="12" cy="12" r="5"/><g stroke="#FFB300" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></g></svg>';
+    var SUN7 = '<svg class="sk7-sun" viewBox="0 0 120 120"><defs><linearGradient id="sk7sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe36e"/><stop offset=".5" stop-color="#ff9a3d"/><stop offset="1" stop-color="#ff3ea5"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="url(#sk7sg)"/><rect x="0" y="62" width="120" height="6" fill="#200a49"/><rect x="0" y="75" width="120" height="7" fill="#200a49"/><rect x="0" y="89" width="120" height="8" fill="#200a49"/><rect x="0" y="104" width="120" height="10" fill="#200a49"/></svg>';
+    var HERO_HTML =
+      // ---- 1 投币黄金年代 ----
+      '<div class="sk-hero" data-sk="1">' +
+        '<div class="sk-eyebrow"><span class="sk-px">FEATURED · NO.01</span><span class="sk-catpill">格斗</span></div>' +
+        '<h2 class="sk-h2">拳皇97</h2>' +
+        '<div class="sk-subline sk-subline1"><b>风云再起</b><span>KOF \'97 PLUS</span></div>' +
+        '<p class="sk-meta sk-meta1">满气 / 隐藏人物全开 · SNK 1997<span class="sk-mhide"> · NEO GEO 改版</span></p>' +
+        '<div class="sk-acts"><button class="sk-cta" type="button">▶ 投币开玩</button><button class="sk-ghost" type="button">查看键位</button></div>' +
+        '<div class="sk-start">1P START</div>' +
+      '</div>' +
+      // ---- 2 夜场放映厅 ----
+      '<div class="sk-hero" data-sk="2">' +
+        '<div class="sk-bars"><i class="on"></i><i></i><i></i></div>' +
+        '<div class="sk-eyebrow sk-eyebrow2">Featured · 本周精选</div>' +
+        '<h2 class="sk-h2 sk-h2-2">拳皇97<em>风云再起</em></h2>' +
+        '<p class="sk-meta sk-meta2"><b>满气 / 隐藏人物全开</b> · SNK 1997<span class="sk-mhide"> · NEO GEO 改版</span></p>' +
+        '<div class="sk-acts"><button class="sk-cta" type="button">' + PLAY + '立即开玩</button><button class="sk-ghost" type="button">查看键位</button></div>' +
+        '<div class="sk-idx"><b>01</b> / 28</div>' +
+      '</div>' +
+      // ---- 6 晴空电玩 ----
+      '<div class="sk-hero" data-sk="6">' +
+        '<span class="sk-sticker">' + SUN + '今日推荐</span>' +
+        '<h2 class="sk-h2 sk-h2-6">拳皇97 <em>风云再起</em></h2>' +
+        '<p class="sk-sub sk-sub6">满气 / 隐藏人物全开 · SNK 1997<span class="sk-mhide"> · NEO GEO 改版</span></p>' +
+        '<div class="sk-acts"><button class="sk-cta" type="button">' + PLAY + '立即开玩</button><button class="sk-ghost" type="button">查看键位</button></div>' +
+      '</div>' +
+      '<span class="sk6-hot">热门</span>' +
+      '<div class="sk6-art"><img src="assets/posters/kof97.jpg" alt="拳皇97"></div>' +
+      // ---- 7 日落合成波 ----
+      '<div class="sk-hero" data-sk="7">' +
+        SUN7 +
+        '<div class="sk7-shade"></div><div class="sk7-floor"></div>' +
+        '<div class="sk-eyebrow sk-eyebrow7">★ NOW PLAYING // <b>TRACK 01</b> — SUNSET SESSION</div>' +
+        '<h2 class="sk-h2 sk-h2-7">拳皇97 <em>风云再起</em></h2>' +
+        '<p class="sk-sub sk-sub7">满气 / 隐藏人物全开 · SNK 1997<span class="sk-mhide"> · NEO GEO 改版</span></p>' +
+        '<div class="sk-acts"><button class="sk-cta" type="button">' + PLAY + '立即开玩</button><button class="sk-ghost" type="button">查看键位</button></div>' +
+        '<div class="sk-st">1P START_ <b>▮</b></div>' +
+      '</div>' +
+      // ---- 12 午夜蓝金 ----
+      '<div class="sk-hero" data-sk="12">' +
+        '<div class="sk-orn">GRAND SALON · 午夜专享 <i>◆</i> N° 01</div>' +
+        '<h2 class="sk-h2 sk-h2-12">拳皇97</h2>' +
+        '<div class="sk-subline sk-subline12"><b>风云再起</b><em>The King of Fighters</em></div>' +
+        '<p class="sk-deck sk-deck12">每回合开局满 3 格能量，出招命中回气；暴走八神、暴走莉安娜等 5 名隐藏角色直接选用，ADVANCED / EXTRA 双模式。</p>' +
+        '<div class="sk-meta sk-meta12">SNK<i>◆</i>1997<i>◆</i>NEO GEO 改版<i>◆</i>格斗</div>' +
+        '<div class="sk-acts"><button class="sk-cta" type="button">立即开玩</button><button class="sk-ghost" type="button">查看键位</button></div>' +
+      '</div>' +
+      '<div class="sk12-fig"><div class="sk12-frame"><img src="assets/posters/kof97.jpg" alt="拳皇97"><span class="sk12-tag">PLANCHE N°01 — KOF \'97</span></div></div>' +
+      // ---- 13 液态银 ----
+      '<div class="sk-hero" data-sk="13">' +
+        '<div class="sk-eyebrow sk-eyebrow13"><i></i>LIQUID METAL · 本期精选 N°01</div>' +
+        '<h2 class="sk-h2 sk-h2-13">拳皇97</h2>' +
+        '<div class="sk-subline sk-subline13"><b>风云再起</b><em>THE KING OF FIGHTERS \'97 PLUS</em></div>' +
+        '<p class="sk-deck sk-deck13">每回合开局满 3 格能量，出招命中回气；暴走八神、暴走莉安娜等 5 名隐藏角色直接选用，ADVANCED / EXTRA 双模式。</p>' +
+        '<div class="sk-meta sk-meta13">SNK<i>/</i>1997<i>/</i>NEO GEO 改版<i>/</i>格斗</div>' +
+        '<div class="sk-acts"><button class="sk-cta" type="button">立即开玩<i></i></button><button class="sk-ghost" type="button">查看键位</button></div>' +
+      '</div>' +
+      '<div class="sk13-art"><div class="sk13-orb"></div><div class="sk13-bezel"><img src="assets/posters/kof97.jpg" alt="拳皇97"></div><span class="sk13-chip">UNIT 01 — READY</span></div>';
+
+    if (heroEl){
+      var hbox = document.createElement('div');
+      hbox.innerHTML = HERO_HTML;
+      var hfrag = document.createDocumentFragment();
+      while (hbox.firstChild) hfrag.appendChild(hbox.firstChild);
+      heroEl.appendChild(hfrag);
+      heroEl.addEventListener('click', function(e){
+        var t = e.target; if (!t || !t.closest) return;
+        if (t.closest('.sk-cta')){
+          var first = grid.querySelector('.game:not(.hide):not(.pg-hide)');
+          if (first) first.click();
+        } else if (t.closest('.sk-ghost')){
+          if (typeof openDetail === 'function') openDetail('kof97');
+        }
+      });
+    }
+
+    /* ============ 3. 装饰层（6 号晴空云朵太阳 / 2 号侧栏文案） ============ */
+    var deco = document.createElement('div');
+    deco.id = 'skDeco'; deco.setAttribute('aria-hidden', 'true');
+    deco.innerHTML =
+      '<div class="sk6-decor"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>' +
+      '<div class="sk2-label">游戏库 / LIBRARY</div>' +
+      '<div class="sk2-foot">28 款街机 · 全部本地加载<br>点开即玩 · 无需安装</div>';
+    lobby.insertBefore(deco, lobby.firstChild);
+
+    /* ============ 4. 2 号顶部标题栏 / 导航动态文案 / 手机端搜索胶囊 ============ */
+    if (mechMain && heroEl){
+      var tbar = document.createElement('div');
+      tbar.className = 'sk2-top'; tbar.id = 'sk2Top';
+      tbar.innerHTML = '<div class="sk2-ttl"><h1 id="sk2Title">全部游戏</h1><span class="sk2-count"><b id="sk2Num">28</b> 款经典街机 · 即点即玩</span></div>';
+      mechMain.insertBefore(tbar, heroEl);
+    }
+    if (navZone){
+      var nm = document.createElement('div');
+      nm.className = 'sk-navmeta'; nm.id = 'skNavMeta';
+      navZone.appendChild(nm);
+    }
+    var MS = { '1':'搜索 28 款经典街机', '7':'搜索 28 款经典街机', '12':'搜索 28 款经典游戏', '13':'搜索 28 款经典游戏' };
+    if (headEl){
+      Object.keys(MS).forEach(function(id){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'sk-msearch'; b.setAttribute('data-sk', id);
+        b.innerHTML = SEARCH + '<span>' + MS[id] + '</span>';
+        headEl.parentNode.insertBefore(b, headEl.nextSibling);
+        b.addEventListener('click', function(){ var sb = $('searchBtn'); if (sb) sb.click(); });
+      });
+    }
+
+    /* ============ 5. 动态数字同步（页码 / 分类名 / 当前数量） ============ */
+    function syncDynamic(){
+      var tid = lobby.getAttribute('data-lobby-skin') || '';
+      var txt = (pgNumEl && pgNumEl.textContent) || '01 / 04';
+      var m = /(\d+)\D+(\d+)/.exec(txt), cur = m ? pad(+m[1]) : '01', pages = m ? pad(+m[2]) : '04';
+      var onTab = tabsEl ? tabsEl.querySelector('.tab.on') : null;
+      var cat = onTab ? onTab.getAttribute('data-cat') : 'all';
+      var n = 0;
+      cards.forEach(function(c){ if (!c.classList.contains('hide')) n++; });
+      if (navZone){ navZone.setAttribute('data-pg', cur); navZone.setAttribute('data-pages', pages); }
+      var subEl = lobby.querySelector('.mech-pager .pg-tri.l');
+      if (subEl){ subEl.setAttribute('data-sub', (cat === 'all' ? '全部' : cat) + ' · 第 ' + (+cur) + ' 页 / 共 ' + (+pages) + ' 页'); }
+      var t = $('sk2Title'); if (t) t.textContent = cat === 'all' ? '全部游戏' : cat + '游戏';
+      var num = $('sk2Num'); if (num) num.textContent = n;
+      var nmEl = $('skNavMeta');
+      if (nmEl){
+        if (tid === '7') nmEl.innerHTML = 'SUNSET SESSION · <b>PAGE ' + cur + '</b> / ' + pages;
+        else if (tid === '13') nmEl.innerHTML = 'SYSTEM <b>' + cur + '</b> / ' + pages + ' — ALL UNITS ONLINE';
+        else if (tid === '6') nmEl.innerHTML = '<span>晴空电玩日 </span><b>PAGE ' + cur + ' / ' + pages + '</b>';
+        else nmEl.innerHTML = '';
+      }
+    }
+
+    /* ============ 6. 换肤抽屉：六款皮肤 + 每日轮换开关 ============ */
     function setDrawer(open){ drawer.classList.toggle('hidden', !open); drawer.setAttribute('aria-hidden', open ? 'false' : 'true'); }
+    function toast(msg){
+      var el = $('ktoast');
+      if (el){ el.textContent = msg; el.classList.add('show'); clearTimeout(window.__skinToast); window.__skinToast = setTimeout(function(){ el.classList.remove('show'); }, 1900); }
+    }
+    var autoRow = document.createElement('button');
+    autoRow.type = 'button'; autoRow.id = 'skinAuto'; autoRow.className = 'skin-auto';
+    autoRow.innerHTML = '<span class="sa-dot"></span><span class="sa-txt"><b>每日轮换</b><i>按日期每天自动换一套 · 今日「' + cfg(todayId()).name + '」</i></span><em class="sa-sw"><span></span></em>';
+    skinGridEl.parentNode.insertBefore(autoRow, skinGridEl);
+    skinGridEl.innerHTML = THEMES.map(function(t, i){
+      return '<button type="button" class="skin-card" data-skin="' + t.id + '">' +
+        '<span class="skin-thumb" style="background-image:url(assets/mech/preview-' + t.id + '.jpg)"><i class="skin-today">今日</i></span>' +
+        '<span class="skin-name"><b>' + (i + 1) + '</b><span>' + t.name + '</span><small>' + t.sub + '</small></span></button>';
+    }).join('');
+    var curLine = document.createElement('div');
+    curLine.className = 'skin-now';
+    var panelHead = drawer.querySelector('.skin-panel-head');
+    if (panelHead) panelHead.insertAdjacentElement('afterend', curLine);
+
     function apply(id){
-      var tid = has(id) ? String(id) : THEMES[0].id;
-      THEMES.forEach(function(t){ lobby.classList.remove('skin-' + t.id); });
+      var tid = has(id) ? String(id) : todayId();
+      ORDER.forEach(function(n){ lobby.classList.remove('skin-' + n); });
       lobby.classList.add('skin-' + tid);
       lobby.setAttribute('data-lobby-skin', tid);
       document.documentElement.setAttribute('data-lobby-skin', tid);
-      grid.querySelectorAll('.skin-card').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-skin') === tid); });
+      var today = todayId();
+      skinGridEl.querySelectorAll('.skin-card').forEach(function(c){
+        c.classList.toggle('on', c.getAttribute('data-skin') === tid);
+        c.classList.toggle('is-today', c.getAttribute('data-skin') === today);
+      });
+      var auto = !saved();
+      autoRow.classList.toggle('on', auto);
+      curLine.innerHTML = '当前：<b>' + cfg(tid).name + '</b>' + (auto ? ' · 每日轮换（今日）' : ' · 手动选定');
       fab.title = '当前皮肤：' + cfg(tid).name + '（点击换肤）';
+      var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', cfg(tid).color);
+      syncDynamic();
     }
-    function save(id){ try { localStorage.setItem(KEY, String(id)); } catch(err){} }
-    grid.innerHTML = THEMES.map(function(t, i){
-      return '<button type="button" class="skin-card" data-skin="' + t.id + '">' +
-        '<span class="skin-thumb" style="background-image:url(assets/mech/preview-' + t.id + '.jpg)"></span>' +
-        '<span class="skin-name"><b>' + (i + 1) + '</b>' + t.name + '</span></button>';
-    }).join('');
-    grid.addEventListener('click', function(e){
+    skinGridEl.addEventListener('click', function(e){
       var c = e.target && e.target.closest ? e.target.closest('.skin-card') : null;
       if (!c) return;
       var id = c.getAttribute('data-skin');
-      save(id); apply(id); setDrawer(false);
-      var el = $('ktoast');
-      if (el){ el.textContent = '已切换：' + cfg(id).name; el.classList.add('show'); clearTimeout(window.__skinToast); window.__skinToast = setTimeout(function(){ el.classList.remove('show'); }, 1700); }
+      store(id); apply(id); setDrawer(false);
+      toast('已切换：' + cfg(id).name);
+    });
+    autoRow.addEventListener('click', function(){
+      store(''); apply(todayId()); setDrawer(false);
+      toast('每日轮换已开启 · 今日：' + cfg(todayId()).name);
     });
     var closeBtn = $('skinClose');
     if (closeBtn) closeBtn.addEventListener('click', function(){ setDrawer(false); });
-    var hero = $('lobbyHero');
-    if (hero){
-      var heroBtn = hero.querySelector('.hero-btn');
-      if (heroBtn) heroBtn.addEventListener('click', function(){
-        var first = $('grid') && $('grid').querySelector('.game:not(.hide)');
-        if (first) first.click();
-      });
-    }
     fab.addEventListener('click', function(){ setDrawer(drawer.classList.contains('hidden')); });
     drawer.addEventListener('click', function(e){ if (e.target === drawer) setDrawer(false); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !drawer.classList.contains('hidden')) setDrawer(false); });
+
+    /* ============ 7. 初始化 + 监听分页 / 分类 / 搜索变化 + 跨零点自动换肤 ============ */
+    if (window.MutationObserver){
+      if (pgNumEl) new MutationObserver(syncDynamic).observe(pgNumEl, { childList:true, characterData:true, subtree:true });
+      if (tabsEl) new MutationObserver(function(){ setTimeout(syncDynamic, 0); }).observe(tabsEl, { attributes:true, subtree:true, attributeFilter:['class'] });
+      new MutationObserver(function(){ setTimeout(syncDynamic, 0); }).observe(grid, { attributes:true, subtree:true, attributeFilter:['class'] });
+    }
     var init = '';
     try {
-      var m = /[?&]skin=([0-9]+)/.exec(location.search);
+      var m = /[?&]skin=(\d+)/.exec(location.search);
       if (m && has(m[1])) init = m[1];
-      if (!init){ var saved = localStorage.getItem(KEY); if (saved && has(saved)) init = saved; }
     } catch(err){}
-    apply(init || THEMES[0].id);
+    apply(init || saved() || todayId());
+    setInterval(function(){
+      try {
+        if (!saved() && !(/[?&]skin=/.test(location.search))){
+          var t = todayId();
+          if (lobby.getAttribute('data-lobby-skin') !== t) apply(t);
+        }
+      } catch(err){}
+    }, 60000);
   })();
   renderPage();
   setSel(0);
