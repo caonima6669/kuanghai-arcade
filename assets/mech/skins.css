@@ -1,0 +1,344 @@
+/* =========================================================
+   游戏厅选定两款皮肤：3 白瓷指挥台 / 4 酒红绒幕剧院
+   只覆盖大厅外观；不改动游戏清单、ROM、BIOS、按键与模拟器逻辑。
+   ========================================================= */
+
+/* ---------- 换肤抽屉与导航入口（公共） ---------- */
+#lobby .skin-tab{
+  display:flex;align-items:center;justify-content:center;gap:7px;flex:none;
+  min-width:104px;height:42px;padding:0 16px;border-radius:999px;cursor:pointer;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px;font-weight:800;letter-spacing:.06em;
+}
+#lobby .skin-tab svg{width:21px;height:21px;display:block;}
+#lobby .skin-tab span{line-height:1;}
+
+.skin-drawer{
+  position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(8,10,14,.62);backdrop-filter:blur(6px);
+}
+.skin-drawer.hidden{display:none;}
+.skin-panel{
+  width:min(580px,92vw);border-radius:24px;padding:22px;
+  background:#171b21;color:#fff;box-shadow:0 28px 80px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.skin-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px;}
+.skin-panel-head b{display:block;font-size:21px;letter-spacing:.04em;}
+.skin-panel-head span{display:block;margin-top:5px;font-size:13px;color:#aab2bd;}
+.skin-panel-head button{
+  width:38px;height:38px;border:0;border-radius:50%;background:#2a3038;color:#fff;font-size:24px;line-height:1;cursor:pointer;
+}
+.skin-panel-head button:hover{background:#3a424c;}
+.skin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.skin-card{
+  overflow:hidden;border:1px solid #3a414b;border-radius:18px;background:#222831;color:#fff;
+  cursor:pointer;text-align:left;padding:0;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.skin-card:hover{transform:translateY(-2px);}
+.skin-thumb{position:relative;display:block;height:172px;background-position:center;background-size:cover;}
+.skin-thumb i{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.28));}
+.skin-name{display:flex;align-items:center;gap:8px;padding:13px 14px;font-size:15px;font-weight:800;}
+.skin-name b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#2f6fed;color:#fff;font-size:13px;}
+.skin-card.on{border-color:#2f6fed;box-shadow:0 0 0 2px rgba(47,111,237,.72),0 10px 28px rgba(47,111,237,.22);}
+
+/* 大厅概念横幅：默认隐藏，仅 3 号皮肤显示 */
+#lobby .lobby-hero{display:none;}
+#lobby.skin-3 .mech-vent,#lobby.skin-3 .mech-hex,
+#lobby.skin-4 .mech-vent,#lobby.skin-4 .mech-hex{display:none !important;}
+#lobby.skin-3 .mech-current,#lobby.skin-4 .mech-current{display:none !important;}
+
+/* =========================================================
+   3 号 · 白瓷指挥台
+   ========================================================= */
+#lobby.skin-3.mech-lobby{
+  background:
+    radial-gradient(900px 520px at 16% 8%,rgba(255,255,255,.96),transparent 60%),
+    radial-gradient(760px 520px at 86% 20%,rgba(211,226,244,.8),transparent 62%),
+    linear-gradient(135deg,#f5f8fc 0%,#e9eff6 48%,#f8fafc 100%);
+}
+#lobby.skin-3.mech-lobby::after{display:none;}
+#lobby.skin-3 .mech-main{
+  width:min(1280px,94vw);height:min(820px,92dvh);
+  background:rgba(255,255,255,.86);border:1px solid #e2e9f1;border-radius:30px;
+  box-shadow:0 28px 60px rgba(74,103,138,.22),inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter:blur(10px);
+}
+#lobby.skin-3 .mech-main::before{display:none;}
+#lobby.skin-3 .mech-main::after{display:none;}
+
+/* 顶部标题与搜索 */
+#lobby.skin-3 .mech-head{height:96px;padding:18px 46px 0;}
+#lobby.skin-3 .mech-brand{position:relative;gap:14px;}
+#lobby.skin-3 .mech-brand::before{
+  content:"";flex:none;width:34px;height:34px;border-radius:9px;
+  background:
+    linear-gradient(#1768d8,#1768d8) center/100% 11px no-repeat,
+    linear-gradient(#1768d8,#1768d8) center/11px 100% no-repeat;
+  filter:drop-shadow(0 3px 5px rgba(23,104,216,.28));
+}
+#lobby.skin-3 .mech-brand h1{
+  width:308px;height:79px;margin:0;transform:none;
+  background:url("skin3-logo.png") center/contain no-repeat;
+  font-size:0;line-height:1;color:transparent;-webkit-text-fill-color:transparent;
+}
+#lobby.skin-3 .mech-brand h1::before{display:none;}
+#lobby.skin-3 .mech-tag{display:none;}
+#lobby.skin-3 .mech-head::after{display:none;}
+#lobby.skin-3 .mech-search{
+  top:25px;right:46px;width:min(340px,30vw);height:48px;padding:0 12px 0 16px;
+  background:#fff;border:1px solid #d7e0ea;border-radius:999px;clip-path:none;
+  box-shadow:0 8px 22px rgba(74,103,138,.14),inset 0 1px 0 #fff;
+}
+#lobby.skin-3 .search-btn{color:#1768d8;}
+#lobby.skin-3 .search-inp{color:#1f2937;}
+#lobby.skin-3 .search-inp::placeholder{color:#8b98a8;}
+#lobby.skin-3 .s-led{display:none;}
+
+/* 分类 */
+#lobby.skin-3 .mech-nav-zone{height:62px;padding:6px 46px 0;}
+#lobby.skin-3 .tabs{gap:10px;}
+#lobby.skin-3 .tab{
+  min-width:92px;height:38px;padding:0 18px;border:0;border-radius:999px;
+  background:transparent;color:#475569;clip-path:none;box-shadow:none;
+  text-shadow:none;font-weight:800;
+}
+#lobby.skin-3 .tab::before{display:none;}
+#lobby.skin-3 .tab:hover{background:#eef4fb;color:#1768d8;}
+#lobby.skin-3 .tab.on{
+  color:#fff;background:#1768d8;clip-path:none;filter:none;
+  box-shadow:0 8px 18px rgba(23,104,216,.28);text-shadow:none;
+}
+#lobby.skin-3 .skin-tab{background:#fff;color:#1768d8;border:1px solid #d7e0ea;box-shadow:0 6px 16px rgba(74,103,138,.12);}
+#lobby.skin-3 .skin-tab:hover{background:#eef4fb;}
+
+/* 横幅 */
+#lobby.skin-3 .lobby-hero{
+  display:block;position:relative;flex:none;height:136px;margin:0 46px 14px;border-radius:24px;overflow:hidden;
+  background:linear-gradient(90deg,rgba(13,37,86,.92) 0%,rgba(20,64,132,.72) 46%,rgba(23,104,216,.18) 100%),
+    url("../posters/kof97.jpg") right center/cover no-repeat;
+  box-shadow:0 14px 30px rgba(23,64,120,.22);
+}
+#lobby.skin-3 .hero-copy{position:absolute;left:34px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;}
+#lobby.skin-3 .hero-copy b{font-family:"Noto Sans SC",sans-serif;font-size:27px;font-weight:900;color:#fff;letter-spacing:.05em;}
+#lobby.skin-3 .hero-copy span{font-size:14px;color:#dbeafe;letter-spacing:.14em;}
+#lobby.skin-3 .hero-btn{
+  align-self:flex-start;margin-top:4px;height:38px;padding:0 22px;border:0;border-radius:999px;
+  background:#1768d8;color:#fff;font-weight:800;letter-spacing:.1em;cursor:pointer;
+  box-shadow:0 8px 18px rgba(23,104,216,.34);
+}
+
+/* 卡片墙 */
+#lobby.skin-3 .pwrap{
+  margin:0 46px;padding:8px 44px 10px;background:transparent;border:0;border-radius:24px;
+  clip-path:none;box-shadow:none;
+}
+#lobby.skin-3 .pwrap::before{display:none;}
+#lobby.skin-3 .game{
+  background:#fff;border:1px solid #e5ecf3;border-radius:22px;padding:10px 10px 12px;
+  filter:drop-shadow(0 10px 14px rgba(74,103,138,.18));
+}
+#lobby.skin-3 .game:hover,#lobby.skin-3 .game.sel,#lobby.skin-3 .game:focus-visible{
+  transform:translateY(-3px);filter:drop-shadow(0 14px 20px rgba(74,103,138,.24));
+}
+#lobby.skin-3 .poster{height:70%;overflow:visible;border-radius:16px;background:#e9eff6;box-shadow:inset 0 0 0 1px #eef2f7;}
+#lobby.skin-3 .poster .foil{background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(15,23,42,.22) 100%);}
+#lobby.skin-3 .poster .g-title{
+  position:absolute;left:6px;right:6px;bottom:-32px;margin:0;color:#1f2937;background:transparent;
+  text-shadow:none;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#lobby.skin-3 .game.sel .poster,#lobby.skin-3 .game:focus-visible .poster{box-shadow:inset 0 0 0 2px #1768d8;}
+
+/* 箭头与页码 */
+#lobby.skin-3 .pgarrow{width:56px;height:96px;filter:drop-shadow(0 6px 12px rgba(74,103,138,.2));}
+#lobby.skin-3 .pgarrow svg path{stroke:#7d8ea3;}
+#lobby.skin-3 .pgarrow.left{left:-18px;}
+#lobby.skin-3 .pgarrow.right{right:-18px;}
+#lobby.skin-3 .mech-pager{height:44px;}
+#lobby.skin-3 .pg-plate{
+  min-width:150px;height:34px;background:#eef3f8;border:1px solid #d7e0ea;border-radius:999px;clip-path:none;
+  box-shadow:0 6px 14px rgba(74,103,138,.12);
+}
+#lobby.skin-3 .pg-plate span{color:#1768d8;text-shadow:none;}
+#lobby.skin-3 .pg-plate::before{display:none;}
+#lobby.skin-3 .pg-tri.l{border-right-color:#1768d8;filter:none;}
+#lobby.skin-3 .pg-tri.r{border-left-color:#1768d8;filter:none;}
+
+/* =========================================================
+   4 号 · 酒红绒幕剧院
+   ========================================================= */
+#lobby.skin-4.mech-lobby{
+  background:
+    radial-gradient(1000px 620px at 50% -8%,rgba(126,31,44,.72),transparent 62%),
+    repeating-linear-gradient(90deg,rgba(58,8,16,.28) 0 34px,rgba(112,24,36,.2) 34px 68px),
+    linear-gradient(180deg,#3a0710 0%,#5a101d 46%,#2a050b 100%);
+}
+#lobby.skin-4.mech-lobby::after{
+  background:radial-gradient(120% 100% at 50% 45%,transparent 42%,rgba(20,2,6,.62) 100%);
+}
+#lobby.skin-4 .mech-main{
+  width:min(1280px,94vw);height:min(820px,92dvh);
+  background:linear-gradient(180deg,rgba(74,13,22,.94),rgba(46,7,13,.96));
+  border:1px solid #b98a48;border-radius:30px;
+  box-shadow:0 0 0 1px rgba(62,28,12,.9),0 28px 64px rgba(18,2,5,.62),inset 0 0 0 1px rgba(185,138,72,.22);
+}
+#lobby.skin-4 .mech-main::before{display:none;}
+#lobby.skin-4 .mech-main::after{display:none;}
+
+/* 标题、副标题、搜索 */
+#lobby.skin-4 .mech-head{height:104px;padding:18px 46px 0;}
+#lobby.skin-4 .mech-brand{position:relative;}
+#lobby.skin-4 .mech-brand h1{
+  width:330px;height:96px;margin:0;transform:none;
+  background:url("skin4-logo.png") center/contain no-repeat;
+  font-size:0;line-height:1;color:transparent;-webkit-text-fill-color:transparent;
+}
+#lobby.skin-4 .mech-brand h1::before{display:none;}
+#lobby.skin-4 .mech-tag{display:none;}
+#lobby.skin-4 .mech-brand::after{
+  content:"重温经典 · 狂嗨不停";position:absolute;left:4px;top:72px;color:#d8b47a;
+  font-family:"Noto Serif SC",serif;font-size:14px;letter-spacing:.22em;
+}
+#lobby.skin-4 .mech-head::after{display:none;}
+#lobby.skin-4 .mech-search{
+  top:28px;right:46px;width:min(340px,30vw);height:48px;padding:0 12px 0 16px;
+  background:linear-gradient(180deg,rgba(52,16,17,.9),rgba(34,9,12,.94));
+  border:1px solid #b98a48;border-radius:999px;clip-path:none;
+  box-shadow:inset 0 0 12px rgba(0,0,0,.42),0 8px 20px rgba(0,0,0,.32);
+}
+#lobby.skin-4 .search-btn{color:#e8c584;}
+#lobby.skin-4 .search-inp{color:#f3e5c4;}
+#lobby.skin-4 .search-inp::placeholder{color:#b99a70;}
+#lobby.skin-4 .s-led{display:none;}
+
+/* 分类 */
+#lobby.skin-4 .mech-nav-zone{height:62px;padding:10px 46px 0;}
+#lobby.skin-4 .tabs{gap:12px;}
+#lobby.skin-4 .tab{
+  min-width:104px;height:38px;padding:0 20px;border:1px solid #8a6334;border-radius:14px;
+  background:linear-gradient(180deg,rgba(62,24,18,.92),rgba(35,11,12,.95));clip-path:none;
+  color:#e8c584;box-shadow:inset 0 1px 0 rgba(232,197,132,.18),0 6px 14px rgba(0,0,0,.28);text-shadow:none;
+}
+#lobby.skin-4 .tab::before{display:none;}
+#lobby.skin-4 .tab:hover{filter:brightness(1.16);color:#fff;}
+#lobby.skin-4 .tab.on{
+  color:#3a1608;background:linear-gradient(180deg,#f0d196,#c9964a);border-color:#e5bd76;
+  clip-path:none;filter:none;box-shadow:0 8px 18px rgba(185,138,72,.28);text-shadow:none;
+}
+#lobby.skin-4 .skin-tab{background:rgba(52,16,17,.9);color:#e8c584;border:1px solid #8a6334;}
+#lobby.skin-4 .skin-tab:hover{background:rgba(82,30,26,.92);}
+
+/* 卡片墙 */
+#lobby.skin-4 .pwrap{
+  margin:0 46px;padding:8px 44px 10px;background:transparent;border:0;border-radius:24px;
+  clip-path:none;box-shadow:none;
+}
+#lobby.skin-4 .pwrap::before{display:none;}
+#lobby.skin-4 .game{
+  background:linear-gradient(180deg,rgba(72,17,27,.92),rgba(38,8,14,.96));
+  border:1px solid #b98a48;border-radius:18px;padding:10px 10px 12px;
+  filter:drop-shadow(0 10px 16px rgba(18,2,5,.48));
+}
+#lobby.skin-4 .game:hover,#lobby.skin-4 .game.sel,#lobby.skin-4 .game:focus-visible{
+  transform:translateY(-3px);filter:drop-shadow(0 14px 22px rgba(18,2,5,.58));
+}
+#lobby.skin-4 .poster{height:100%;border-radius:12px;background:#26070d;box-shadow:inset 0 0 0 1px rgba(185,138,72,.38);}
+#lobby.skin-4 .poster .foil{background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(62,10,18,.52) 78%,rgba(58,9,17,.96) 100%);}
+#lobby.skin-4 .poster .g-title{
+  left:0;right:0;bottom:0;padding:10px 6px 9px;color:#f4e5c4;
+  background:linear-gradient(180deg,rgba(82,16,25,.08),rgba(58,10,18,.96));
+  text-shadow:0 2px 3px #160206;
+}
+#lobby.skin-4 .game.sel .poster,#lobby.skin-4 .game:focus-visible .poster{box-shadow:inset 0 0 0 2px #e5bd76;}
+
+/* 箭头与页码 */
+#lobby.skin-4 .pgarrow{width:56px;height:96px;filter:drop-shadow(0 6px 14px rgba(18,2,5,.5));}
+#lobby.skin-4 .pgarrow svg path{stroke:#e8c584;}
+#lobby.skin-4 .pgarrow.left{left:-18px;}
+#lobby.skin-4 .pgarrow.right{right:-18px;}
+#lobby.skin-4 .mech-pager{height:44px;}
+#lobby.skin-4 .pg-plate{
+  min-width:150px;height:34px;background:rgba(35,11,12,.92);border:1px solid #8a6334;border-radius:999px;clip-path:none;
+  box-shadow:inset 0 1px 0 rgba(232,197,132,.18),0 6px 14px rgba(0,0,0,.32);
+}
+#lobby.skin-4 .pg-plate span{color:#f4e5c4;text-shadow:0 1px 2px #160206;}
+#lobby.skin-4 .pg-plate::before{display:none;}
+#lobby.skin-4 .pg-tri.l{border-right-color:#e8c584;filter:none;}
+#lobby.skin-4 .pg-tri.r{border-left-color:#e8c584;filter:none;}
+
+/* =========================================================
+   手机端适配（≤900px）
+   ========================================================= */
+@media (max-width:900px){
+  /* 3 号手机 */
+  #lobby.skin-3.mech-lobby{background:linear-gradient(180deg,#f5f8fc 0%,#e9eff6 100%);}
+  #lobby.skin-3 .mech-main{background:transparent;border:0;box-shadow:none;padding:calc(12px + env(safe-area-inset-top)) 12px 0;}
+  #lobby.skin-3 .mech-head{height:auto;min-height:54px;padding:0 2px;}
+  #lobby.skin-3 .mech-brand{gap:10px;}
+  #lobby.skin-3 .mech-brand::before{width:24px;height:24px;border-radius:7px;}
+  #lobby.skin-3 .mech-brand h1{width:178px;height:46px;}
+  #lobby.skin-3 .mech-search{position:relative;right:auto;top:auto;bottom:auto;left:auto;width:38px;height:38px;background:transparent;border:0;box-shadow:none;}
+  #lobby.skin-3 .mech-search.open{left:48px;right:2px;width:auto;background:#fff;border:1px solid #d7e0ea;border-radius:999px;}
+  #lobby.skin-3 .mech-nav-zone{display:grid;grid-template-columns:1fr 42px;align-items:center;gap:8px;padding:10px 0 0;}
+  #lobby.skin-3 .tabs{gap:7px;}
+  #lobby.skin-3 .tab{flex:1;min-width:0;height:35px;padding:0 2px;font-size:14px;}
+  #lobby.skin-3 .skin-tab{flex:none;min-width:72px;height:35px;padding:0 10px;font-size:13px;}
+  #lobby.skin-3 .skin-tab span{display:none;}
+  #lobby.skin-3 .mech-search{position:static;width:38px;height:38px;justify-self:end;}
+  #lobby.skin-3 .lobby-hero{height:112px;margin:12px 2px 14px;border-radius:20px;}
+  #lobby.skin-3 .hero-copy{left:18px;}
+  #lobby.skin-3 .hero-copy b{font-size:19px;}
+  #lobby.skin-3 .hero-copy span{font-size:12px;}
+  #lobby.skin-3 .hero-btn{height:32px;padding:0 16px;font-size:13px;}
+  #lobby.skin-3 .pwrap{margin:0;padding:0;}
+  #lobby.skin-3 .game{border-radius:20px;}
+  #lobby.skin-3 .poster{height:72%;overflow:visible;}
+  #lobby.skin-3 .poster .g-title{position:absolute;left:4px;right:4px;bottom:-28px;font-size:14px;margin:0;}
+  #lobby.skin-3 .mobile-dock{
+    background:linear-gradient(180deg,#ffffff,#eef3f8);border-top:1px solid #d7e0ea;
+    box-shadow:0 -8px 24px rgba(74,103,138,.16);
+  }
+  #lobby.skin-3 .mobile-dock::before,#lobby.skin-3 .mobile-dock::after{display:none;}
+  #lobby.skin-3 .dock-item{color:#64748b;}
+  #lobby.skin-3 .dock-item.is-on{color:#1768d8;}
+  #lobby.skin-3 .dock-item.is-on svg{color:#1768d8;filter:none;}
+  #lobby.skin-3 .dock-item.is-on span{background:#1768d8;color:#fff;}
+  #lobby.skin-3 .dock-power{
+    background:radial-gradient(circle at 35% 28%,#ffffff,#dbeafe 58%,#1768d8);
+    border-color:#d7e0ea;color:#1768d8;box-shadow:0 0 0 3px rgba(23,104,216,.18),0 7px 18px rgba(23,104,216,.24);
+  }
+
+  /* 4 号手机 */
+  #lobby.skin-4.mech-lobby{
+    background:
+      repeating-linear-gradient(90deg,rgba(58,8,16,.28) 0 26px,rgba(112,24,36,.18) 26px 52px),
+      linear-gradient(180deg,#3a0710,#2a050b);
+  }
+  #lobby.skin-4 .mech-main{background:transparent;border:0;box-shadow:none;padding:calc(12px + env(safe-area-inset-top)) 12px 0;}
+  #lobby.skin-4 .mech-head{height:auto;min-height:54px;padding:0 2px;}
+  #lobby.skin-4 .mech-brand h1{width:190px;height:55px;}
+  #lobby.skin-4 .mech-brand::after{top:48px;left:2px;font-size:11px;letter-spacing:.16em;}
+  #lobby.skin-4 .mech-search{position:relative;right:auto;top:auto;bottom:auto;left:auto;width:38px;height:38px;background:transparent;border:0;box-shadow:none;}
+  #lobby.skin-4 .mech-search.open{left:48px;right:2px;width:auto;background:linear-gradient(180deg,rgba(52,16,17,.9),rgba(34,9,12,.94));border:1px solid #b98a48;border-radius:999px;}
+  #lobby.skin-4 .mech-nav-zone{display:grid;grid-template-columns:1fr 42px;align-items:center;gap:8px;padding:10px 0 0;}
+  #lobby.skin-4 .tabs{gap:7px;}
+  #lobby.skin-4 .tab{flex:1;min-width:0;height:35px;padding:0 2px;font-size:14px;}
+  #lobby.skin-4 .skin-tab{flex:none;min-width:72px;height:35px;padding:0 10px;font-size:13px;}
+  #lobby.skin-4 .skin-tab span{display:none;}
+  #lobby.skin-4 .mech-search{position:static;width:38px;height:38px;justify-self:end;}
+  #lobby.skin-4 .pwrap{margin:0;padding:0;}
+  #lobby.skin-4 .game{border-radius:16px;}
+  #lobby.skin-4 .poster{height:100%;}
+  #lobby.skin-4 .mobile-dock{
+    background:linear-gradient(180deg,#4a1018,#26070d);border-top:1px solid #8a6334;
+    box-shadow:0 -8px 24px rgba(18,2,5,.5);
+  }
+  #lobby.skin-4 .mobile-dock::before,#lobby.skin-4 .mobile-dock::after{display:none;}
+  #lobby.skin-4 .dock-item{color:#d8b47a;}
+  #lobby.skin-4 .dock-item.is-on{color:#fff;}
+  #lobby.skin-4 .dock-item.is-on svg{color:#e8c584;filter:none;}
+  #lobby.skin-4 .dock-item.is-on span{background:#b98a48;color:#2a0a08;}
+  #lobby.skin-4 .dock-power{
+    background:radial-gradient(circle at 35% 28%,#f0d196,#c9964a 62%,#7a3b16);
+    border-color:#b98a48;color:#2a0a08;box-shadow:0 0 0 3px rgba(185,138,72,.28),0 7px 18px rgba(18,2,5,.4);
+  }
+}
