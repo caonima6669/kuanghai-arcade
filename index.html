@@ -599,6 +599,15 @@
     <a class="game" data-id="varth" data-cat="射击" data-sub="VARTH · OPERATION THUNDERSTORM · 竖版" tabindex="0">
       <div class="poster"><img src="assets/posters/varth.jpg" alt="威虎战机" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">威虎战机</div></div>
     </a>
+    <a class="game" data-id="raiden" data-cat="射击" data-sub="RAIDEN · SEIBU 1990 · 竖版" tabindex="0">
+      <div class="poster"><img src="assets/posters/raiden.jpg" alt="雷电" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">雷电</div></div>
+    </a>
+    <a class="game" data-id="aerofgt" data-cat="射击" data-sub="AERO FIGHTERS · SONIC WINGS · 竖版" tabindex="0">
+      <div class="poster"><img src="assets/posters/aerofgt.jpg" alt="四国战机" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">四国战机</div></div>
+    </a>
+    <a class="game" data-id="snowbros" data-cat="过关" data-sub="SNOW BROS. · NICK &amp; TOM" tabindex="0">
+      <div class="poster"><img src="assets/posters/snowbros.jpg" alt="雪人兄弟" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">雪人兄弟</div></div>
+    </a>
   </main>
   <button class="pgarrow left" id="pgL" type="button" aria-label="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5L7 12l8 7.5"/></svg></button>
   <button class="pgarrow right" id="pgR" type="button" aria-label="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5L17 12l-8 7.5"/></svg></button>
@@ -606,7 +615,7 @@
 
   <div class="foot">
     <div class="orn"><i></i></div>
-    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 20 款经典内置直开</div>
+    <div class="foot-tip">方向键选择 · Enter 启动 · 点击海报即玩 · 23 款经典内置直开</div>
   </div>
 </div>
 
@@ -850,6 +859,16 @@
     { t:'A', s:'连发', toggle:0, c:'a', pos:'1 / 1' },
     { t:'B', s:'大宝', i:8, c:'b', pos:'1 / 2' }
   ];
+  // 雷电 / 四国战机（纵版射击）：A = 主炮连发，B = 炸弹
+  var SHOOT_BTNS = [
+    { t:'A', s:'连发', i:0, c:'a', pos:'1 / 1', turbo:true },
+    { t:'B', s:'炸弹', i:8, c:'b', pos:'1 / 2' }
+  ];
+  // 雪人兄弟：A = 喷雪，B = 跳跃
+  var SNOW_BTNS = [
+    { t:'A', s:'喷雪', i:0, c:'a', pos:'1 / 1' },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'1 / 2' }
+  ];
   var KOF_BTNS = [
     { t:'S', s:'必杀', superKey:true, c:'s', pos:'2 / 1' },
     { t:'E', s:'爆气', macro:[0,8,1], hold:150, c:'e', pos:'1 / 2' },
@@ -980,6 +999,24 @@
       bytes:1544618, romName:'varth.zip', rom: 'assets/roms/varth.zip', bios:false,
       desc:'CAPCOM 1992 年街机纵版卷轴射击经典《威虎战机：雷暴行动》：驾驶战机在 30 关空中大战里对抗被 DUO 控制的超级电脑。竖屏竖着玩：A 键点一下自动连发（不用一直按住，再点一下取消），B 键大宝炸弹 Mega Crash 无限放。',
       keys:'方向键移动 · X 攻击 · Z 大宝炸弹 · V 投币 · Enter 开始', btns:VARTH_BTNS
+    },
+    raiden: {
+      id:'raiden', n:21, name:'雷电', en:'RAIDEN', year:'1990', maker:'SEIBU KAIHATSU', sys:'街机竖版', cat:'射击',
+      bytes:1077882, romName:'raiden.zip', rom:'assets/roms/raiden.zip', bios:false,
+      desc:'SEIBU 1990 年纵版卷轴射击经典《雷电》：驾驶红蓝两架雷电战机对抗外星机械军团，8 关大战。红/蓝武器切换（散射 / 激光）、追踪导弹、全屏炸弹，双人合作。',
+      keys:'方向键移动 · X 主炮连发 · Z 炸弹 · V 投币 · Enter 开始', btns:SHOOT_BTNS
+    },
+    aerofgt: {
+      id:'aerofgt', n:22, name:'四国战机', en:'AERO FIGHTERS · SONIC WINGS', year:'1992', maker:'VIDEO SYSTEM', sys:'街机竖版', cat:'射击',
+      bytes:2083061, romName:'aerofgt.zip', rom:'assets/roms/aerofgt.zip', bios:false,
+      desc:'Video System 1992 年纵版射击名作《四国战机》（日版名 Sonic Wings）：美、日、瑞典、英国四国飞行员与战机可选，双人合作 7 关，火力升级与各机专属副武器，节奏轻快爽快。',
+      keys:'方向键移动 · X 主炮连发 · Z 炸弹 · V 投币 · Enter 开始', btns:SHOOT_BTNS
+    },
+    snowbros: {
+      id:'snowbros', n:23, name:'雪人兄弟', en:'SNOW BROS. · NICK & TOM', year:'1990', maker:'TOAPLAN', sys:'街机', cat:'过关',
+      bytes:289681, romName:'snowbros.zip', rom:'assets/roms/snowbros.zip', bios:false,
+      desc:'Toaplan 1990 年经典固定屏平台动作《雪人兄弟》：雪人兄弟 Nick 与 Tom 喷雪把敌人裹成雪球再一脚滚出去，50 关挑战，双人合作，清关解压又耐玩。',
+      keys:'方向键移动 · X 喷雪 · Z 跳跃 · V 投币 · Enter 开始', btns:SNOW_BTNS
     }
   };
 
@@ -1648,6 +1685,7 @@
     var held = { u:0, d:0, l:0, r:0 };
     var tid = null, pid = null, ax = 0, ay = 0;
     function ok(){
+      if (!cur || cur.id !== 'varth') return false;
       if (!document.body.classList.contains('vgame') || !document.body.classList.contains('playing')) return false;
       // 只有内核真正开跑（点过「开始游戏」）才接管画面触摸；否则会在捕获阶段 preventDefault，
       // 把开始按钮的 click 吞掉，导致手机端点「开始游戏」毫无反应。
@@ -2551,7 +2589,7 @@
     document.body.classList.add('playing');
     if (document.body.classList) document.body.classList.toggle('kof97', g.id === 'kof97');
     if (document.body.classList) document.body.classList.toggle('kovg', g.id === 'kov');
-    if (document.body.classList) document.body.classList.toggle('vgame', g.id === 'varth');   // 竖版射击：竖屏显示
+    if (document.body.classList) document.body.classList.toggle('vgame', g.id === 'varth' || g.id === 'raiden' || g.id === 'aerofgt');   // 竖版射击：竖屏显示
     if (window.__kofEnter) window.__kofEnter(g.id === 'kof97');
     if (window.__kovEnter) window.__kovEnter(g.id === 'kov');
     if (window.__orEnter) window.__orEnter(g.id === 'orlegend');
