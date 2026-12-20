@@ -652,6 +652,18 @@
     <a class="game" data-id="mvsc" data-cat="格斗" data-sub="MARVEL VS. CAPCOM · CAPCOM 1998" tabindex="0">
       <div class="poster"><img src="assets/posters/mvsc.jpg" alt="漫威对卡普空" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">漫威对卡普空</div></div>
     </a>
+    <a class="game" data-id="mslug" data-cat="射击" data-sub="METAL SLUG · NEO GEO 1996 · 初代原版" tabindex="0">
+      <div class="poster"><img src="assets/posters/mslug.jpg" alt="合金弹头1" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">合金弹头1</div></div>
+    </a>
+    <a class="game" data-id="avsp" data-cat="过关" data-sub="ALIEN VS. PREDATOR · CAPCOM 1994 · CPS2" tabindex="0">
+      <div class="poster"><img src="assets/posters/avsp.jpg" alt="异形大战铁血战士" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">异形大战铁血战士</div></div>
+    </a>
+    <a class="game" data-id="contra" data-cat="射击" data-sub="CONTRA · KONAMI 1987 · 街机原版" tabindex="0">
+      <div class="poster"><img src="assets/posters/contra.jpg" alt="魂斗罗" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">魂斗罗</div></div>
+    </a>
+    <a class="game" data-id="scontra" data-cat="射击" data-sub="SUPER CONTRA · KONAMI 1988 · 街机原版" tabindex="0">
+      <div class="poster"><img src="assets/posters/scontra.jpg" alt="超级魂斗罗" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">超级魂斗罗</div></div>
+    </a>
   </main>
       <button class="pgarrow left" id="pgL" type="button" aria-label="上一页">
         <svg viewBox="0 0 64 120"><path d="M8 6 H30 L62 60 L30 114 H8 L40 60 Z" fill="currentColor" opacity=".2"/><path d="M30 28 L52 60 L30 92" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20 20 L42 60 L20 100" fill="none" stroke="currentColor" stroke-width="3" opacity=".6"/></svg>
@@ -856,6 +868,17 @@
     { t:'A', s:'连发', i:0, c:'a', pos:'2 / 1', turbo:true },
     { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' },
     { t:'C', s:'大招', i:1, c:'c', pos:'1 / 2' }
+  ];
+  // 异形大战铁血战士（CAPCOM CPS2 三键）：A 近战连发 / B 跳跃 / C 射击
+  var AVSP_BTNS = [
+    { t:'A', s:'连发', i:0, c:'a', pos:'2 / 1', turbo:true },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' },
+    { t:'C', s:'射击', i:1, c:'c', pos:'1 / 2' }
+  ];
+  // 魂斗罗 / 超级魂斗罗（KONAMI 街机）：A 射击连发 / B 跳跃
+  var CONTRA_BTNS = [
+    { t:'A', s:'连发', i:0, c:'a', pos:'1 / 1', turbo:true },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'1 / 2' }
   ];
   // 三国战纪：A 攻击 / B 跳跃 / C 选道具 / D 用道具 + 必杀（耗能量的超必杀，一键放，不扣血）
   var KOV_BTNS = [
@@ -1134,6 +1157,30 @@
       bytes:22699761, romName:'mvsc.zip', rom:'assets/roms/mvsc.zip', bios:false,
       desc:'CAPCOM 1998 年 CPS2 跨社乱斗《Marvel vs. Capcom: Clash of Super Heroes》：漫威超级英雄与 CAPCOM 格斗角色 2v2 组队大战，可呼叫搭档援护、换人接连段，超必杀和华丽的空中连招爽快感拉满。六键：轻 / 中 / 重拳 + 轻 / 中 / 重脚。',
       keys:'WASD 移动 · Y 轻拳 · U 中拳 · I 重拳 · H 轻脚 · J 中脚 · K 重脚 · 3 投币 · 1 开始', btns:SF_BTNS
+    },
+    mslug: {
+      id:'mslug', n:29, name:'合金弹头1 · 经典原版', en:'METAL SLUG', year:'1996', maker:'SNK', sys:'NEO GEO', cat:'射击',
+      bytes:13165412, romName:'mslug.zip', rom:'assets/roms/mslug.zip', bios:true,
+      desc:'1996 年系列开山之作，街机原版：马尔科、塔马、菲奥与象鼻坦克 SV-001 首次登场，六关横跨丛林、遗迹、矿洞与基地。A 射击（长按连发）、B 跳跃、C 扔手雷；本版保留原版弹药与手雷数量。',
+      keys:'WASD 移动 · 长按 Y 射击自动连发 · H 跳跃 · U 扔雷 · 3 投币 · 1 开始', btns:MSLUG_BTNS
+    },
+    avsp: {
+      id:'avsp', n:30, name:'异形大战铁血战士', en:'ALIEN VS. PREDATOR', year:'1994', maker:'CAPCOM', sys:'CPS2', cat:'过关',
+      bytes:8967476, romName:'avsp.zip', rom:'assets/roms/avsp.zip', bios:false,
+      desc:'CAPCOM 1994 年 CPS2 清版动作巅峰：人类陆战队员、铁血战士等角色可选，四人合作一路杀穿异形巢穴。A 近战攻击（长按连发）、B 跳跃、C 枪械射击；捡到武器后按 C 开火。',
+      keys:'WASD 移动 · Y 攻击(长按连发) · H 跳跃 · U 射击 · 3 投币 · 1 开始', btns:AVSP_BTNS
+    },
+    contra: {
+      id:'contra', n:31, name:'魂斗罗 · 街机原版', en:'CONTRA', year:'1987', maker:'KONAMI', sys:'街机', cat:'射击',
+      bytes:388410, romName:'contra.zip', rom:'assets/roms/contra.zip', bios:false,
+      desc:'KONAMI 1987 年街机原版《魂斗罗》：比尔与兰斯持枪闯过丛林、基地与异形巢穴，W/S 可上下瞄准，拾取 M/S/L/F 等武器切换火力，双人合作。A 射击（长按连发）、B 跳跃。',
+      keys:'WASD 移动/瞄准 · 长按 Y 射击连发 · H 跳跃 · 3 投币 · 1 开始', btns:CONTRA_BTNS
+    },
+    scontra: {
+      id:'scontra', n:32, name:'超级魂斗罗 · 街机原版', en:'SUPER CONTRA', year:'1988', maker:'KONAMI', sys:'街机', cat:'射击',
+      bytes:1222727, romName:'scontra.zip', rom:'assets/roms/scontra.zip', bios:false,
+      desc:'KONAMI 1988 年续作街机原版《超级魂斗罗》：横版关卡之外加入基地俯视关卡，武器可蓄力强化，外星异形全面入侵，双人合作。A 射击（长按连发）、B 跳跃。',
+      keys:'WASD 移动/瞄准 · 长按 Y 射击连发 · H 跳跃 · 3 投币 · 1 开始', btns:CONTRA_BTNS
     }
   };
 
@@ -1422,7 +1469,7 @@
         '<h2 class="sk-h2 sk-h2-2">拳皇97<em>风云再起</em></h2>' +
         '<p class="sk-meta sk-meta2"><b>满气 / 隐藏人物全开</b> · SNK 1997<span class="sk-mhide"> · NEO GEO 改版</span></p>' +
         '<div class="sk-acts"><button class="sk-cta" type="button">' + PLAY + '立即开玩</button><button class="sk-ghost" type="button">查看键位</button></div>' +
-        '<div class="sk-idx"><b>01</b> / 28</div>' +
+        '<div class="sk-idx"><b>01</b> / 32</div>' +
       '</div>' +
       // ---- 6 晴空电玩 ----
       '<div class="sk-hero" data-sk="6">' +
@@ -1487,14 +1534,14 @@
     deco.innerHTML =
       '<div class="sk6-decor"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>' +
       '<div class="sk2-label">游戏库 / LIBRARY</div>' +
-      '<div class="sk2-foot">28 款街机 · 全部本地加载<br>点开即玩 · 无需安装</div>';
+      '<div class="sk2-foot">32 款街机 · 全部本地加载<br>点开即玩 · 无需安装</div>';
     lobby.insertBefore(deco, lobby.firstChild);
 
     /* ============ 4. 2 号顶部标题栏 / 导航动态文案 / 手机端搜索胶囊 ============ */
     if (mechMain && heroEl){
       var tbar = document.createElement('div');
       tbar.className = 'sk2-top'; tbar.id = 'sk2Top';
-      tbar.innerHTML = '<div class="sk2-ttl"><h1 id="sk2Title">全部游戏</h1><span class="sk2-count"><b id="sk2Num">28</b> 款经典街机 · 即点即玩</span></div>';
+      tbar.innerHTML = '<div class="sk2-ttl"><h1 id="sk2Title">全部游戏</h1><span class="sk2-count"><b id="sk2Num">32</b> 款经典街机 · 即点即玩</span></div>';
       mechMain.insertBefore(tbar, heroEl);
     }
     if (navZone){
@@ -1502,7 +1549,7 @@
       nm.className = 'sk-navmeta'; nm.id = 'skNavMeta';
       navZone.appendChild(nm);
     }
-    var MS = { '1':'搜索 28 款经典街机', '7':'搜索 28 款经典街机', '12':'搜索 28 款经典游戏', '13':'搜索 28 款经典游戏' };
+    var MS = { '1':'搜索 32 款经典街机', '7':'搜索 32 款经典街机', '12':'搜索 32 款经典游戏', '13':'搜索 32 款经典游戏' };
     if (headEl){
       Object.keys(MS).forEach(function(id){
         var b = document.createElement('button');
