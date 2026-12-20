@@ -835,7 +835,7 @@
   var BIOS = { url: 'assets/bios/neogeo.zip', name: 'neogeo.zip', bytes: 953500 };
   var BIOS_PGM = { url: 'assets/bios/pgm.zip', name: 'pgm.zip', bytes: 2190114 };
 
-  // 键位说明：FBNeo 默认（RetroPad）—— idx0=键盘X，idx8=键盘Z，idx1=键盘S，idx9=键盘A
+  // 电脑端固定键位（见 boot 里的 EJS_defaultControls）：WASD 方向，1 开始，3 投币，YUI=拳/轻中重，HJK=脚/轻中重；idx0=Y，idx1=U，idx8=H，idx9=I
   var CPS_BTNS = [
     { t:'A', s:'攻击', i:0, c:'a', pos:'1 / 1' },
     { t:'B', s:'跳跃', i:8, c:'b', pos:'1 / 2' }
@@ -907,26 +907,26 @@
   ];
   // 街霸2 / 少年街霸（CAPCOM 六键）：轻中重拳 + 轻中重脚
   var SF_BTNS = [
-    { t:'轻拳', s:'X', i:0, c:'a', pos:'2 / 1' },
-    { t:'中拳', s:'S', i:1, c:'b', pos:'2 / 2' },
-    { t:'重拳', s:'A', i:9, c:'c', pos:'2 / 3' },
-    { t:'轻脚', s:'Z', i:8, c:'d', pos:'1 / 1' },
-    { t:'中脚', s:'Q', i:10, c:'e', pos:'1 / 2' },
-    { t:'重脚', s:'W', i:11, c:'f', pos:'1 / 3' }
+    { t:'轻拳', s:'Y', i:0, c:'a', pos:'2 / 1' },
+    { t:'中拳', s:'U', i:1, c:'b', pos:'2 / 2' },
+    { t:'重拳', s:'I', i:9, c:'c', pos:'2 / 3' },
+    { t:'轻脚', s:'H', i:8, c:'d', pos:'1 / 1' },
+    { t:'中脚', s:'J', i:10, c:'e', pos:'1 / 2' },
+    { t:'重脚', s:'K', i:11, c:'f', pos:'1 / 3' }
   ];
   // 豪血寺一族（Atlus 街机四键）：弱拳 / 强拳 / 弱脚 / 强脚
   var PI_BTNS = [
-    { t:'弱拳', s:'X', i:0, c:'a', pos:'2 / 1' },
-    { t:'强拳', s:'S', i:1, c:'b', pos:'2 / 2' },
-    { t:'弱脚', s:'Z', i:8, c:'c', pos:'1 / 1' },
-    { t:'强脚', s:'A', i:9, c:'d', pos:'1 / 2' }
+    { t:'弱拳', s:'Y', i:0, c:'a', pos:'2 / 1' },
+    { t:'强拳', s:'U', i:1, c:'b', pos:'2 / 2' },
+    { t:'弱脚', s:'H', i:8, c:'c', pos:'1 / 1' },
+    { t:'强脚', s:'I', i:9, c:'d', pos:'1 / 2' }
   ];
   // 月华剑士（NEO GEO 四键）：A 弱斩 / B 强斩 / C 踢 / D 弹返
   var LB_BTNS = [
-    { t:'弱斩', s:'X', i:0, c:'a', pos:'2 / 1' },
-    { t:'强斩', s:'Z', i:8, c:'b', pos:'2 / 2' },
-    { t:'踢', s:'S', i:1, c:'c', pos:'1 / 1' },
-    { t:'弹返', s:'A', i:9, c:'d', pos:'1 / 2' }
+    { t:'弱斩', s:'Y', i:0, c:'a', pos:'2 / 1' },
+    { t:'强斩', s:'H', i:8, c:'b', pos:'2 / 2' },
+    { t:'踢', s:'U', i:1, c:'c', pos:'1 / 1' },
+    { t:'弹返', s:'I', i:9, c:'d', pos:'1 / 2' }
   ];
   // 口袋战士（CPS2 三键）：拳 / 脚 / 宝石（特殊）
   var PF_BTNS = [
@@ -951,10 +951,10 @@
   ];
   // 侍魂2（NEO GEO 四键）：A 弱斩 / B 中斩 / C 强斩 / D 踢
   var SS2_BTNS = [
-    { t:'弱斩', s:'X', i:0, c:'a', pos:'2 / 1' },
-    { t:'中斩', s:'Z', i:8, c:'b', pos:'2 / 2' },
-    { t:'强斩', s:'S', i:1, c:'c', pos:'1 / 1' },
-    { t:'踢', s:'A', i:9, c:'d', pos:'1 / 2' }
+    { t:'弱斩', s:'Y', i:0, c:'a', pos:'2 / 1' },
+    { t:'中斩', s:'H', i:8, c:'b', pos:'2 / 2' },
+    { t:'强斩', s:'U', i:1, c:'c', pos:'1 / 1' },
+    { t:'踢', s:'I', i:9, c:'d', pos:'1 / 2' }
   ];
   var KOF_BTNS = [
     { t:'S', s:'必杀', superKey:true, c:'s', pos:'2 / 1' },
@@ -971,169 +971,169 @@
       id:'kov', n:8, name:'三国战纪 一统中原 · 人全版', en:'KNIGHTS OF VALOUR SUPER HEROES PLUS', year:'2004', maker:'IGS', sys:'PGM 改版', cat:'过关',
       bytes: 22565346, romName:'kovytzy.zip', rom: 'assets/roms/kovytzy.zip', bios:'pgm',
       desc:'IGS《三国战纪 一统中原》（ver.201 简体中文版，风云再起加强版）：选人画面 20 人全开——五虎上将关羽、张飞、赵云、马超、黄忠，外加诸葛亮、貂蝉、张辽、陆逊、大胖子许褚（手抡大铁锤），以及 10 个影形态（青龙关羽、魔法张飞、素衣赵云、烈火马超、白甲黄忠、神行孔明、狂刀张辽、赤凤貂蝉、剑痴陆逊、爆走许褚）。无限能量（3 个能量豆永远满）已开启；新增「必杀」键一键放耗能量的超必杀（不扣血），「爆气」键一键 A+B+C 爆气。A 攻击、B 跳跃、C 选道具、D 用道具。',
-      keys:'方向键移动 · X 攻击 · Z 跳跃 · S 选道具 · A 用道具 · 屏幕：必杀=耗气超必杀 爆气=ABC', btns:KOV_BTNS
+      keys:'WASD 移动 · Y 攻击 · H 跳跃 · U 选道具 · I 用道具 · 屏幕：必杀=耗气超必杀 爆气=ABC', btns:KOV_BTNS
     },
     orlegend: {
       id:'orlegend', n:9, name:'西游记释厄传 · 一代（满气版）', en:'ORIENTAL LEGEND', year:'1997', maker:'IGS', sys:'PGM 原版', cat:'过关',
       bytes: 19383087, romName:'orlegend.zip', rom: 'assets/roms/orlegend.zip', bios:'pgm',
       desc:'IGS《西游记释厄传》街机原版：孙悟空、猪八戒、沙悟净、小龙女、龙马五人。A 攻击、B 跳跃、C 宝物、D 使用宝物；「连招」键 = 乾坤波动功。',
-      keys:'方向键移动 · X 攻击 · Z 跳跃 · S 宝物 · A 用宝物 · 屏幕：连招=乾坤波动功', btns:OR_BTNS
+      keys:'WASD 移动 · Y 攻击 · H 跳跃 · U 宝物 · I 用宝物 · 屏幕：连招=乾坤波动功', btns:OR_BTNS
     },
     kof97: {
       id:'kof97', n:1, name:'拳皇97 · 风云再起', en:"THE KING OF FIGHTERS '97 PLUS", year:'1997', maker:'SNK', sys:'NEO GEO 改版', cat:'格斗',
       bytes:28977362, romName:'kof97pls.zip', rom: ['assets/roms/kof97pls.zip.part1', 'assets/roms/kof97pls.zip.part2'], bios:true,
       desc:'街机经典改版「拳皇97 风云再起 Plus」：每回合开局直接满 3 格能量，出招命中还能回气，暴走八神、暴走莉安娜、觉醒七枷社 / 夏尔米 / 克里斯 5 名隐藏角色选人界面直接可选（选人画面最下面一排小格）。八神庵、草薙京、不知火舞、特瑞全员集结，ADVANCED / EXTRA 双模式。快捷键：E 一键爆气（A+B+C），F 一键闪身（A+B 翻滚回避），S 一键超必杀（进对局后自动识别你当前上场的人物、死人或换人后自动跟着换；每个角色有 2 个超必杀，按 S 随机出一个、不连出同一个；人物朝左（反边）时会自动按反方向出招；识别不到时可在右上角「👤 选角色」手选兜底）。出招也简化了：不用搓斜向，↓→ 松手即当 ↓↘→、↓← 即 ↓↙←、→↓ 即 →↓↘、↓→↓→ 即超必杀，单按 ↘ / ↙ 也算波动 / 反向波。',
-      keys:'方向键移动 · X 轻拳 · Z 轻脚 · S 重拳 · A 重脚 · V 投币 · Enter 开始 · 屏幕：S=必杀 E=爆气 F=闪身', btns:KOF_BTNS
+      keys:'WASD 移动 · Y 轻拳 · H 轻脚 · U 重拳 · I 重脚 · 3 投币 · 1 开始 · 屏幕：S=必杀 E=爆气 F=闪身', btns:KOF_BTNS
     },
     mslug2: {
       id:'mslug2', n:2, name:'合金弹头2 · 魔改无限弹', en:'METAL SLUG 2', year:'1998', maker:'SNK', sys:'NEO GEO 魔改', cat:'射击',
       bytes:17473871, romName:'mslug2.zip', rom: 'assets/roms/mslug2.zip', bios:true,
       desc:'1998 年续作「魔改无限子弹无限雷版」：子弹无限、手雷无限（扔雷无硬直），载具炮弹 / 能量也是无限，长按 A 自动连发。新增艾莉、克拉克、拉尔夫等角色，木乃伊、外星人与多变天候关卡，系列口碑最高的一代之一。',
-      keys:'方向键移动 · 长按 X 射击自动连发 · Z 跳跃 · S 大招扔雷(无限) · V 投币 · Enter 开始', btns:MSLUG_BTNS
+      keys:'WASD 移动 · 长按 Y 射击自动连发 · H 跳跃 · U 大招扔雷(无限) · 3 投币 · 1 开始', btns:MSLUG_BTNS
     },
     mslugx: {
       id:'mslugx', n:3, name:'合金弹头X · 魔改无限弹', en:'METAL SLUG X', year:'1999', maker:'SNK', sys:'NEO GEO 魔改', cat:'射击',
       bytes:28493636, romName:'mslugx.zip', rom: ['assets/roms/mslugx.zip.part1', 'assets/roms/mslugx.zip.part2'], bios:true,
       desc:'以 2 代为底本的重制强化版「魔改无限子弹无限雷版」：子弹无限、手雷无限，载具炮弹 / 能量无限，长按 A 自动连发；C 键一键扔雷。新增武器、敌人与载具，修正原版拖慢，街机厅里最常见到的一版。',
-      keys:'方向键移动 · 长按 X 射击自动连发 · Z 跳跃 · S 大招扔雷(无限) · V 投币 · Enter 开始', btns:MSLUG_BTNS
+      keys:'WASD 移动 · 长按 Y 射击自动连发 · H 跳跃 · U 大招扔雷(无限) · 3 投币 · 1 开始', btns:MSLUG_BTNS
     },
     mslug3: {
       id:'mslug3', n:4, name:'合金弹头3 · 魔改无限弹', en:'METAL SLUG 3', year:'2000', maker:'SNK', sys:'NEO GEO 魔改', cat:'射击',
       bytes:80456826, romName:'mslug3.zip', rom: ['assets/roms/mslug3.zip.part1', 'assets/roms/mslug3.zip.part2', 'assets/roms/mslug3.zip.part3', 'assets/roms/mslug3.zip.part4'], bios:true,
       desc:'2000 年系列集大成之作「魔改无限子弹无限雷版」：子弹无限、手雷无限且扔雷无硬直，长按 A 自动连发；C 键扔雷。分支路线、僵尸形态、外星母舰、潜入深海，内容量最大、人气最高的一作（ROM 约 77 MB，加载稍久）。',
-      keys:'方向键移动 · 长按 X 射击自动连发 · Z 跳跃 · S 大招扔雷(无限) · V 投币 · Enter 开始', btns:MSLUG_BTNS
+      keys:'WASD 移动 · 长按 Y 射击自动连发 · H 跳跃 · U 大招扔雷(无限) · 3 投币 · 1 开始', btns:MSLUG_BTNS
     },
     dino: {
       id:'dino', n:6, name:'恐龙快打 · 连发版', en:'CADILLACS AND DINOSAURS', year:'1993', maker:'CAPCOM', sys:'CPS1 魔改', cat:'过关',
       bytes:4522786, romName:'dino.zip', rom: 'assets/roms/dino.zip', bios:false,
       desc:'CAPCOM 1993 年清版动作经典：杰克、汉娜、穆斯塔法、麦西四人任选，在恐龙横行的末世一路打到博士老巢。本版为原版玩法（UZI、散弹枪、步枪等枪械按原版规则消耗弹药）；操控上做了优化：长按 A 自动连发攻击，C 键一键大招（原版 A+B 同时按的费血必杀）。',
-      keys:'方向键移动 · 长按 X 攻击自动连发 · Z 跳跃 · S 大招 · V 投币 · Enter 开始', btns:DINO_BTNS
+      keys:'WASD 移动 · 长按 Y 攻击自动连发 · H 跳跃 · U 大招 · 3 投币 · 1 开始', btns:DINO_BTNS
     },
     punisher: {
       id:'punisher', n:6, name:'惩罚者', en:'THE PUNISHER', year:'1993', maker:'CAPCOM', sys:'CPS1', cat:'过关',
       bytes:4864807, romName:'punisher.zip', rom: 'assets/roms/punisher.zip', bios:false,
       desc:'CAPCOM × 漫威 1993 年动作清版。惩罚者弗兰克·卡斯特与尼克·弗瑞搭档，一路打到金并的犯罪帝国。',
-      keys:'方向键移动 · X 攻击 · Z 跳跃 · C 跳雷 · V 投币 · Enter 开始', btns:PUN_BTNS
+      keys:'WASD 移动 · Y 攻击 · H 跳跃 · C 跳雷 · 3 投币 · 1 开始', btns:PUN_BTNS
     },
     wof: {
       id:'wof', n:5, name:'三国志2 · 三剑圣', en:'WARRIORS OF FATE · SAN JIAN SHENG', year:'1992', maker:'CAPCOM', sys:'CPS1 改版', cat:'过关',
       bytes:2850622, romName:'wofsjs.zip', rom: 'assets/roms/wofsjs.zip', bios:false,
       desc:'CAPCOM 1992 年清版经典《三国志II 赤壁之战》的街机厅著名改版「三剑圣」：宝箱木桶里的补给全换成圣剑、草薙剑等神兵，草薙剑出场 / 开箱即到手，一挥就是半月形剑气（月光波），一剑一管血；按开始键还能随时换将。关羽、张飞、赵云、黄忠、魏延五虎上将全员可选，博望坡一路砍到华容道。',
-      keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始 · 开始键=换将', btns:CPS_BTNS
+      keys:'WASD 移动 · Y 攻击 · H 跳跃 · 3 投币 · 1 开始 · 开始键=换将', btns:CPS_BTNS
     },
     captcomm: {
       id:'captcomm', n:10, name:'名将', en:'CAPTAIN COMMANDO', year:'1991', maker:'CAPCOM', sys:'CPS1', cat:'过关',
       bytes:2542114, romName:'captcomm.zip', rom: 'assets/roms/captcomm.zip', bios:false,
       desc:'CAPCOM 1991 年街机清版经典《名将》：队长、婴儿头（Baby Head）、刀手麦克斯（Mack the Knife）、忍者银藏（Ginzu）四人任选，最多四人同屏。科幻都市一路打到反派 Scumocide 的老巢，还能抢夺敌人的机甲坐骑。A 攻击（长按连发）、B 跳跃、C 必杀技。',
-      keys:'方向键移动 · 长按 X 攻击自动连发 · Z 跳跃 · S 必杀技 · V 投币 · Enter 开始', btns:CAPT_BTNS
+      keys:'WASD 移动 · 长按 Y 攻击自动连发 · H 跳跃 · U 必杀技 · 3 投币 · 1 开始', btns:CAPT_BTNS
     },
     knights: {
       id:'knights', n:17, name:'圆桌骑士', en:'KNIGHTS OF THE ROUND', year:'1991', maker:'CAPCOM', sys:'CPS1', cat:'过关',
       bytes:2378985, romName:'knights.zip', rom:'assets/roms/knights.zip', bios:false,
       desc:'CAPCOM 1991 年清版动作《圆桌骑士》：兰斯洛特、珀西瓦尔、亚瑟王三骑士任选，拔剑斩敌、举盾格挡，攒经验升级武器与铠甲，一路讨伐暴君。A 攻击、B 跳跃。',
-      keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始', btns:CPS_BTNS
+      keys:'WASD 移动 · Y 攻击 · H 跳跃 · 3 投币 · 1 开始', btns:CPS_BTNS
     },
     sengoku: {
       id:'sengoku', n:18, name:'战国传承', en:'SENGOKU DENSHOU', year:'1991', maker:'SNK', sys:'NEO GEO', cat:'过关',
       bytes:3577606, romName:'sengoku.zip', rom:'assets/roms/sengoku.zip', bios:true,
       desc:'SNK 1991 年 NEO GEO 清版动作《战国传承》：战国武将的亡灵杀到现代都市，两名剑士挥刀一路斩妖除魔，击杀敌人收集魂珠后按 C 可变身成忍者、武士、忍犬等形态作战。A 攻击（按住可蓄力）、B 跳跃、C 变身。',
-      keys:'方向键移动 · X 攻击(可蓄力) · Z 跳跃 · S 变身 · V 投币 · Enter 开始', btns:SENGOKU_BTNS
+      keys:'WASD 移动 · Y 攻击(可蓄力) · H 跳跃 · U 变身 · 3 投币 · 1 开始', btns:SENGOKU_BTNS
     },
     doubledr: {
       id:'doubledr', n:11, name:'双截龙 格斗', en:'DOUBLE DRAGON', year:'1995', maker:'TECHNOS / SNK', sys:'NEO GEO', cat:'格斗',
       bytes:9565125, romName:'doubledr.zip', rom: 'assets/roms/doubledr.zip', bios:true,
       desc:'1995 年 NEO GEO 上的《双截龙》正统格斗版：比利·李、吉米·李兄弟，加上阿波波、玛莉安、成虎、陈景山等十名角色一对一硬碰硬，必杀技、超必杀、双人同屏全在。A 快速轻攻击（长按连发）、D 重攻击，B 踢、C 跳。',
-      keys:'方向键移动 · X 轻拳(长按连发) · Z 踢 · S 跳 · A 重击 · V 投币 · Enter 开始', btns:DD_BTNS
+      keys:'WASD 移动 · Y 轻拳(长按连发) · H 踢 · U 跳 · I 重击 · 3 投币 · 1 开始', btns:DD_BTNS
     },
     sf2: {
       id:'sf2', n:12, name:'街头霸王2', en:'STREET FIGHTER II · THE WORLD WARRIOR', year:'1991', maker:'CAPCOM', sys:'CPS1', cat:'格斗',
       bytes:3551819, romName:'sf2.zip', rom: 'assets/roms/sf2.zip', bios:false,
       desc:'1991 年掀起全球格斗狂潮的原点之作：隆、肯、春丽、古烈、本田、桑吉尔夫、达尔锡、布兰卡八人可选，六键攻防、搓招出波动拳 / 升龙拳 / 旋风腿，打穿八人后挑战四天王。六个按键分别对应轻中重拳与轻中重脚。',
-      keys:'方向键移动 · X 轻拳 · S 中拳 · A 重拳 · Z 轻脚 · Q 中脚 · W 重脚 · V 投币 · Enter 开始', btns:SF_BTNS
+      keys:'WASD 移动 · Y 轻拳 · U 中拳 · I 重拳 · H 轻脚 · J 中脚 · K 重脚 · 3 投币 · 1 开始', btns:SF_BTNS
     },
     sfa: {
       id:'sfa', n:13, name:'少年街霸', en:'STREET FIGHTER ZERO · ALPHA', year:'1995', maker:'CAPCOM', sys:'CPS2', cat:'格斗',
       bytes:7365585, romName:'sfa.zip', rom: 'assets/roms/sfa.zip', bios:false,
       desc:'1995 年 CPS2 上的「街霸 ZERO（少年街霸）」一代：隆、肯、春丽、查理、凯、苏杜姆、阿登、伯迪、丹、沙盖特等十三人，全员年轻化造型，首次加入空中防御、超必杀槽与华丽的连段系统，还开创了街霸史上第一次二打一模式。',
-      keys:'方向键移动 · X 轻拳 · S 中拳 · A 重拳 · Z 轻脚 · Q 中脚 · W 重脚 · V 投币 · Enter 开始', btns:SF_BTNS
+      keys:'WASD 移动 · Y 轻拳 · U 中拳 · I 重拳 · H 轻脚 · J 中脚 · K 重脚 · 3 投币 · 1 开始', btns:SF_BTNS
     },
     pfight: {
       id:'pfight', n:14, name:'口袋战士', en:'POCKET FIGHTER · JAPAN 970904', year:'1997', maker:'CAPCOM', sys:'CPS2', cat:'格斗',
       bytes:16426290, romName:'pfghtj.zip', rom: 'assets/roms/pfghtj.zip', bios:false,
       desc:'1997 年 CPS2 上的 Q 版大乱斗《口袋战士》日版原版：街霸与恶魔战士全员变成二头身小人，捡宝石升级攻击、道具乱飞、必杀技糊一屏，三键操作上手极快，打起来最欢乐的一作。A 拳、B 脚、C 宝石（长按连发）。',
-      keys:'方向键移动 · X 拳 · Z 脚 · S 宝石 · V 投币 · Enter 开始', btns:PF_BTNS
+      keys:'WASD 移动 · Y 拳 · H 脚 · U 宝石 · 3 投币 · 1 开始', btns:PF_BTNS
     },
     powerins: {
       id:'powerins', n:16, name:'豪血寺一族', en:'POWER INSTINCT · GOKETSUJI ICHIZOKU', year:'1993', maker:'ATLUS', sys:'Atlus 街机', cat:'格斗',
       bytes:6936329, romName:'powerins.zip', rom:'assets/roms/powerins.zip', bios:false,
       desc:'1993 年 ATLUS 街机格斗《豪血寺一族》（Power Instinct）：九名性格夸张的家族成员与挑战者一对一淘汰赛，四键拳脚攻防、搓招出必杀，二段跳与冲刺攻击是招牌动作。弱拳 / 强拳 / 弱脚 / 强脚。',
-      keys:'方向键移动 · X 弱拳 · S 强拳 · Z 弱脚 · A 强脚 · V 投币 · Enter 开始', btns:PI_BTNS
+      keys:'WASD 移动 · Y 弱拳 · U 强拳 · H 弱脚 · I 强脚 · 3 投币 · 1 开始', btns:PI_BTNS
     },
     lastblad: {
       id:'lastblad', n:19, name:'月华剑士', en:'THE LAST BLADE · GEKKA NO KENSHI', year:'1997', maker:'SNK', sys:'NEO GEO', cat:'格斗',
       bytes:26513398, romName:'lastblad.zip', rom: ['assets/roms/lastblad.zip.part1', 'assets/roms/lastblad.zip.part2'], bios:true,
       desc:'SNK 1997 年幕末刀剑格斗《月华剑士》：枫、雪、守矢等十四名剑士围绕地狱门封印展开死斗，「力 / 技」两种剑质、弹返格挡与奥义超必杀。A 弱斩、B 强斩、C 踢、D 弹返。',
-      keys:'方向键移动 · X 弱斩 · Z 强斩 · S 踢 · A 弹返 · V 投币 · Enter 开始', btns:LB_BTNS
+      keys:'WASD 移动 · Y 弱斩 · H 强斩 · U 踢 · I 弹返 · 3 投币 · 1 开始', btns:LB_BTNS
     },
     msh: {
       id:'msh', n:20, name:'超级漫画英雄', en:'MARVEL SUPER HEROES', year:'1995', maker:'CAPCOM', sys:'CPS2', cat:'格斗',
       bytes:20099229, romName:'msh.zip', rom:'assets/roms/msh.zip', bios:false,
       desc:'CAPCOM 1995 年 CPS2 漫威题材格斗《超级漫画英雄》：美国队长、蜘蛛侠、钢铁侠、绿巨人、金刚狼、毁灭博士等十二名漫威角色一一对决，六键拳脚攻防，收集无限宝石强化招式。',
-      keys:'方向键移动 · X 轻拳 · S 中拳 · A 重拳 · Z 轻脚 · Q 中脚 · W 重脚 · V 投币 · Enter 开始', btns:SF_BTNS
+      keys:'WASD 移动 · Y 轻拳 · U 中拳 · I 重拳 · H 轻脚 · J 中脚 · K 重脚 · 3 投币 · 1 开始', btns:SF_BTNS
     },
     varth: {
       id:'varth', n:15, name:'威虎战机', en:'VARTH · OPERATION THUNDERSTORM', year:'1992', maker:'CAPCOM', sys:'CPS1.5 竖版', cat:'射击',
       bytes:1544618, romName:'varth.zip', rom: 'assets/roms/varth.zip', bios:false,
       desc:'CAPCOM 1992 年街机纵版卷轴射击经典《威虎战机：雷暴行动》：驾驶战机在 30 关空中大战里对抗被 DUO 控制的超级电脑。竖屏竖着玩：A 键点一下自动连发（不用一直按住，再点一下取消），B 键大宝炸弹 Mega Crash 无限放。',
-      keys:'方向键移动 · X 攻击 · Z 大宝炸弹 · V 投币 · Enter 开始', btns:VARTH_BTNS
+      keys:'WASD 移动 · Y 攻击 · H 大宝炸弹 · 3 投币 · 1 开始', btns:VARTH_BTNS
     },
     raiden: {
       id:'raiden', n:21, name:'雷电', en:'RAIDEN', year:'1990', maker:'SEIBU KAIHATSU', sys:'街机竖版', cat:'射击',
       bytes:1077882, romName:'raiden.zip', rom:'assets/roms/raiden.zip', bios:false,
       desc:'SEIBU 1990 年纵版卷轴射击经典《雷电》：驾驶红蓝两架雷电战机对抗外星机械军团，8 关大战。红/蓝武器切换（散射 / 激光）、追踪导弹、全屏炸弹，双人合作。',
-      keys:'方向键移动 · X 主炮连发 · Z 炸弹 · V 投币 · Enter 开始', btns:SHOOT_BTNS
+      keys:'WASD 移动 · Y 主炮连发 · H 炸弹 · 3 投币 · 1 开始', btns:SHOOT_BTNS
     },
     aerofgt: {
       id:'aerofgt', n:22, name:'四国战机', en:'AERO FIGHTERS · SONIC WINGS', year:'1992', maker:'VIDEO SYSTEM', sys:'街机竖版', cat:'射击',
       bytes:2083061, romName:'aerofgt.zip', rom:'assets/roms/aerofgt.zip', bios:false,
       desc:'Video System 1992 年纵版射击名作《四国战机》（日版名 Sonic Wings）：美、日、瑞典、英国四国飞行员与战机可选，双人合作 7 关，火力升级与各机专属副武器，节奏轻快爽快。',
-      keys:'方向键移动 · X 主炮连发 · Z 炸弹 · V 投币 · Enter 开始', btns:SHOOT_BTNS
+      keys:'WASD 移动 · Y 主炮连发 · H 炸弹 · 3 投币 · 1 开始', btns:SHOOT_BTNS
     },
     snowbros: {
       id:'snowbros', n:23, name:'雪人兄弟', en:'SNOW BROS. · NICK & TOM', year:'1990', maker:'TOAPLAN', sys:'街机', cat:'过关',
       bytes:289681, romName:'snowbros.zip', rom:'assets/roms/snowbros.zip', bios:false,
       desc:'Toaplan 1990 年经典固定屏平台动作《雪人兄弟》：雪人兄弟 Nick 与 Tom 喷雪把敌人裹成雪球再一脚滚出去，50 关挑战，双人合作，清关解压又耐玩。',
-      keys:'方向键移动 · X 喷雪 · Z 跳跃 · V 投币 · Enter 开始', btns:SNOW_BTNS
+      keys:'WASD 移动 · Y 喷雪 · H 跳跃 · 3 投币 · 1 开始', btns:SNOW_BTNS
     },
     samsho2: {
       id:'samsho2', n:24, name:'侍魂2', en:'SAMURAI SHODOWN II · SHIN SAMURAI SPIRITS', year:'1994', maker:'SNK', sys:'NEO GEO', cat:'格斗',
       bytes:14482574, romName:'samsho2.zip', rom:'assets/roms/samsho2.zip', bios:true,
       desc:'SNK 1994 年刀剑格斗巅峰《侍魂2：霸王丸地狱变》：霸王丸、橘右京、娜可露露、牙神幻十郎等 15 名剑客参战，真剑胜负一斩定生死，修罗 / 罗刹双剑质与怒气爆发超必杀。A 弱斩、B 中斩、C 强斩、D 踢。',
-      keys:'方向键移动 · X 弱斩 · Z 中斩 · S 强斩 · A 踢 · V 投币 · Enter 开始', btns:SS2_BTNS
+      keys:'WASD 移动 · Y 弱斩 · H 中斩 · U 强斩 · I 踢 · 3 投币 · 1 开始', btns:SS2_BTNS
     },
     ffight: {
       id:'ffight', n:25, name:'快打旋风', en:'FINAL FIGHT', year:'1989', maker:'CAPCOM', sys:'CPS1', cat:'过关',
       bytes:1429616, romName:'ffight.zip', rom:'assets/roms/ffight.zip', bios:false,
       desc:'CAPCOM 1989 年清版动作开山巨作《快打旋风》：哈格市长、科迪、凯三人闯荡 Metro City，从街头打到下水道，拳打脚踢、投技与双人合作，经典中的经典。A 攻击、B 跳跃。',
-      keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始', btns:CPS_BTNS
+      keys:'WASD 移动 · Y 攻击 · H 跳跃 · 3 投币 · 1 开始', btns:CPS_BTNS
     },
     hook: {
       id:'hook', n:26, name:'铁钩船长', en:'HOOK', year:'1992', maker:'IREM', sys:'IREM', cat:'过关',
       bytes:2949279, romName:'hook.zip', rom:'assets/roms/hook.zip', bios:false,
       desc:'IREM 1992 年经典清版动作《铁钩船长》（Hook）：彼得·潘踏上梦幻岛，从海盗船长虎克手里救回孩子，小飞侠、图图、水手与鳄鱼齐上阵，四人合作、刀鞭横飞。A 攻击、B 跳跃。',
-      keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始', btns:CPS_BTNS
+      keys:'WASD 移动 · Y 攻击 · H 跳跃 · 3 投币 · 1 开始', btns:CPS_BTNS
     },
     tmnt2: {
       id:'tmnt2', n:27, name:'忍者神龟', en:'TEENAGE MUTANT NINJA TURTLES · TURTLES IN TIME', year:'1991', maker:'KONAMI', sys:'KONAMI', cat:'过关',
       bytes:3308430, romName:'tmnt2.zip', rom:'assets/roms/tmnt2.zip', bios:false,
       desc:'KONAMI 1991 年《忍者神龟：时空武士》（Turtles in Time）：四只神龟横跨史前、海盗船、西部、未来都市追杀史莱德，抓投甩屏攻击爽快，四人合作经典。A 攻击、B 跳跃。',
-      keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始', btns:CPS_BTNS
+      keys:'WASD 移动 · Y 攻击 · H 跳跃 · 3 投币 · 1 开始', btns:CPS_BTNS
     },
     mvsc: {
       id:'mvsc', n:28, name:'漫威对卡普空', en:'MARVEL VS. CAPCOM · CLASH OF SUPER HEROES', year:'1998', maker:'CAPCOM', sys:'CPS2', cat:'格斗',
       bytes:22699761, romName:'mvsc.zip', rom:'assets/roms/mvsc.zip', bios:false,
       desc:'CAPCOM 1998 年 CPS2 跨社乱斗《Marvel vs. Capcom: Clash of Super Heroes》：漫威超级英雄与 CAPCOM 格斗角色 2v2 组队大战，可呼叫搭档援护、换人接连段，超必杀和华丽的空中连招爽快感拉满。六键：轻 / 中 / 重拳 + 轻 / 中 / 重脚。',
-      keys:'方向键移动 · X 轻拳 · S 中拳 · A 重拳 · Z 轻脚 · Q 中脚 · W 重脚 · V 投币 · Enter 开始', btns:SF_BTNS
+      keys:'WASD 移动 · Y 轻拳 · U 中拳 · I 重拳 · H 轻脚 · J 中脚 · K 重脚 · 3 投币 · 1 开始', btns:SF_BTNS
     }
   };
 
@@ -1923,7 +1923,7 @@
       el.classList.add('down');
       setTimeout(function(){ el.classList.remove('down'); }, 110);
     }
-    window.__varthToggle = flip;   // 键盘 X 也走同一个开关（见下方 keydown 拦截）
+    window.__varthToggle = flip;   // 键盘 Y 也走同一个开关（见下方 keydown 拦截）
     el.addEventListener('touchstart', function(e){
       if (e.cancelable) e.preventDefault();
       e.stopPropagation();
@@ -1937,10 +1937,10 @@
     });
     el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   }
-  // 威虎战机：键盘 X 与屏幕 A 键一致 —— 按一下开自动连发，再按一下停（吞掉原生的「按住才开火」）
+  // 威虎战机：键盘 Y 与屏幕 A 键一致 —— 按一下开自动连发，再按一下停（吞掉原生的「按住才开火」）
   window.addEventListener('keydown', function(e){
     if (!cur || cur.id !== 'varth' || !document.body.classList.contains('playing')) return;
-    if (e.code !== 'KeyX' && e.key !== 'x' && e.key !== 'X') return;
+    if (e.code !== 'KeyY' && e.key !== 'y' && e.key !== 'Y') return;
     e.preventDefault();
     e.stopPropagation();
     if (e.repeat) return;
@@ -3293,7 +3293,53 @@
     }, 80);
   }
 
+  // ---------- 电脑端键盘固定键位（EmulatorJS 按 e.keyCode 匹配） ----------
+  // WASD = 方向；主键盘数字 1 = 开始、3 = 投币；YUI = 拳（轻/中/重）、HJK = 脚（轻/中/重）
+  // 站内按键组顺序：idx0=A(轻拳) idx8=B(轻脚) idx1=C(重拳/中拳) idx9=D(重脚/重拳) idx10=E(中脚) idx11=F(重脚)
+  var PC_KEY_NAMES = { 0:'y', 1:'u', 2:'3', 3:'1', 4:'w', 5:'s', 6:'a', 7:'d', 8:'h', 9:'i', 10:'j', 11:'k' };
+  var PC_KEY_CODES = { 0:89, 1:85, 2:51, 3:49, 4:87, 5:83, 6:65, 7:68, 8:72, 9:73, 10:74, 11:75 };
+  // 这些默认绑定会和上面的键位冲突：16~23 是右摇杆/左摇杆的 H/I/J/K 等字母，24~26 的 1/2/3 是即时存档
+  var PC_CLEAR_IDS = [16,17,18,19,20,21,22,23,24,25,26];
+  function buildPcDefaultControls(){
+    var d = {};
+    for (var id in PC_KEY_NAMES) d[id] = { value: PC_KEY_NAMES[id] };
+    for (var i = 0; i < PC_CLEAR_IDS.length; i++) d[PC_CLEAR_IDS[i]] = { value: '' };
+    return d;
+  }
+  function applyPcKeymap(em){
+    if (!em) return false;
+    if (!em.controls || typeof em.controls !== 'object') em.controls = {};
+    for (var p = 0; p < 4; p++){ if (!em.controls[p] || typeof em.controls[p] !== 'object') em.controls[p] = {}; }
+    var c0 = em.controls[0];
+    for (var id in PC_KEY_CODES){
+      if (!c0[id]) c0[id] = {};
+      c0[id].value = PC_KEY_CODES[id];
+    }
+    for (var i = 0; i < PC_CLEAR_IDS.length; i++){
+      var cid = PC_CLEAR_IDS[i];
+      if (!c0[cid]) c0[cid] = {};
+      c0[cid].value = 0;
+    }
+    if (typeof em.setupKeys === 'function') em.setupKeys();
+    return true;
+  }
+  // localStorage 里可能还留着旧键位（ejs-xxx-settings）；每次载入设置后立刻盖回新键位，老玩家也不用清缓存
+  function lockPcKeymap(em){
+    if (!em || em.__pcKeyLocked) return false;
+    if (typeof em.loadSettings !== 'function') return false;
+    em.__pcKeyLocked = true;
+    var origLoad = em.loadSettings;
+    em.loadSettings = function(){
+      var r = origLoad.apply(this, arguments);
+      try { applyPcKeymap(this); } catch(e){}
+      return r;
+    };
+    try { applyPcKeymap(em); } catch(e){}
+    return true;
+  }
+
   function boot(g, romFile, biosFile){
+    window.EJS_defaultControls = { 0: buildPcDefaultControls() };
     window.EJS_retroarchOpts = [{ name: 'audio_latency', value: 96, isString: false }];
     window.EJS_player = '#game';
     window.EJS_core = 'fbneo';
@@ -3341,6 +3387,14 @@
       $('stMeta').textContent = '加载失败';
     };
     document.head.appendChild(s);
+    var prevEm = window.EJS_emulator;
+    var keyTries = 0;
+    var keyTimer = setInterval(function(){
+      keyTries++;
+      var em = window.EJS_emulator;
+      if (em && em !== prevEm && lockPcKeymap(em)){ clearInterval(keyTimer); return; }
+      if (keyTries > 600) clearInterval(keyTimer);
+    }, 50);
     if (MSLUG_CHEAT_INI[g.id]){
       // 合金弹头：EJS_emulator 一出现就给 initializeGameManager / start 挂 hook（在 retro_load_game 之前写入 cheat 文件）
       var mt = 0;
