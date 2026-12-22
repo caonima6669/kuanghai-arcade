@@ -601,6 +601,12 @@
     <a class="game" data-id="knights" data-cat="过关" data-sub="KNIGHTS OF THE ROUND · 1991 CAPCOM" tabindex="0">
       <div class="poster"><img src="assets/posters/knights.jpg" alt="圆桌骑士" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">圆桌骑士</div></div>
     </a>
+    <a class="game" data-id="kod" data-cat="过关" data-sub="THE KING OF DRAGONS · CAPCOM 1991" tabindex="0">
+      <div class="poster"><img src="assets/posters/kod.jpg" alt="龙王" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">龙王</div></div>
+    </a>
+    <a class="game" data-id="sengoku3" data-cat="过关" data-sub="SENGOKU 3 · NEO GEO 2001" tabindex="0">
+      <div class="poster"><img src="assets/posters/sengoku3.jpg" alt="战国传承3" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">战国传承3</div></div>
+    </a>
     <a class="game" data-id="sengoku" data-cat="过关" data-sub="SENGOKU DENSHOU · NEO GEO 1991" tabindex="0">
       <div class="poster"><img src="assets/posters/sengoku.jpg" alt="战国传承" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">战国传承</div></div>
     </a>
@@ -633,6 +639,9 @@
     </a>
     <a class="game" data-id="aerofgt" data-cat="射击" data-sub="AERO FIGHTERS · SONIC WINGS · 竖版" tabindex="0">
       <div class="poster"><img src="assets/posters/aerofgt.jpg" alt="四国战机" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">四国战机</div></div>
+    </a>
+    <a class="game" data-id="gunbird" data-cat="射击" data-sub="GUNBIRD · PSIKYO 1994 · 竖版" tabindex="0">
+      <div class="poster"><img src="assets/posters/gunbird.jpg" alt="武装飞鸟" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">武装飞鸟</div></div>
     </a>
     <a class="game" data-id="snowbros" data-cat="过关" data-sub="SNOW BROS. · NICK &amp; TOM" tabindex="0">
       <div class="poster"><img src="assets/posters/snowbros.jpg" alt="雪人兄弟" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">雪人兄弟</div></div>
@@ -921,6 +930,12 @@
     { t:'A', s:'攻击', i:0, c:'a', pos:'2 / 1' },
     { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' }
   ];
+  // 战国传承3（NEO GEO 2001）：A 攻击 / B 跳跃 / C 必杀
+  var SENGOKU3_BTNS = [
+    { t:'C', s:'必杀', i:1, c:'c', pos:'1 / 1' },
+    { t:'A', s:'攻击', i:0, c:'a', pos:'2 / 1', turbo:true },
+    { t:'B', s:'跳跃', i:8, c:'b', pos:'2 / 2' }
+  ];
   // 双截龙格斗（Neo Geo 1995）四键：A 轻拳 / B 轻脚 / C 重攻击 / D 必杀
   var DD_BTNS = [
     { t:'A', s:'拳', i:0, c:'a', pos:'2 / 1', turbo:true },
@@ -1157,6 +1172,24 @@
       bytes:22699761, romName:'mvsc.zip', rom:'assets/roms/mvsc.zip', bios:false,
       desc:'CAPCOM 1998 年 CPS2 跨社乱斗《Marvel vs. Capcom: Clash of Super Heroes》：漫威超级英雄与 CAPCOM 格斗角色 2v2 组队大战，可呼叫搭档援护、换人接连段，超必杀和华丽的空中连招爽快感拉满。六键：轻 / 中 / 重拳 + 轻 / 中 / 重脚。',
       keys:'WASD 移动 · Y 轻拳 · U 中拳 · I 重拳 · H 轻脚 · J 中脚 · K 重脚 · 3 投币 · 1 开始', btns:SF_BTNS
+    },
+    kod: {
+      id:'kod', n:33, name:'龙王', en:'THE KING OF DRAGONS', year:'1991', maker:'CAPCOM', sys:'CPS1', cat:'过关',
+      bytes:2384147, romName:'kod.zip', rom:'assets/roms/kod.zip', bios:false,
+      desc:'CAPCOM 1991 年经典奇幻清版《龙王》（The King of Dragons）：战士、骑士、精灵弓手、矮人牧师与魔法师五人组队，跨过森林、洞窟与城堡，一路斩杀怪物、巨龙，武器与防具可逐级升级。A 攻击、B 跳跃。',
+      keys:'方向键移动 · X 攻击 · Z 跳跃 · V 投币 · Enter 开始', btns:CPS_BTNS
+    },
+    sengoku3: {
+      id:'sengoku3', n:34, name:'战国传承3', en:'SENGOKU DENSETSU 2001 · SENGOKU 3', year:'2001', maker:'SNK / NOISE FACTORY', sys:'NEO GEO', cat:'过关',
+      bytes:44806662, romName:'sengoku3.zip', rom:['assets/roms/sengoku3.zip.part1','assets/roms/sengoku3.zip.part2','assets/roms/sengoku3.zip.part3'], bios:true,
+      desc:'SNK 2001 年 NEO GEO 清版动作《战国传承3》（Sengoku Densetsu 2001）：忍者与武士穿越现代都市妖界，双人合作，连段、抓投、空中追击与必杀技爽快，四位角色各自招式鲜明。A 攻击、B 跳跃、C 必杀。',
+      keys:'方向键移动 · X 攻击 · Z 跳跃 · S 必杀 · V 投币 · Enter 开始', btns:SENGOKU3_BTNS
+    },
+    gunbird: {
+      id:'gunbird', n:35, name:'武装飞鸟', en:'GUNBIRD', year:'1994', maker:'PSIKYO', sys:'街机竖版', cat:'射击',
+      bytes:4565186, romName:'gunbird.zip', rom:'assets/roms/gunbird.zip', bios:false,
+      desc:'Psikyo 1994 年纵版射击名作《武装飞鸟》（Gunbird）：五名各怀绝技的角色争夺魔镜，弹幕、蓄力攻击、炸弹与空战关卡节奏明快，双人合作。竖着玩：X 主炮连发、Z 炸弹。',
+      keys:'方向键移动 · X 主炮连发 · Z 炸弹 · V 投币 · Enter 开始', btns:SHOOT_BTNS
     },
     mslug: {
       id:'mslug', n:29, name:'合金弹头1 · 经典原版', en:'METAL SLUG', year:'1996', maker:'SNK', sys:'NEO GEO', cat:'射击',
@@ -3147,7 +3180,7 @@
     document.body.classList.add('playing');
     if (document.body.classList) document.body.classList.toggle('kof97', g.id === 'kof97');
     if (document.body.classList) document.body.classList.toggle('kovg', g.id === 'kov');
-    if (document.body.classList) document.body.classList.toggle('vgame', g.id === 'varth' || g.id === 'raiden' || g.id === 'aerofgt');   // 竖版射击：竖屏显示
+    if (document.body.classList) document.body.classList.toggle('vgame', g.id === 'varth' || g.id === 'raiden' || g.id === 'aerofgt' || g.id === 'gunbird');   // 竖版射击：竖屏显示
     if (window.__kofEnter) window.__kofEnter(g.id === 'kof97');
     if (window.__kovEnter) window.__kovEnter(g.id === 'kov');
     if (window.__orEnter) window.__orEnter(g.id === 'orlegend');
