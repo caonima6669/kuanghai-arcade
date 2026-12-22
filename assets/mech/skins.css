@@ -211,9 +211,9 @@
 #lobby.skin-1 .tab::before{display:none;}
 #lobby.skin-1 .tab::after{
   display:inline;position:static;width:auto;height:auto;transform:none;background:none;box-shadow:none;border-radius:0;
-  font-family:"KH-DMMono",monospace;font-size:11px;font-weight:500;letter-spacing:0;color:#b39770;content:"32";
+  font-family:"KH-DMMono",monospace;font-size:11px;font-weight:500;letter-spacing:0;color:#b39770;content:"36";
 }
-#lobby.skin-1 .tab[data-cat="格斗"]::after{content:"10";}
+#lobby.skin-1 .tab[data-cat="格斗"]::after{content:"11";}
 #lobby.skin-1 .tab[data-cat="过关"]::after{content:"13";}
 #lobby.skin-1 .tab[data-cat="射击"]::after{content:"09";}
 #lobby.skin-1 .tab:hover{filter:none;color:#ffe9c2;background:#1f160c;}
@@ -444,10 +444,10 @@
 }
 #lobby.skin-2 .tab::before{content:"";display:inline-block;position:static;width:6px;height:6px;border-radius:50%;background:#3b414c;margin-right:10px;flex:none;box-shadow:none;}
 #lobby.skin-2 .tab::after{
-  content:"32";display:inline;position:static;margin-left:auto;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;
+  content:"36";display:inline;position:static;margin-left:auto;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;
   font-family:"KH-Grotesk",sans-serif;font-size:12px;font-weight:500;letter-spacing:0;color:#5f6672;
 }
-#lobby.skin-2 .tab[data-cat="格斗"]::after{content:"10";}
+#lobby.skin-2 .tab[data-cat="格斗"]::after{content:"11";}
 #lobby.skin-2 .tab[data-cat="过关"]::after{content:"13";}
 #lobby.skin-2 .tab[data-cat="射击"]::after{content:"09";}
 #lobby.skin-2 .tab:hover{background:rgba(255,255,255,.03);color:#e8eaee;filter:none;}
@@ -685,8 +685,8 @@
   clip-path:none;box-shadow:0 4px 12px rgba(40,120,220,.1);text-shadow:none;
 }
 #lobby.skin-6 .tab::before{display:none;}
-#lobby.skin-6 .tab::after{display:inline;position:static;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;transform:none;font-family:"KH-Grotesk",sans-serif;font-size:11px;font-weight:600;letter-spacing:0;opacity:.7;color:inherit;content:"32";}
-#lobby.skin-6 .tab[data-cat="格斗"]::after{content:"10";}
+#lobby.skin-6 .tab::after{display:inline;position:static;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;transform:none;font-family:"KH-Grotesk",sans-serif;font-size:11px;font-weight:600;letter-spacing:0;opacity:.7;color:inherit;content:"36";}
+#lobby.skin-6 .tab[data-cat="格斗"]::after{content:"11";}
 #lobby.skin-6 .tab[data-cat="过关"]::after{content:"13";}
 #lobby.skin-6 .tab[data-cat="射击"]::after{content:"09";}
 #lobby.skin-6 .tab:hover{background:#fff;filter:none;}
@@ -883,9 +883,9 @@
 #lobby.skin-7 .tab.on::before{display:block;}
 #lobby.skin-7 .tab::after{
   display:inline;position:static;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;transform:none;
-  font-family:"KH-DMMono",monospace;font-size:10px;font-weight:400;letter-spacing:.5px;color:#7b5fa6;content:"32";
+  font-family:"KH-DMMono",monospace;font-size:10px;font-weight:400;letter-spacing:.5px;color:#7b5fa6;content:"36";
 }
-#lobby.skin-7 .tab[data-cat="格斗"]::after{content:"10";}
+#lobby.skin-7 .tab[data-cat="格斗"]::after{content:"11";}
 #lobby.skin-7 .tab[data-cat="过关"]::after{content:"13";}
 #lobby.skin-7 .tab[data-cat="射击"]::after{content:"09";}
 #lobby.skin-7 .tab:hover{color:#fff;filter:none;}
@@ -1102,9 +1102,9 @@
 #lobby.skin-12 .tab+.tab::before{content:"";display:block;position:absolute;left:-8px;top:50%;width:4px;height:4px;background:rgba(200,164,92,.6);transform:translate(-50%,-50%) rotate(45deg);}
 #lobby.skin-12 .tab::after{
   display:inline;position:static;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;transform:none;
-  font-family:"KH-DMMono",monospace;font-size:8.5px;font-weight:400;letter-spacing:.5px;color:inherit;content:"32";margin-left:2px;
+  font-family:"KH-DMMono",monospace;font-size:8.5px;font-weight:400;letter-spacing:.5px;color:inherit;content:"36";margin-left:2px;
 }
-#lobby.skin-12 .tab[data-cat="格斗"]::after{content:"10";}
+#lobby.skin-12 .tab[data-cat="格斗"]::after{content:"11";}
 #lobby.skin-12 .tab[data-cat="过关"]::after{content:"13";}
 #lobby.skin-12 .tab[data-cat="射击"]::after{content:"09";}
 #lobby.skin-12 .tab:hover{color:#EBD3A0;filter:none;}
@@ -1335,9 +1335,9 @@
 #lobby.skin-13 .tab::before{display:none;}
 #lobby.skin-13 .tab::after{
   display:inline;position:static;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;transform:none;opacity:.7;
-  font-family:"KH-DMMono",monospace;font-size:9px;font-weight:400;letter-spacing:.5px;color:inherit;content:"32";
+  font-family:"KH-DMMono",monospace;font-size:9px;font-weight:400;letter-spacing:.5px;color:inherit;content:"36";
 }
-#lobby.skin-13 .tab[data-cat="格斗"]::after{content:"10";}
+#lobby.skin-13 .tab[data-cat="格斗"]::after{content:"11";}
 #lobby.skin-13 .tab[data-cat="过关"]::after{content:"13";}
 #lobby.skin-13 .tab[data-cat="射击"]::after{content:"09";}
 #lobby.skin-13 .tab:hover{color:#0E1116;filter:none;}

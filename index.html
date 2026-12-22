@@ -131,6 +131,8 @@
   #pad,#pad *{-webkit-user-select:none !important;-moz-user-select:none !important;-ms-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important;-webkit-tap-highlight-color:rgba(0,0,0,0) !important;outline:none !important;}
   .pillbtn,.gbtn,.dkey,.dpad,.stick-knob{touch-action:none !important;}
   body.vgame.playing #game, body.vgame.playing #game canvas{touch-action:none !important;}
+  #game ruffle-player{width:100% !important;height:100% !important;display:block;background:#000;}
+  body.flashgame #coinBtn,body.flashgame #startBtn{display:none !important;}
   .stick-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;}
   body.touch .pad{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
     background:linear-gradient(180deg,#1c1032 0%,#0d0619 100%);border-top:2px solid rgba(255,194,71,.22);box-shadow:0 -8px 24px rgba(0,0,0,.5);user-select:none;-webkit-user-select:none;touch-action:none;}
@@ -571,6 +573,9 @@
     <a class="game" data-id="kof97" data-cat="格斗" data-sub="KOF '97 PLUS · 满气 / 隐藏人物全开" tabindex="0">
       <div class="poster"><img src="assets/posters/kof97.jpg" alt="拳皇97" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">拳皇97</div></div>
     </a>
+    <a class="game" data-id="kofwing" data-cat="格斗" data-sub="KOF WING 1.91 · 闪翼同人 Flash 经典" tabindex="0">
+      <div class="poster"><img src="assets/posters/kofwing.jpg" alt="拳皇WING 1.91" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">拳皇WING 1.91</div></div>
+    </a>
     <a class="game" data-id="mslug2" data-cat="射击" data-sub="METAL SLUG 2" tabindex="0">
       <div class="poster"><img src="assets/posters/mslug2.jpg" alt="合金弹头2" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">合金弹头2</div></div>
     </a>
@@ -1004,6 +1009,16 @@
     { t:'D', s:'重脚', i:9, c:'d', pos:'1 / 4' }
   ];
 
+  // 拳皇 WING 1.91（Flash）：轻拳/轻脚/重拳/重脚/闪避/爆气，手机上直接走 Ruffle 键盘事件
+  var FLASH_BTNS = [
+    { t:'轻拳', s:'U', i:0, c:'a', pos:'2 / 1' },
+    { t:'轻脚', s:'I', i:1, c:'b', pos:'2 / 2' },
+    { t:'重拳', s:'J', i:8, c:'c', pos:'2 / 3' },
+    { t:'重脚', s:'K', i:9, c:'d', pos:'1 / 1' },
+    { t:'闪避', s:'L', i:10, c:'e', pos:'1 / 2' },
+    { t:'爆气', s:'O', i:11, c:'f', pos:'1 / 3' }
+  ];
+
   var GAMES = {
     kov: {
       id:'kov', n:8, name:'三国战纪 一统中原 · 人全版', en:'KNIGHTS OF VALOUR SUPER HEROES PLUS', year:'2004', maker:'IGS', sys:'PGM 改版', cat:'过关',
@@ -1022,6 +1037,13 @@
       bytes:28977362, romName:'kof97pls.zip', rom: ['assets/roms/kof97pls.zip.part1', 'assets/roms/kof97pls.zip.part2'], bios:true,
       desc:'街机经典改版「拳皇97 风云再起 Plus」：每回合开局直接满 3 格能量，出招命中还能回气，暴走八神、暴走莉安娜、觉醒七枷社 / 夏尔米 / 克里斯 5 名隐藏角色选人界面直接可选（选人画面最下面一排小格）。八神庵、草薙京、不知火舞、特瑞全员集结，ADVANCED / EXTRA 双模式。电脑键盘快捷键：I 一键爆气（A+B+C），K 一键超必杀（进对局后自动识别你当前上场的人物、死人或换人后自动跟着换；每个角色 2~4 个超必杀（有的人物 3 个、椎拳崇 4 个全部收录），按 K（手机可点屏幕「必杀」）随机出一个、不连出同一个；人物朝左（反边）时会自动按反方向出招；识别不到时可在右上角「👤 选角色」手选兜底）。出招也简化了：不用搓斜向，↓→ 松手即当 ↓↘→、↓← 即 ↓↙←、→↓ 即 →↓↘、↓→↓→ 即超必杀，单按 ↘ / ↙ 也算波动 / 反向波。',
       keys:'WASD 移动｜1 开始｜3 投币 · Y 轻拳｜U 轻脚｜H 重拳｜J 重脚 · i 爆气｜k 一键大招', btns:KOF_BTNS
+    },
+    kofwing: {
+      id:'kofwing', n:36, name:'拳皇 WING 1.91 · 格斗传承', en:'THE KING OF FIGHTERS WING 1.91', year:'2013', maker:'闪翼工作室', sys:'Flash 同人', cat:'格斗',
+      bytes: 35626717, romName:'kofwing.swf', rom: ['assets/kofwing/kofwing.swf.part1', 'assets/kofwing/kofwing.swf.part2'], bios:false, flash:true,
+      desc:'闪翼工作室经典 Flash 格斗同人《拳皇 WING 1.91》完整版，用本地 Ruffle 模拟器离线运行：草薙京、八神庵、不知火舞、特瑞等经典角色与多套连招、爆气、里模式全收录。开场动画后点 START → 主菜单按 J 进入选人 → W/S 选人、J 确定；战斗中用 WASD 走位，U 轻拳、I 轻脚、J 重拳、K 重拳脚、L 闪避、O 爆气，按住 O 再按 J 可选里模式。',
+      keys:'WASD 移动 · U 轻拳 · I 轻脚 · J 重拳 · K 重脚 · L 闪避 · O 爆气（选人：W/S 选人 · J 确定）', btns:FLASH_BTNS,
+      mobile:'左侧方向键走位 + 右侧六个按键（轻拳 / 轻脚 / 重拳 / 重脚 / 闪避 / 爆气），画面加载后点一下画面再按键'
     },
     mslug2: {
       id:'mslug2', n:2, name:'合金弹头2 · 魔改无限弹', en:'METAL SLUG 2', year:'1998', maker:'SNK', sys:'NEO GEO 魔改', cat:'射击',
@@ -1502,7 +1524,7 @@
         '<h2 class="sk-h2 sk-h2-2">拳皇97<em>风云再起</em></h2>' +
         '<p class="sk-meta sk-meta2"><b>满气 / 隐藏人物全开</b> · SNK 1997<span class="sk-mhide"> · NEO GEO 改版</span></p>' +
         '<div class="sk-acts"><button class="sk-cta" type="button">' + PLAY + '立即开玩</button><button class="sk-ghost" type="button">查看键位</button></div>' +
-        '<div class="sk-idx"><b>01</b> / 32</div>' +
+        '<div class="sk-idx"><b>01</b> / 36</div>' +
       '</div>' +
       // ---- 6 晴空电玩 ----
       '<div class="sk-hero" data-sk="6">' +
@@ -1567,14 +1589,14 @@
     deco.innerHTML =
       '<div class="sk6-decor"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>' +
       '<div class="sk2-label">游戏库 / LIBRARY</div>' +
-      '<div class="sk2-foot">32 款街机 · 全部本地加载<br>点开即玩 · 无需安装</div>';
+      '<div class="sk2-foot">36 款街机 · 全部本地加载<br>点开即玩 · 无需安装</div>';
     lobby.insertBefore(deco, lobby.firstChild);
 
     /* ============ 4. 2 号顶部标题栏 / 导航动态文案 / 手机端搜索胶囊 ============ */
     if (mechMain && heroEl){
       var tbar = document.createElement('div');
       tbar.className = 'sk2-top'; tbar.id = 'sk2Top';
-      tbar.innerHTML = '<div class="sk2-ttl"><h1 id="sk2Title">全部游戏</h1><span class="sk2-count"><b id="sk2Num">32</b> 款经典街机 · 即点即玩</span></div>';
+      tbar.innerHTML = '<div class="sk2-ttl"><h1 id="sk2Title">全部游戏</h1><span class="sk2-count"><b id="sk2Num">36</b> 款经典街机 · 即点即玩</span></div>';
       mechMain.insertBefore(tbar, heroEl);
     }
     if (navZone){
@@ -1728,13 +1750,13 @@
       '<span class="chip">📅 ' + g.year + '</span>' +
       '<span class="chip">🏢 ' + g.maker + ' · ' + g.sys + '</span>' +
       '<span class="chip">💾 ' + fmtMB(g.bytes) + '</span>' +
-      (g.bios ? '<span class="chip">🧩 需 ' + (g.bios === 'pgm' ? 'pgm.zip' : 'neogeo.zip') + ' BIOS</span>' : '<span class="chip">✅ 无需 BIOS</span>');
+      (g.bios ? '<span class="chip">🧩 需 ' + (g.bios === 'pgm' ? 'pgm.zip' : 'neogeo.zip') + ' BIOS</span>' : (g.flash ? '<span class="chip">⚡ Flash 同人</span>' : '<span class="chip">✅ 无需 BIOS</span>'));
     $('dName').textContent = g.name;
     $('dEn').textContent = g.en;
     $('dDesc').textContent = g.desc;
     $('dKeys').textContent = g.keys;
     var kl = $('dKeysLabel'); if (kl) kl.textContent = '键盘：';
-    $('dLoadHint').textContent = '内置 ROM 已上传豆包云存储 · 点击后自动下载并启动';
+    $('dLoadHint').textContent = g.flash ? 'Flash 原版 SWF 内置 · 点击后自动拼接加载（约 34 MB）' : '内置 ROM 已随站点分发 · 点击后自动下载并启动';
     var dm = document.getElementById('dMobile');
     if (dm) dm.innerHTML = g.mobile ? ('点开始后把手机<b>横过来</b>横屏玩，' + g.mobile) : '点开始后把手机<b>横过来</b>横屏玩，左侧十字方向键（按住可拖动出招）+ 右侧 A/B/C/D 街机按键（含投币 / 开始）';
     detail.classList.remove('hidden');
@@ -1755,6 +1777,10 @@
 
   // ================= 虚拟手柄输入 =================
   function simSend(idxs, down){
+    if (document.body.classList.contains('flashgame')){
+      if (window.__flashSend) for (var fi = 0; fi < idxs.length; fi++) window.__flashSend(idxs[fi], down);
+      return;
+    }
     var e = window.EJS_emulator;
     if (!e || !e.started || !e.gameManager || !e.gameManager.simulateInput) return;
     for (var k = 0; k < idxs.length; k++){
@@ -3171,6 +3197,116 @@
     $('ldSub').textContent = sub;
   }
 
+  // ================= 拳皇 WING 1.91（Flash / Ruffle） =================
+  var flashPlayer = null, flashObjUrl = null, rufflePromise = null;
+  var FLASH_KEYINFO = {
+    4:['KeyW',87,'w'], 5:['KeyS',83,'s'], 6:['KeyA',65,'a'], 7:['KeyD',68,'d'],
+    0:['KeyU',85,'u'], 1:['KeyI',73,'i'], 8:['KeyJ',74,'j'], 9:['KeyK',75,'k'],
+    10:['KeyL',76,'l'], 11:['KeyO',79,'o']
+  };
+  function flashSend(idx, down){
+    var info = FLASH_KEYINFO[idx];
+    if (!info || !flashPlayer) return;
+    var type = down ? 'keydown' : 'keyup', kc = info[1];
+    var ev = new KeyboardEvent(type, {
+      key: info[2], code: info[0], keyCode: kc, which: kc,
+      bubbles: true, composed: true, cancelable: true, view: window
+    });
+    try {
+      Object.defineProperty(ev, 'keyCode', { get: function(){ return kc; } });
+      Object.defineProperty(ev, 'which', { get: function(){ return kc; } });
+    } catch(e){}
+    var target = window;
+    if (type === 'keydown'){
+      try {
+        var sr = flashPlayer.shadowRoot;
+        var inner = sr && (sr.getElementById('container') || sr.getElementById('virtual-keyboard'));
+        if (inner) target = inner;
+      } catch(e){}
+    }
+    target.dispatchEvent(ev);
+  }
+  window.__flashSend = flashSend;
+
+  function loadRuffle(){
+    if (window.RufflePlayer && window.RufflePlayer.newest) return Promise.resolve();
+    if (rufflePromise) return rufflePromise;
+    rufflePromise = new Promise(function(resolve, reject){
+      window.RufflePlayer = window.RufflePlayer || {};
+      window.RufflePlayer.config = {
+        publicPath: 'assets/kofwing/',
+        autoplay: 'on',
+        unmuteOverlay: 'hidden',
+        letterbox: 'on',
+        scale: 'showAll',
+        quality: 'high',
+        warnOnUnsupportedContent: false,
+        showSwfDownload: false,
+        contextMenu: 'rightClickOnly'
+      };
+      var sc = document.createElement('script');
+      sc.src = 'assets/kofwing/ruffle.js';
+      sc.onload = function(){ resolve(); };
+      sc.onerror = function(){ rufflePromise = null; reject(new Error('Ruffle 脚本加载失败')); };
+      document.head.appendChild(sc);
+    });
+    return rufflePromise;
+  }
+
+  function playFlash(g){
+    var total = g.bytes;
+    function progressOf(got, tot){
+      var t = tot || total;
+      var p = Math.min(100, Math.round(got / t * 100));
+      $('ldFill').style.width = p + '%';
+      $('ldSub').textContent = fmtMB(got) + ' / ' + fmtMB(t) + ' · ' + p + '%';
+      $('stMeta').textContent = '正在下载 Flash 游戏 ' + p + '%';
+    }
+    setLoader('正在下载 Flash 游戏', g.romName, 0, '0.0 MB / ' + fmtMB(total));
+    fetchAsFile(g.rom, g.romName, progressOf).then(function(swfFile){
+      setLoader('正在启动 Ruffle 模拟器', g.romName + ' 已就绪', 100, '正在加载本地 Flash 模拟器（约 27 MB），请稍候…');
+      $('stMeta').textContent = '正在启动 Ruffle 模拟器…';
+      var blob = new Blob([swfFile], { type: 'application/x-shockwave-flash' });
+      if (flashObjUrl) try { URL.revokeObjectURL(flashObjUrl); } catch(e){}
+      flashObjUrl = URL.createObjectURL(blob);
+      return loadRuffle();
+    }).then(function(){
+      var ruffle = window.RufflePlayer && window.RufflePlayer.newest ? window.RufflePlayer.newest() : null;
+      if (!ruffle) throw new Error('Ruffle 模拟器未初始化');
+      var host = $('game');
+      host.innerHTML = '';
+      flashPlayer = ruffle.createPlayer();
+      flashPlayer.id = 'kofwPlayer';
+      flashPlayer.style.width = '100%';
+      flashPlayer.style.height = '100%';
+      flashPlayer.style.display = 'block';
+      var done = false;
+      function ready(){
+        if (done) return;
+        done = true;
+        $('loader').classList.add('hidden');
+        $('stMeta').textContent = '运行中 · 点一下画面即可操作';
+        fit();
+      }
+      flashPlayer.addEventListener('loadedmetadata', ready);
+      host.appendChild(flashPlayer);
+      var api = flashPlayer.ruffle ? flashPlayer.ruffle() : flashPlayer;
+      Promise.resolve(api.load(flashObjUrl)).catch(function(){});
+      setTimeout(function(){
+        if (done) return;
+        try { if (flashPlayer.ruffle && flashPlayer.ruffle().isPlaying) ready(); } catch(e){}
+      }, 9000);
+      setTimeout(function(){ if (!done) ready(); }, 15000);
+    }).catch(function(err){
+      $('ldTitle').textContent = '加载失败';
+      $('ldFill').style.width = '0%';
+      $('ldSub').textContent = '';
+      $('ldErr').textContent = 'Flash 游戏加载失败（' + ((err && err.message) ? err.message : '网络错误') + '）。请刷新重试。';
+      $('retryBtn').classList.remove('hidden');
+      $('stMeta').textContent = '加载失败';
+    });
+  }
+
   function play(g){
     cur = g;
     detail.classList.add('hidden');
@@ -3181,6 +3317,7 @@
     if (document.body.classList) document.body.classList.toggle('kof97', g.id === 'kof97');
     if (document.body.classList) document.body.classList.toggle('kovg', g.id === 'kov');
     if (document.body.classList) document.body.classList.toggle('vgame', g.id === 'varth' || g.id === 'raiden' || g.id === 'aerofgt' || g.id === 'gunbird');   // 竖版射击：竖屏显示
+    if (document.body.classList) document.body.classList.toggle('flashgame', !!g.flash);
     if (window.__kofEnter) window.__kofEnter(g.id === 'kof97');
     if (window.__kovEnter) window.__kovEnter(g.id === 'kov');
     if (window.__orEnter) window.__orEnter(g.id === 'orlegend');
@@ -3193,6 +3330,7 @@
     buildPad(g);
     fit();
     setTimeout(fit, 60); setTimeout(fit, 300);
+    if (g.flash){ playFlash(g); return; }
 
     function progressOf(got, total){
       var t = total || g.bytes;

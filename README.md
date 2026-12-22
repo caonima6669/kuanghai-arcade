@@ -1,6 +1,6 @@
 # 狂嗨游戏厅（本地素材版）
 
-单页 HTML 街机游戏厅：EmulatorJS + FBNeo 内核，32 款街机游戏，所有素材（海报、背景、ROM、BIOS、模拟器内核）都在本仓库 `assets/` 里，可离线/自托管运行。
+单页 HTML 街机游戏厅：EmulatorJS + FBNeo 内核，36 款街机游戏，所有素材（海报、背景、ROM、BIOS、模拟器内核）都在本仓库 `assets/` 里，可离线/自托管运行。
 
 - 线上（Cloudflare Pages）：https://kuanghai-arcade.pages.dev
 - 修改备忘（结构、按键、金手指、已做魔改、大厅基础布局）：见 `游戏厅.md`
@@ -12,10 +12,11 @@
 index.html            入口页面（单文件，游戏清单/按键/金手指都在里面的 GAMES 和 MSLUG_CHEAT_INI）
 assets/
   bg.jpg              大厅背景
-  posters/<id>.jpg    32 张游戏海报
+  posters/<id>.jpg    36 张游戏海报
   roms/               32 个 ROM；超过 25MiB 的 4 个拆成了 .partN 分片（CF Pages 单文件上限 25MiB）
   bios/               neogeo.zip（NEO GEO BIOS）、pgm.zip（PGM BIOS）
   ejs/                EmulatorJS 内核（fbneo 核心、语言、解压脚本）
+  kofwing/            拳皇 WING 1.91（Flash）：Ruffle 模拟器 + SWF 分片（20MiB + 余量）
   mech/               大厅基础素材、两款皮肤 CSS、透明标题 PNG 与抽屉缩略图
 make_index.py         从 page_oro2_src.html（外链素材版主源）生成本地化 index.html 的脚本
 test_local.py         本地冒烟测试（Playwright：海报加载 + 四款游戏能启动）
