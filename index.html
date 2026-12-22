@@ -3290,6 +3290,11 @@
       }
       flashPlayer.addEventListener('loadedmetadata', ready);
       host.appendChild(flashPlayer);
+      // 部分浏览器关闭了硬件加速时，Ruffle 会弹一条英文横幅挡住画面，这里直接隐藏
+      try {
+        var hwModal = flashPlayer.shadowRoot && flashPlayer.shadowRoot.getElementById('hardware-acceleration-modal');
+        if (hwModal) hwModal.style.display = 'none';
+      } catch(e){}
       var api = flashPlayer.ruffle ? flashPlayer.ruffle() : flashPlayer;
       Promise.resolve(api.load(flashObjUrl)).catch(function(){});
       setTimeout(function(){
