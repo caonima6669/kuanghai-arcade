@@ -544,6 +544,7 @@
         <button class="tab" data-cat="格斗">格斗</button>
         <button class="tab" data-cat="过关">过关</button>
         <button class="tab" data-cat="射击">射击</button>
+        <button class="tab" data-cat="复刻">复刻</button>
         <button id="skinFab" class="skin-tab" type="button" aria-label="切换皮肤" title="换肤">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.4a2 2 0 0 0 1.6-3.2 1.8 1.8 0 0 1 1.4-2.8H18a3 3 0 0 0 3-3.1A9 9 0 0 0 12 3z"/><circle cx="7.7" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.3" cy="7.1" r="1.1" fill="currentColor" stroke="none"/></svg>
           <span>换肤</span>
@@ -677,6 +678,12 @@
     </a>
     <a class="game" data-id="scontra" data-cat="射击" data-sub="SUPER CONTRA · KONAMI 1988 · 街机原版" tabindex="0">
       <div class="poster"><img src="assets/posters/scontra.jpg" alt="超级魂斗罗" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">超级魂斗罗</div></div>
+    </a>
+    <a class="game" data-id="legend" data-cat="复刻" data-sub="热血传奇 1.76 · 单机重做版 · 网页即玩" tabindex="0">
+      <div class="poster"><img src="assets/posters/legend.jpg" alt="热血传奇" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">热血传奇</div></div>
+    </a>
+    <a class="game" data-id="qqfsj" data-cat="复刻" data-sub="QQ封神记 · 单机复刻 · 水墨横版动作过关" tabindex="0">
+      <div class="poster"><img src="assets/posters/qqfsj.jpg" alt="QQ封神记" referrerpolicy="no-referrer"><span class="foil"></span><div class="g-title">QQ封神记</div></div>
     </a>
   </main>
       <button class="pgarrow left" id="pgL" type="button" aria-label="上一页">
@@ -1236,6 +1243,20 @@
       bytes:1222727, romName:'scontra.zip', rom:'assets/roms/scontra.zip', bios:false,
       desc:'KONAMI 1988 年续作街机原版《超级魂斗罗》：横版关卡之外加入基地俯视关卡，武器可蓄力强化，外星异形全面入侵，双人合作。A 射击（长按连发）、B 跳跃。',
       keys:'WASD 移动/瞄准 · 长按 Y 射击连发 · H 跳跃 · 3 投币 · 1 开始', btns:CONTRA_BTNS
+    },
+    legend: {
+      id:'legend', n:37, name:'热血传奇 1.76 · 单机重做版', en:'THE LEGEND OF MIR II · 1.76 SOLO REMAKE', year:'2001', maker:'Wemade / 盛大', sys:'1.76 单机网页版', cat:'复刻',
+      href:'https://legend-mir176.pages.dev/legend/', bytes:0,
+      desc:'2001 年掀起网吧包夜潮的《热血传奇》1.76 单机重做版：战士 / 法师 / 道士三职业任选，比奇城、盟重土城等经典城镇与野外地图，原版怪物素材、技能特效与音效，装备掉落、背包与六格快捷栏都在。纯静态网页离线运行，已删掉充值、任务与运营系统，只留砍怪刷装的街机式体验——点开始直接进选角界面。',
+      keys:'WASD / 方向键移动（也可鼠标点地面寻路） · 1-6 使用快捷栏 · 点「角色 / 背包 / 技能」开面板',
+      mobile:'支持手机触屏：左侧虚拟摇杆走位，点下方快捷栏 1-6 用药水 / 物品，角色、背包、技能都是屏上按钮；点开始后把手机横过来横屏玩'
+    },
+    qqfsj: {
+      id:'qqfsj', n:38, name:'QQ封神记 · 单机复刻版', en:'QQ FENG SHEN JI · SOLO REMAKE', year:'2013', maker:'腾讯·卧龙工作室', sys:'水墨横版动作过关', cat:'复刻',
+      href:'https://legend-mir176.pages.dev/qqfsj/', bytes:0,
+      desc:'腾讯卧龙工作室水墨国风横版动作过关网游《QQ封神记》的单机复刻：8 职业可选，主城可自由行走，走到城右缘就能挑副本区进本；28 个副本区约 84 间房，多房间连打、妖王结算出本。每个技能都有原版施法音效、独立飞行 / 落地 / 命中特效与灼烧感电等持续状态，纯静态网页离线运行，电脑手机都能玩。',
+      keys:'WASD / 方向键移动 · 1-6 放技能 · J / 空格 普攻 · Q / E 喝药水 · C 角色面板 · B 背包',
+      mobile:'支持手机触屏：左下虚拟摇杆 + 右下普攻大按钮与弧形技能栏（王者荣耀式排布），角色 / 背包按钮在摇杆和技能栏中间；点开始后把手机横过来横屏玩，不会自动全屏'
     }
   };
 
@@ -1524,7 +1545,7 @@
         '<h2 class="sk-h2 sk-h2-2">拳皇97<em>风云再起</em></h2>' +
         '<p class="sk-meta sk-meta2"><b>满气 / 隐藏人物全开</b> · SNK 1997<span class="sk-mhide"> · NEO GEO 改版</span></p>' +
         '<div class="sk-acts"><button class="sk-cta" type="button">' + PLAY + '立即开玩</button><button class="sk-ghost" type="button">查看键位</button></div>' +
-        '<div class="sk-idx"><b>01</b> / 36</div>' +
+        '<div class="sk-idx"><b>01</b> / 38</div>' +
       '</div>' +
       // ---- 6 晴空电玩 ----
       '<div class="sk-hero" data-sk="6">' +
@@ -1589,14 +1610,14 @@
     deco.innerHTML =
       '<div class="sk6-decor"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>' +
       '<div class="sk2-label">游戏库 / LIBRARY</div>' +
-      '<div class="sk2-foot">36 款街机 · 全部本地加载<br>点开即玩 · 无需安装</div>';
+      '<div class="sk2-foot">38 款游戏 · 点开即玩<br>无需安装 · 无需下载</div>';
     lobby.insertBefore(deco, lobby.firstChild);
 
     /* ============ 4. 2 号顶部标题栏 / 导航动态文案 / 手机端搜索胶囊 ============ */
     if (mechMain && heroEl){
       var tbar = document.createElement('div');
       tbar.className = 'sk2-top'; tbar.id = 'sk2Top';
-      tbar.innerHTML = '<div class="sk2-ttl"><h1 id="sk2Title">全部游戏</h1><span class="sk2-count"><b id="sk2Num">36</b> 款经典街机 · 即点即玩</span></div>';
+      tbar.innerHTML = '<div class="sk2-ttl"><h1 id="sk2Title">全部游戏</h1><span class="sk2-count"><b id="sk2Num">38</b> 款经典游戏 · 即点即玩</span></div>';
       mechMain.insertBefore(tbar, heroEl);
     }
     if (navZone){
@@ -1604,7 +1625,7 @@
       nm.className = 'sk-navmeta'; nm.id = 'skNavMeta';
       navZone.appendChild(nm);
     }
-    var MS = { '1':'搜索 32 款经典街机', '7':'搜索 32 款经典街机', '12':'搜索 32 款经典游戏', '13':'搜索 32 款经典游戏' };
+    var MS = { '1':'搜索 38 款经典游戏', '7':'搜索 38 款经典游戏', '12':'搜索 38 款经典游戏', '13':'搜索 38 款经典游戏' };
     if (headEl){
       Object.keys(MS).forEach(function(id){
         var b = document.createElement('button');
@@ -1745,20 +1766,33 @@
     var dImg = $('dImg');
     dImg.src = poster ? poster.src : '';
     dImg.alt = g.name;
-    $('dChips').innerHTML =
-      '<span class="chip">🏷 ' + g.cat + '</span>' +
+    $('dChips').innerHTML = g.href
+      ? ('<span class="chip">🏷 ' + g.cat + '</span>' +
+         '<span class="chip">📅 ' + g.year + '</span>' +
+         '<span class="chip">🏢 ' + g.maker + ' · ' + g.sys + '</span>' +
+         '<span class="chip">🌐 复刻分仓 · 点击直达</span>' +
+         '<span class="chip">✅ 无需下载 · 即点即玩</span>')
+      : ('<span class="chip">🏷 ' + g.cat + '</span>' +
       '<span class="chip">📅 ' + g.year + '</span>' +
       '<span class="chip">🏢 ' + g.maker + ' · ' + g.sys + '</span>' +
       '<span class="chip">💾 ' + fmtMB(g.bytes) + '</span>' +
-      (g.bios ? '<span class="chip">🧩 需 ' + (g.bios === 'pgm' ? 'pgm.zip' : 'neogeo.zip') + ' BIOS</span>' : (g.flash ? '<span class="chip">⚡ Flash 同人</span>' : '<span class="chip">✅ 无需 BIOS</span>'));
+      (g.bios ? '<span class="chip">🧩 需 ' + (g.bios === 'pgm' ? 'pgm.zip' : 'neogeo.zip') + ' BIOS</span>' : (g.flash ? '<span class="chip">⚡ Flash 同人</span>' : '<span class="chip">✅ 无需 BIOS</span>')));
     $('dName').textContent = g.name;
     $('dEn').textContent = g.en;
     $('dDesc').textContent = g.desc;
     $('dKeys').textContent = g.keys;
-    var kl = $('dKeysLabel'); if (kl) kl.textContent = '键盘：';
-    $('dLoadHint').textContent = g.flash ? 'Flash 原版 SWF 内置 · 点击后自动拼接加载（约 34 MB）' : '内置 ROM 已随站点分发 · 点击后自动下载并启动';
+    var kl = $('dKeysLabel'); if (kl) kl.textContent = g.href ? '操作：' : '键盘：';
+    $('dLoadHint').textContent = g.href
+      ? '单机复刻版 · 纯静态网页，点击「进入游戏」跳到复刻分仓直接开玩'
+      : (g.flash ? 'Flash 原版 SWF 内置 · 点击后自动拼接加载（约 34 MB）' : '内置 ROM 已随站点分发 · 点击后自动下载并启动');
     var dm = document.getElementById('dMobile');
-    if (dm) dm.innerHTML = g.mobile ? ('点开始后把手机<b>横过来</b>横屏玩，' + g.mobile) : '点开始后把手机<b>横过来</b>横屏玩，左侧十字方向键（按住可拖动出招）+ 右侧 A/B/C/D 街机按键（含投币 / 开始）';
+    if (g.href){
+      var pb = $('playBtn'); if (pb) pb.textContent = '▶ 进入游戏';
+      if (dm) dm.innerHTML = g.mobile || '支持手机触屏横屏玩';
+    } else {
+      var pb2 = $('playBtn'); if (pb2) pb2.textContent = '▶ 开始游戏';
+      if (dm) dm.innerHTML = g.mobile ? ('点开始后把手机<b>横过来</b>横屏玩，' + g.mobile) : '点开始后把手机<b>横过来</b>横屏玩，左侧十字方向键（按住可拖动出招）+ 右侧 A/B/C/D 街机按键（含投币 / 开始）';
+    }
     detail.classList.remove('hidden');
     document.body.classList.add('lock');
     try { $('playBtn').focus(); } catch(e){}
@@ -3313,6 +3347,8 @@
   }
 
   function play(g){
+    // 复刻分仓（传奇 / 封神记）：独立静态站，直接跳转过去开玩，不经过本地模拟器
+    if (g.href){ window.location.href = g.href; return; }
     cur = g;
     detail.classList.add('hidden');
     document.body.classList.remove('lock');
